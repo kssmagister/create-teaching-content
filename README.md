@@ -230,6 +230,33 @@ natives Binary, anders als Docling).
 
 ---
 
+## Rauchtest (`check.py`)
+
+Baut jede Unit als Lehrerversion mit Lösungen und als Schülerversion (über
+`build.py`, also inkl. Schema-Validierung und PDF/UA-1) und vergleicht den
+Text im PDF mit `editorial.json`:
+
+- **Muss vorkommen:** Titel, Rubriken, Zwischentitel, Textanfänge aller Blöcke,
+  Aufgaben, Glossar, Zeitleisten, Schaubild-Knoten, Bibliografie; in der
+  Lehrerversion zusätzlich Lehrerhinweise, Belege und Lösungen.
+- **Darf nicht vorkommen (Schülerversion):** Lehrerhinweise, Lösungen,
+  Zeitleisten-Belege.
+
+Verglichen wird tolerant (nur Buchstaben/Ziffern), Silbentrennung und
+Typografie stören also nicht. Ohne Argument prüft `check.py` alle `units/*`
+und die Test-Unit `tests/fixtures/vollstaendig` (alle Blocktypen,
+Sonderzeichen, seitenübergreifender Absatz).
+
+```bash
+docker exec ctc python check.py                       # alles
+docker exec ctc python check.py units/001-schweiz-2wk # eine Unit
+```
+
+Exit-Code 0 = alles in Ordnung. Nach Änderungen an `build.py`,
+`templates/theme.typ` oder `src/` laufen lassen.
+
+---
+
 ## Warum Typst statt WeasyPrint?
 
 Das Ausgangsdokument empfahl WeasyPrint (HTML+CSS→PDF). Auf Windows ist dessen

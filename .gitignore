@@ -22,3 +22,6 @@ venv/
 Thumbs.db
 *~
 nul
+
+# Test-Fixtures: Build-Ausgaben
+tests/**/out/

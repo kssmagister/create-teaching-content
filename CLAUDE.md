@@ -36,6 +36,8 @@ create-teaching-content/
 ├── agent.py                 ← CLI: sources/ → editorial.json (Claude-API, gestuft)
 ├── ingest.py                ← CLI: sources/* → Markdown (Docling, OCR); eigenes Image
 ├── export.py                ← CLI: editorial.json → DOCX/EPUB/ODT (Pandoc, im Haupt-Container)
+├── check.py                 ← CLI: Rauchtest – baut Units, prüft PDF-Text gegen editorial.json
+├── tests/fixtures/vollstaendig/ ← Test-Unit mit allen Blocktypen (für check.py)
 ├── schema/editorial.schema.json  ← Schema v2 (Reader-Modell), versioniert
 ├── src/
 │   ├── markup.py            ← Markdown→Typst (Escaping via Konvertierung, KEIN Sanitizer)
@@ -108,6 +110,9 @@ docker compose --profile ingest run --rm ingest python ingest.py units/<unit> [-
 
 # Export (Pandoc, im Haupt-Container)
 python export.py units/<unit> [--format docx|epub|odt] [--variant teacher|student] [--solutions] [--open]
+
+# Rauchtest (nach Änderungen an build.py/theme.typ/src/): alle Units + Test-Fixture
+docker exec ctc python check.py [units/<unit> ...]
 ```
 
 `--variant` (Lehrer/Schüler) und `--solutions` (Lösungs-Anhang) sind frei
@@ -129,6 +134,9 @@ kombinierbar; der Dateiname kodiert die Variante (z. B. `…-teacher-loesung.pdf
   (unnummeriert: Inhalt, Lehrerhinweise, Bibliografie, Verzeichnisse);
   Markdown-Überschriften normalisiert `markup.py` relativ auf Ebene 2+.
   Notausgang: `build.py --no-pdfua`.
+- **Neuer Blocktyp/neues Feld:** Schema, `agent.py`, `build.py`/`theme.typ`,
+  `export.py` **und** `check.py` (`erwartungen()`) anpassen und die Test-Unit
+  `tests/fixtures/vollstaendig` ergänzen; danach `check.py` laufen lassen.
 
 ---
 

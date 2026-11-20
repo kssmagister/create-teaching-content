@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "titel": "Prüfeinheit: Alle Blocktypen",
+    "fach": "Geschichte",
+    "stufe": "Gymnasium",
+    "dauer": "2 Lektionen",
+    "titelseite": {
+      "kicker": "Testschule",
+      "zeilen": [
+        "Prüfeinheit",
+        "Alle Blocktypen"
+      ],
+      "autor": "Test"
+    }
+  },
+  "lernziele": {
+    "kognitiv": [
+      "Die Lernenden beschreiben den Aufbau der Gewaltenteilung.",
+      "Die Lernenden ordnen Ereignisse der Eisenzeit chronologisch ein."
+    ],
+    "fertigkeiten": [
+      "Quellen kritisch lesen."
+    ],
+    "metakognitiv": [
+      "Eigene Vorannahmen reflektieren."
+    ]
+  },
+  "lehrerhinweis": {
+    "text": "# Didaktischer Fokus\nDiese Einheit dient nur der automatischen Prüfung des Builds.\n### Hinweis\nNur für Lehrpersonen sichtbar.",
+    "kernpunkte": [
+      "Kernpunkt für die Lehrperson"
+    ]
+  },
+  "evidenzbasis": {
+    "prinzipien": [
+      "Retrieval Practice"
+    ],
+    "studien": [
+      {
+        "studie": "Testautor (2000)",
+        "prinzip": "Abrufübung",
+        "effektstaerke": "0.5",
+        "geprueft": false
+      }
+    ]
+  },
+  "vorwissen": {
+    "text": "Was wissen Sie bereits über **Kelten** und *Römer*?"
+  },
+  "einleitung": {
+    "text": "Sonderzeichen-Test: Unterstrich_ Stern* Raute# spitze <Klammern> at@ Dollar$ Backslash\\ Ende der Einleitung."
+  },
+  "haupttext": [
+    {
+      "typ": "text",
+      "text": "## Erster Abschnitt\nEin einleitender Absatz mit [einem Link](https://example.org) und `Code`.\n\n#### Tiefe Überschrift\nText unter einer tiefen Überschrift.\n\n- Listenpunkt eins\n- Listenpunkt zwei"
+    },
+    {
+      "typ": "quelle",
+      "autor": "Gaius Iulius Caesar",
+      "titel": "De bello Gallico",
+      "text": "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae."
+    },
+    {
+      "typ": "figur",
+      "bild": "karte.png",
+      "beschriftung": "Karte der helvetischen Siedlungsgebiete",
+      "alt": "Hellblaue Fläche als Platzhalter für eine Karte.",
+      "quelle": "Testquelle",
+      "breite": "30%"
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Vergleich Hallstatt und La-Tène",
+      "kopf": [
+        "Epoche",
+        "Zeitraum"
+      ],
+      "zeilen": [
+        [
+          "Hallstattzeit",
+          "800–450 v. Chr."
+        ],
+        [
+          "La-Tène-Zeit",
+          "450–15 v. Chr."
+        ]
+      ]
+    },
+    {
+      "typ": "zeitleiste",
+      "beschriftung": "Chronologie der Eisenzeit",
+      "eintraege": [
+        {
+          "datum": "um 800 v. Chr.",
+          "jahr": -800,
+          "ereignis": "Beginn der Hallstattzeit",
+          "beleg": "Die Hallstattzeit beginnt um 800 v. Chr.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "um 450 v. Chr.",
+          "jahr": -450,
+          "ereignis": "Übergang zur *La-Tène-Zeit*",
+          "beleg": "Um 450 v. Chr. setzt die La-Tène-Kultur ein.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "58 v. Chr.",
+          "jahr": -58,
+          "ereignis": "Schlacht bei Bibracte",
+          "beleg": "Bei Bibracte unterliegen die Helvetier 58 v. Chr.",
+          "beleg_gefunden": false
+        }
+      ]
+    },
+    {
+      "typ": "schaubild",
+      "beschriftung": "Gewaltenteilung (vereinfacht)",
+      "knoten": [
+        {
+          "id": "volk",
+          "text": "Volk",
+          "zeile": 0,
+          "spalte": 1,
+          "stil": "betont"
+        },
+        {
+          "id": "leg",
+          "text": "Parlament\n(Legislative)",
+          "zeile": 1,
+          "spalte": 0
+        },
+        {
+          "id": "exe",
+          "text": "Regierung",
+          "zeile": 1,
+          "spalte": 1
+        },
+        {
+          "id": "jud",
+          "text": "Gericht",
+          "zeile": 1,
+          "spalte": 2,
+          "stil": "neutral"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "volk",
+          "nach": "leg",
+          "text": "wählt"
+        },
+        {
+          "von": "leg",
+          "nach": "exe",
+          "text": "kontrolliert"
+        },
+        {
+          "von": "leg",
+          "nach": "jud",
+          "text": "ernennt",
+          "biegung": 30
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Langer Abschnitt\nDieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft. Dieser Absatz ist absichtlich lang, damit er über einen Seitenwechsel läuft."
+    }
+  ],
+  "verstaendnisfragen": [
+    "Wann begann die Hallstattzeit?",
+    "Wer wählt das Parlament?"
+  ],
+  "aufgaben": [
+    {
+      "afb": 1,
+      "text": "Nennen Sie zwei Merkmale der Hallstattzeit.",
+      "loesung": "Lösungshinweis: Fürstengräber und Salzabbau."
+    },
+    {
+      "afb": 2,
+      "text": "Erklären Sie die Funktion der Gewaltenteilung.",
+      "loesung": "Lösungshinweis: Machtbegrenzung durch gegenseitige Kontrolle."
+    },
+    {
+      "afb": 3,
+      "text": "Beurteilen Sie Caesars Darstellung der Helvetier."
+    }
+  ],
+  "glossar": [
+    {
+      "begriff": "Oppidum",
+      "definition": "Befestigte keltische Siedlung."
+    },
+    {
+      "begriff": "Gewaltenteilung",
+      "definition": "Aufteilung der Staatsgewalt."
+    }
+  ],
+  "bibliografie": [
+    {
+      "autor": "Muster, Max",
+      "titel": "Die Kelten in der Schweiz",
+      "jahr": "2010",
+      "ort": "Zürich",
+      "verlag": "Testverlag"
+    }
+  ],
+  "schlagwoerter": [
+    "Test"
+  ]
+}
