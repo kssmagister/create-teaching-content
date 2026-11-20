@@ -143,7 +143,7 @@ def build_typst(data, variant, solutions, figures):
             L += ["]", ""]
         eb = data.get("evidenzbasis")
         if eb and eb.get("studien"):
-            L.append('#warn-box(title: "Evidenzbasis - vor Gebrauch prüfen")[')
+            L.append('#warn-box(title: "Evidenzbasis – vor Gebrauch prüfen")[')
             L.append("Effektstärken und Studien können vom LLM stammen. Nur ✓-markierte Angaben sind geprüft. \\")
             for r in eb["studien"]:
                 mark = "✓ " if r.get("geprueft") else "⚠ "
@@ -168,7 +168,7 @@ def build_typst(data, variant, solutions, figures):
         L.append("")
 
     # --- Haupttext (Bloecke) ---
-    L.append("#rubrik[Haupttext]")
+    L.append("#rubrik(neue-seite: true)[Haupttext]")
     L.append("")
     for blk in data["haupttext"]:
         typ = blk["typ"]
@@ -212,7 +212,8 @@ def build_typst(data, variant, solutions, figures):
     # --- Verstaendnisfragen ---
     if data.get("verstaendnisfragen"):
         L.append("#rubrik[Verständnisfragen]")
-        L.append("#callout(title: \"Verständnisfragen\", fill: teach-soft, bar: teach)[")
+        # Kein Kastentitel: die Rubrik heisst bereits so.
+        L.append("#questions-box[")
         L.append("#set enum(numbering: \"1.\")")
         for f in data["verstaendnisfragen"]:
             L.append("+ " + inline(f))
@@ -239,7 +240,7 @@ def build_typst(data, variant, solutions, figures):
     if solutions:
         loes = [(i, a) for i, a in enumerate(aufgaben, 1) if a.get("loesung")]
         if loes:
-            L.append("#rubrik[Lösungen]")
+            L.append("#rubrik(neue-seite: true)[Lösungen]")
             L.append("#set enum(numbering: \"1.\")")
             for i, a in loes:
                 L.append(f"{i}. " + inline(a["loesung"]))
