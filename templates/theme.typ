@@ -88,7 +88,7 @@
   show heading.where(level: 4): it => block(above: 1.0em, below: 0.45em, sticky: true,
     text(size: 11pt, style: "italic", fill: muted, it.body))
   // Rubrik: Farbflaeche mit Nummer, kein erzwungener Seitenumbruch
-  // (neue Seite nur, wo rubrik(neue-seite: true) es verlangt).
+  // (jede Rubrik beginnt ueber rubrik() auf einer neuen Seite).
   show heading.where(level: 1): it => block(
     width: 100%, above: 1.8em, below: 1.0em, breakable: false, sticky: true,
     fill: accent-soft, radius: 3pt, inset: (x: 0.8em, y: 0.65em),
@@ -104,6 +104,8 @@
   show heading.where(level: 1, outlined: false): it => block(above: 1.5em, below: 0.7em, sticky: true,
     text(size: 14pt, weight: "semibold", it.body))
 
+  // Verzeichnisse (Inhalt, Abbildungen, Tabellen) einheitlich serifenlos.
+  show outline.entry: set text(font: sans-font, size: 10pt, number-type: "lining")
   set list(indent: 0.6em, spacing: 0.7em)
   set enum(indent: 0.6em, spacing: 0.7em)
   show quote.where(block: true): it => block(
@@ -213,17 +215,21 @@
   pagebreak(weak: true)
   objectives-box(objectives-body)
   v(1em)
-  abschnitt[Inhalt]
-  show outline.entry: set text(font: sans-font, size: 10.5pt)
-  outline(title: none, target: heading.where(level: 1), depth: 1)
+  // Inhaltsverzeichnis bis Ebene 3; Rubriken fett mit etwas Abstand davor.
+  set outline(indent: auto)
+  show outline.entry.where(level: 1): set text(size: 10.5pt, weight: "bold")
+  show outline.entry.where(level: 1): set block(above: 0.9em)
+  // Titel + Verzeichnis als ein Block: 'sticky' greift bei outline nicht,
+  // sonst kann "Inhalt" allein unten auf der Seite stehen bleiben.
+  block(breakable: false, { abschnitt[Inhalt]; outline(title: none, target: heading, depth: 3) })
   pagebreak(weak: true)
 }
 
 // ---- Rubrik-Trenner ----------------------------------------------------
-// neue-seite: Hauptteile (Haupttext, Loesungen) beginnen auf neuer Seite,
-// kurze Rubriken (Vorwissen, Fragen, Aufgaben, Glossar) fliessen weiter.
-#let rubrik(titel, neue-seite: false) = {
-  if neue-seite { pagebreak(weak: true) }
+// Jede Rubrik beginnt auf einer neuen Seite, damit kein Titel allein unten
+// auf einer Seite stehen bleibt.
+#let rubrik(titel) = {
+  pagebreak(weak: true)
   heading(level: 1, titel)
 }
 
@@ -387,13 +393,11 @@
 // ---- Verzeichnisse -----------------------------------------------------
 #let bildverzeichnis() = context {
   if query(figure.where(kind: image)).len() > 0 {
-    abschnitt("Bildverzeichnis")
-    outline(title: none, target: figure.where(kind: image))
+    block(above: 1.5em, breakable: false, { abschnitt("Bildverzeichnis"); outline(title: none, target: figure.where(kind: image)) })
   }
 }
 #let tabellenverzeichnis() = context {
   if query(figure.where(kind: table)).len() > 0 {
-    abschnitt("Tabellenverzeichnis")
-    outline(title: none, target: figure.where(kind: table))
+    block(above: 1.5em, breakable: false, { abschnitt("Tabellenverzeichnis"); outline(title: none, target: figure.where(kind: table)) })
   }
 }

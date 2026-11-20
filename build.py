@@ -137,6 +137,8 @@ def build_typst(data, variant, solutions, figures):
         lh = data.get("lehrerhinweis")
         if lh:
             L.append("#teacher-box[")
+            # Zwischentitel im Lehrerteil nicht ins Inhaltsverzeichnis.
+            L.append("#set heading(outlined: false)")
             L.append(md_to_typst(lh["text"]))
             if lh.get("kernpunkte"):
                 L += ["", "*Kernpunkte* \\"] + ["- " + inline(k) for k in lh["kernpunkte"]]
@@ -168,7 +170,7 @@ def build_typst(data, variant, solutions, figures):
         L.append("")
 
     # --- Haupttext (Bloecke) ---
-    L.append("#rubrik(neue-seite: true)[Haupttext]")
+    L.append("#rubrik[Haupttext]")
     L.append("")
     for blk in data["haupttext"]:
         typ = blk["typ"]
@@ -240,7 +242,7 @@ def build_typst(data, variant, solutions, figures):
     if solutions:
         loes = [(i, a) for i, a in enumerate(aufgaben, 1) if a.get("loesung")]
         if loes:
-            L.append("#rubrik(neue-seite: true)[Lösungen]")
+            L.append("#rubrik[Lösungen]")
             L.append("#set enum(numbering: \"1.\")")
             for i, a in loes:
                 L.append(f"{i}. " + inline(a["loesung"]))

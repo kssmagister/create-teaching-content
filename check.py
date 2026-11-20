@@ -78,7 +78,13 @@ def erwartungen(data: dict, variant: str, solutions: bool):
         if a:
             muss.append((f"{label}: Textanfang", a))
 
-    muss.append(("Titel", data["meta"]["titel"]))
+    # Mit Titelbild zeigt das Cover nur die Titelzeilen; meta.titel steht dann
+    # nur in der Kopfzeile, die pdf_text() entfernt.
+    titelseite = data["meta"].get("titelseite", {})
+    if titelseite.get("bild"):
+        muss += [("Titelzeile", z) for z in titelseite.get("zeilen", [])]
+    else:
+        muss.append(("Titel", data["meta"]["titel"]))
     muss.append(("Abschnitt", "Inhalt"))
     for z in data["lernziele"]["kognitiv"]:
         muss.append(("Lernziel", anfang(z)))
