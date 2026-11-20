@@ -121,6 +121,7 @@
               "typ": { "const": "figur" },
               "bild": { "type": "string", "description": "Dateiname in units/<unit>/images/." },
               "beschriftung": { "type": "string" },
+              "alt": { "type": "string", "description": "Alternativtext fuer Screenreader (PDF/UA-1): beschreibt, was auf dem Bild zu sehen ist (1-2 Saetze). Fehlt er, dient die Beschriftung als Ersatz." },
               "quelle": { "type": "string" },
               "breite": { "type": "string", "description": "z. B. '80%'; Standard '85%'." }
             }

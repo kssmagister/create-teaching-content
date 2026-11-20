@@ -210,8 +210,10 @@ _BLOCK_QUELLE = {"type": "object", "properties": {
     "required": ["typ", "text"], "additionalProperties": False}
 _BLOCK_FIGUR = {"type": "object", "properties": {
     "typ": {"const": "figur"}, "bild": {"type": "string", "description": "Dateiname aus der Liste verfuegbarer Bilder"},
-    "beschriftung": {"type": "string"}, "quelle": {"type": "string"}, "breite": {"type": "string"}},
-    "required": ["typ", "bild", "beschriftung"], "additionalProperties": False}
+    "beschriftung": {"type": "string"},
+    "alt": {"type": "string", "description": "Alternativtext fuer Screenreader: was ist auf dem Bild zu sehen (1-2 Saetze)"},
+    "quelle": {"type": "string"}, "breite": {"type": "string"}},
+    "required": ["typ", "bild", "beschriftung", "alt"], "additionalProperties": False}
 _BLOCK_TABELLE = {"type": "object", "properties": {
     "typ": {"const": "tabelle"}, "beschriftung": {"type": "string"},
     "kopf": {"type": "array", "items": {"type": "string"}},
@@ -238,12 +240,15 @@ def stufe_haupttext(client, quellen, kontext, bilder):
 Blocktypen fuer `haupttext`:
 - {typ: "text", text}                                    Fliesstext, ## fuer Zwischentitel
 - {typ: "quelle", autor?, titel?, text}                   woertliches Zitat/Primaerquelle
-- {typ: "figur", bild, beschriftung, quelle?, breite?}    bild = Dateiname aus verfuegbaren Bildern
+- {typ: "figur", bild, beschriftung, alt, quelle?, breite?}  bild = Dateiname aus verfuegbaren Bildern
 - {typ: "tabelle", beschriftung?, kopf[], zeilen[][]}      Uebersichtstabelle
 
 Baue eine sinnvolle Dramaturgie mit mehreren Textbloecken (## Zwischentitel je
 Abschnitt). Nutze `figur` nur mit einem Dateinamen aus der Liste der
-verfuegbaren Bilder. Nutze `tabelle` fuer Uebersichten, wenn die Quellen das
+verfuegbaren Bilder. `alt` ist der Alternativtext fuer Screenreader: beschreibe
+sachlich, was zu sehen ist (nicht die Beschriftung wiederholen). Du siehst die
+Bilder nicht - leite `alt` nur aus Dateiname und Quellen ab und bleibe vorsichtig
+allgemein, statt Details zu erfinden. Nutze `tabelle` fuer Uebersichten, wenn die Quellen das
 hergeben (z.B. Chronologien, Vergleiche)."""
     )
     bilder_hinweis = (

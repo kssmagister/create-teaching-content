@@ -70,6 +70,7 @@ create-teaching-content/
 - `evidenzbasis?` (prinzipien[]?, studien[]{studie, prinzip, effektstaerke?, anwendung?, **geprueft**})
 - `vorwissen?` (text) · `einleitung?` (text)
 - `haupttext[]` – geordnete Blöcke, `typ`: `text` | `quelle` | `figur` | `tabelle`
+  (`figur` mit `alt` = Alternativtext; fehlt er, dient die Beschriftung als Ersatz)
 - `verstaendnisfragen[]?` (ohne AFB/Lösung)
 - `aufgaben[]?` ({afb: 1|2|3, text, loesung?})
 - `glossar[]?` ({begriff, definition}) · `bibliografie[]?` · `schlagwoerter[]?`
@@ -110,6 +111,12 @@ kombinierbar; der Dateiname kodiert die Variante (z. B. `…-teacher-loesung.pdf
 - **Code-Interna** (Variablen, Keys, Kommentare): ASCII (ae, oe, ue).
 - **Commit-Messages auf Deutsch**, mit echten Umlauten.
 - Typst-Fonts immer via `--font-path assets/fonts` (macht build.py automatisch).
+- **Barrierefreiheit:** build.py kompiliert mit `--pdf-standard ua-1` (PDF/UA-1).
+  Typst bricht ab bei fehlendem Alt-Text oder übersprungenen Überschriften-Ebenen.
+  Hierarchie: Ebene 1 = Rubrik (`#rubrik`, nummeriert) bzw. `#abschnitt`
+  (unnummeriert: Inhalt, Lehrerhinweise, Bibliografie, Verzeichnisse);
+  Markdown-Überschriften normalisiert `markup.py` relativ auf Ebene 2+.
+  Notausgang: `build.py --no-pdfua`.
 
 ---
 

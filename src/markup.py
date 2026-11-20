@@ -70,6 +70,12 @@ def md_to_typst(md: str) -> str:
     """Wandelt einen Markdown-Block in Typst-Markup um."""
     lines = md.replace("\r\n", "\n").split("\n")
     out, para, quote = [], [], []
+    # Ueberschriften relativ abbilden: die hoechste Markdown-Ebene im Block wird
+    # Typst-Ebene 2 (unter der Rubrik = Ebene 1); Spruenge werden geglaettet,
+    # weil PDF/UA-1 lueckenlose Ebenen verlangt.
+    md_levels = [len(m.group(1)) for m in (re.match(r"(#{1,6})\s+", l.strip()) for l in lines) if m]
+    base = min(md_levels) if md_levels else 1
+    prev_lvl = [1]
 
     def flush_quote():
         if quote:
@@ -108,7 +114,8 @@ def md_to_typst(md: str) -> str:
         h = re.match(r"(#{1,6})\s+(.*)", stripped)
         if h:
             flush()
-            lvl = min(len(h.group(1)) + 2, 4)
+            lvl = min(2 + len(h.group(1)) - base, prev_lvl[0] + 1, 4)
+            prev_lvl[0] = lvl
             out.append("=" * lvl + " " + inline(h.group(2)))
             out.append("")
             continue

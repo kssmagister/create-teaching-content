@@ -91,7 +91,7 @@ def build_typst(data, variant, solutions, figures):
     # --- Lehrerteil (nur teacher) ---
     if teacher and (data.get("lehrerhinweis") or data.get("evidenzbasis")):
         L.append("#pagebreak()")
-        L.append('#heading(level: 2, outlined: false, numbering: none)[Lehrerhinweise]')
+        L.append('#abschnitt[Lehrerhinweise]')
         L.append("")
         lh = data.get("lehrerhinweis")
         if lh:
@@ -151,7 +151,11 @@ def build_typst(data, variant, solutions, figures):
                 continue
             q = f', quelle: {tstr(blk["quelle"])}' if blk.get("quelle") else ""
             b = f', breite: {blk["breite"]}' if blk.get("breite") else ""
-            L.append(f'#abbildung({tstr(rel)}, beschriftung: {tstr(blk.get("beschriftung",""))}{q}{b})')
+            # PDF/UA-1 verlangt Alt-Text; Rueckfall auf die Beschriftung.
+            alt = blk.get("alt") or blk.get("beschriftung") or blk["bild"]
+            if not blk.get("alt"):
+                print(f"  [Hinweis] Bild '{blk['bild']}' ohne 'alt' - Beschriftung dient als Alt-Text.")
+            L.append(f'#abbildung({tstr(rel)}, beschriftung: {tstr(blk.get("beschriftung",""))}, alt: {tstr(alt)}{q}{b})')
             L.append("")
         elif typ == "tabelle":
             kopf = tarr(blk["kopf"])
@@ -200,7 +204,7 @@ def build_typst(data, variant, solutions, figures):
     if data.get("bibliografie"):
         arr = "(" + "".join(tdict(e, ["autor", "titel", "jahr", "ort", "verlag", "url"]) + ", " for e in data["bibliografie"]) + ")"
         L.append("#pagebreak(weak: true)")
-        L.append('#apparat-heading[Bibliografie]')
+        L.append('#abschnitt[Bibliografie]')
         L.append(f"#bibliografie({arr})")
         L.append("")
     L.append("#bildverzeichnis()")
@@ -245,6 +249,8 @@ def main():
     ap.add_argument("--solutions", action="store_true", help="Loesungs-Anhang einfuegen")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--no-compile", action="store_true")
+    ap.add_argument("--no-pdfua", action="store_true",
+                    help="Ohne PDF/UA-1-Pruefung kompilieren (Notausgang, falls Typst den Build ablehnt)")
     args = ap.parse_args()
 
     unit = Path(args.unit).resolve()
@@ -283,7 +289,11 @@ def main():
         sys.exit(2)
 
     pdf = out_dir / f"{unit.name}-{suffix}.pdf"
-    cmd = ["typst", "compile", "--font-path", str(ROOT / "assets" / "fonts"), str(main_typ), str(pdf)]
+    cmd = ["typst", "compile", "--font-path", str(ROOT / "assets" / "fonts")]
+    if not args.no_pdfua:
+        # Barrierefreies PDF: Typst prueft Alt-Texte, Ueberschriften-Hierarchie, Sprache, Titel.
+        cmd += ["--pdf-standard", "ua-1"]
+    cmd += [str(main_typ), str(pdf)]
     res = subprocess.run(cmd)
     if res.returncode != 0:
         sys.exit(res.returncode)

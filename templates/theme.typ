@@ -58,10 +58,14 @@
   // Rubriken (Level 1) werden nummeriert; Unterebenen nicht.
   set heading(numbering: (..n) => if n.pos().len() == 1 { numbering("01", n.pos().first()) })
   show heading: set text(font: display-font, fill: ink)
-  show heading.where(level: 2): set text(size: 13pt, weight: "bold")
+  // Hierarchie (PDF/UA-1: erste Ueberschrift Ebene 1, keine Ebene ueberspringen):
+  //   1 = Rubrik (nummeriert) bzw. Abschnitt (unnummeriert, siehe unten)
+  //   2 = Zwischentitel im Text (Markdown-Ueberschriften, von markup.py normalisiert)
+  //   3/4 = Unterebenen
+  show heading.where(level: 2): set text(size: 11.5pt, weight: "bold")
   show heading.where(level: 3): set text(size: 11.5pt, style: "italic", fill: muted)
-  show heading.where(level: 4): set text(size: 11.5pt, weight: "bold")
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.6em, it.body)
+  show heading.where(level: 4): set text(size: 11pt, style: "italic", fill: muted)
+  show heading.where(level: 2): it => block(above: 1.0em, below: 0.45em, it.body)
   show heading.where(level: 3): it => block(above: 1.1em, below: 0.5em, it.body)
   show heading.where(level: 4): it => block(above: 1.0em, below: 0.45em, it.body)
   show heading.where(level: 1): it => context {
@@ -77,6 +81,11 @@
       )
     })
   }
+  // Unnummerierte Abschnitte (Inhalt, Lehrerhinweise, Bibliografie, Verzeichnisse):
+  // semantisch Ebene 1, optisch schlicht. Muss NACH der Rubrik-Regel stehen
+  // (die zuletzt definierte Show-Regel greift zuerst).
+  show heading.where(level: 1, outlined: false): set text(size: 13pt, weight: "bold")
+  show heading.where(level: 1, outlined: false): it => block(above: 1.3em, below: 0.6em, it.body)
 
   set list(indent: 0.6em, spacing: 0.7em)
   set enum(indent: 0.6em, spacing: 0.7em)
@@ -166,12 +175,15 @@
   pagebreak()
 }
 
+// ---- Unnummerierter Abschnitt (Ebene 1, nicht im Inhaltsverzeichnis) ---
+#let abschnitt(titel) = heading(level: 1, outlined: false, numbering: none, titel)
+
 // ---- Ueberblick: Lernziele + Inhaltsverzeichnis ------------------------
 #let overview(objectives-body) = {
   pagebreak(weak: true)
   objectives-box(objectives-body)
   v(1em)
-  heading(level: 2, outlined: false, numbering: none)[Inhalt]
+  abschnitt[Inhalt]
   show outline.entry: set text(font: sans-font, size: 10.5pt)
   outline(title: none, target: heading.where(level: 1), depth: 1)
   pagebreak(weak: true)
@@ -196,8 +208,9 @@
 )
 
 // ---- Abbildung ---------------------------------------------------------
-#let abbildung(pfad, beschriftung: "", quelle: none, breite: 85%) = figure(
-  image(pfad, width: breite),
+// 'alt' = Alternativtext fuer Screenreader (PDF/UA-1 verlangt ihn).
+#let abbildung(pfad, beschriftung: "", alt: none, quelle: none, breite: 85%) = figure(
+  image(pfad, width: breite, alt: alt),
   caption: {
     beschriftung
     if quelle != none [ #text(size: 8pt)[(Quelle: #quelle)] ]
@@ -215,7 +228,7 @@
     stroke: (x, y) => (bottom: 0.5pt + line-grey),
     inset: (x: 0.7em, y: 0.5em),
     align: left,
-    ..head, ..body-rows,
+    table.header(..head), ..body-rows,
   )
   if beschriftung != none { figure(t, kind: table, caption: beschriftung) } else { t }
 }
@@ -268,17 +281,16 @@
   }
 }
 
-// ---- Apparat-Ueberschrift (unnummeriert) + Verzeichnisse ---------------
-#let apparat-heading(titel) = heading(level: 2, outlined: false, numbering: none, titel)
+// ---- Verzeichnisse -----------------------------------------------------
 #let bildverzeichnis() = context {
   if query(figure.where(kind: image)).len() > 0 {
-    apparat-heading("Bildverzeichnis")
+    abschnitt("Bildverzeichnis")
     outline(title: none, target: figure.where(kind: image))
   }
 }
 #let tabellenverzeichnis() = context {
   if query(figure.where(kind: table)).len() > 0 {
-    apparat-heading("Tabellenverzeichnis")
+    abschnitt("Tabellenverzeichnis")
     outline(title: none, target: figure.where(kind: table))
   }
 }
