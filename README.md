@@ -57,7 +57,7 @@ pip install -r requirements.txt
 [`assets/fonts/`](assets/fonts/) gebündelt – `build.py` gibt Typst diesen Ordner
 via `--font-path` mit, es ist also **nichts weiter zu installieren**. Details &
 Lizenz: [`assets/fonts/README.md`](assets/fonts/README.md). (Ohne diese Fonts
-würde Typst auf Georgia / New Computer Modern zurückfallen.)
+würde Typst auf New Computer Modern bzw. DejaVu Sans zurückfallen.)
 
 ---
 

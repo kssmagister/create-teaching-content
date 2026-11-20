@@ -4,9 +4,9 @@
 //   -> Verstaendnisfragen -> Aufgaben -> Glossar -> [Loesungen] -> Apparat.
 
 // ---- Schriften ---------------------------------------------------------
-#let display-font = ("Newsreader", "Georgia", "New Computer Modern")
-#let body-font = ("Spectral", "Georgia", "New Computer Modern")
-#let sans-font = ("Libre Franklin", "Arial", "DejaVu Sans")
+#let display-font = ("Newsreader", "New Computer Modern")
+#let body-font = ("Spectral", "New Computer Modern")
+#let sans-font = ("Libre Franklin", "DejaVu Sans")
 
 // ---- Farbpalette (ruhig, blau/grau) -----------------------------------
 #let ink = rgb("#1f2933")
