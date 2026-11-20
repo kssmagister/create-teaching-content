@@ -39,11 +39,13 @@ create-teaching-content/
 ├── schema/editorial.schema.json  ← Schema v2 (Reader-Modell), versioniert
 ├── src/
 │   ├── markup.py            ← Markdown→Typst (Escaping via Konvertierung, KEIN Sanitizer)
+│   ├── schaubild.py         ← Schaubild: Strukturprüfung + Textfassung (Alt-Text, Export)
 │   └── validate.py          ← jsonschema-Validierung (optional)
 ├── templates/theme.typ      ← Layout: Cover, Rubriken, Callouts, Abbildung/Tabelle,
 │                               Quellenkasten, AFB-Aufgabenbox, Glossar, Bibliografie
 ├── prompts/                 ← editorial.md (Editorial-Agent), worksheet.md, cover.md
 ├── assets/fonts/            ← Newsreader/Spectral/Libre Franklin (SIL OFL) + Lizenzen
+├── assets/typst-packages/   ← gebündelte @preview-Pakete (fletcher, cetz, oxifmt)
 ├── server/
 │   ├── app.py               ← FastAPI: /api/units, upload, editorial, build, pdf
 │   └── static/index.html    ← Tablet-taugliche Oberfläche
@@ -69,12 +71,16 @@ create-teaching-content/
 - `lehrerhinweis?` (text, kernpunkte[]?) – nur in der Lehrerversion
 - `evidenzbasis?` (prinzipien[]?, studien[]{studie, prinzip, effektstaerke?, anwendung?, **geprueft**})
 - `vorwissen?` (text) · `einleitung?` (text)
-- `haupttext[]` – geordnete Blöcke, `typ`: `text` | `quelle` | `figur` | `tabelle` | `zeitleiste`
+- `haupttext[]` – geordnete Blöcke, `typ`: `text` | `quelle` | `figur` | `tabelle` | `zeitleiste` | `schaubild`
   (`figur` mit `alt` = Alternativtext; fehlt er, dient die Beschriftung als Ersatz)
   (`zeitleiste`: eintraege[]{datum, jahr?, ereignis, beleg?, beleg_gefunden?};
   `beleg` = wörtliches Quellenzitat, `agent.py` prüft es mechanisch gegen
   `sources/` und setzt `beleg_gefunden`; Belege nur in der Lehrerversion,
   nicht gefundene mit ⚠; `build.py` warnt bei unsortierten `jahr`-Werten)
+  (`schaubild`: knoten[]{id, text, zeile, spalte, stil?} im Raster + kanten[]{von, nach,
+  text?, art?, gestrichelt?, biegung?}; Rendering mit fletcher, Alt-Text automatisch
+  aus der Struktur; `src/schaubild.py` prüft tote Kanten, doppelte Positionen und
+  gerade Kanten, die durch andere Knoten laufen)
 - `verstaendnisfragen[]?` (ohne AFB/Lösung)
 - `aufgaben[]?` ({afb: 1|2|3, text, loesung?})
 - `glossar[]?` ({begriff, definition}) · `bibliografie[]?` · `schlagwoerter[]?`
@@ -114,7 +120,9 @@ kombinierbar; der Dateiname kodiert die Variante (z. B. `…-teacher-loesung.pdf
 - **Sichtbare Texte** (UI, PDF, Fehlermeldungen): echte Umlaute (ä, ö, ü, ß).
 - **Code-Interna** (Variablen, Keys, Kommentare): ASCII (ae, oe, ue).
 - **Commit-Messages auf Deutsch**, mit echten Umlauten.
-- Typst-Fonts immer via `--font-path assets/fonts` (macht build.py automatisch).
+- Typst-Fonts immer via `--font-path assets/fonts`, Pakete via
+  `--package-cache-path assets/typst-packages` (macht build.py automatisch; kein
+  Download zur Laufzeit). Neue Pakete dort ablegen, siehe README im Ordner.
 - **Barrierefreiheit:** build.py kompiliert mit `--pdf-standard ua-1` (PDF/UA-1).
   Typst bricht ab bei fehlendem Alt-Text oder übersprungenen Überschriften-Ebenen.
   Hierarchie: Ebene 1 = Rubrik (`#rubrik`, nummeriert) bzw. `#abschnitt`

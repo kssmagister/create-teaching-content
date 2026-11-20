@@ -29,6 +29,8 @@ from pathlib import Path
 import anthropic
 from pypdf import PdfReader
 
+from src import schaubild as sb
+
 ROOT = Path(__file__).resolve().parent
 MODEL = "claude-opus-4-8"
 MAX_SOURCE_CHARS = 150_000  # Kostenschutz; 1M-Kontextfenster erlaubt mehr, ist aber selten noetig.
@@ -228,13 +230,30 @@ _BLOCK_ZEITLEISTE = {"type": "object", "properties": {
         "beleg": {"type": "string", "description": "woertliches Kurzzitat aus den Quellen, das Datum und Ereignis stuetzt"}},
         "required": ["datum", "jahr", "ereignis", "beleg"], "additionalProperties": False}}},
     "required": ["typ", "beschriftung", "eintraege"], "additionalProperties": False}
+_BLOCK_SCHAUBILD = {"type": "object", "properties": {
+    "typ": {"const": "schaubild"}, "beschriftung": {"type": "string"},
+    "knoten": {"type": "array", "items": {"type": "object", "properties": {
+        "id": {"type": "string", "description": "eindeutiger Kurzname, z.B. 'leg'"},
+        "text": {"type": "string", "description": "max. ca. 6 Woerter, \\n fuer Zeilenumbruch"},
+        "zeile": {"type": "integer", "description": "Rasterzeile 0-7, 0 = oben"},
+        "spalte": {"type": "integer", "description": "Rasterspalte 0-4, 0 = links"},
+        "stil": {"type": "string", "enum": ["standard", "betont", "neutral"]}},
+        "required": ["id", "text", "zeile", "spalte", "stil"], "additionalProperties": False}},
+    "kanten": {"type": "array", "items": {"type": "object", "properties": {
+        "von": {"type": "string"}, "nach": {"type": "string"},
+        "text": {"type": "string", "description": "max. ca. 3 Woerter, leer lassen wenn ueberfluessig"},
+        "art": {"type": "string", "enum": ["pfeil", "doppelpfeil", "linie"]},
+        "gestrichelt": {"type": "boolean"},
+        "biegung": {"type": "integer", "description": "Kruemmung in Grad (-90..90), 0 = gerade"}},
+        "required": ["von", "nach", "text", "art", "gestrichelt", "biegung"], "additionalProperties": False}}},
+    "required": ["typ", "beschriftung", "knoten", "kanten"], "additionalProperties": False}
 
 SCHEMA_C = {
     "type": "object",
     "properties": {
         "haupttext": {
             "type": "array",
-            "items": {"anyOf": [_BLOCK_TEXT, _BLOCK_QUELLE, _BLOCK_FIGUR, _BLOCK_TABELLE, _BLOCK_ZEITLEISTE]},
+            "items": {"anyOf": [_BLOCK_TEXT, _BLOCK_QUELLE, _BLOCK_FIGUR, _BLOCK_TABELLE, _BLOCK_ZEITLEISTE, _BLOCK_SCHAUBILD]},
         },
     },
     "required": ["haupttext"],
@@ -253,6 +272,8 @@ Blocktypen fuer `haupttext`:
 - {typ: "tabelle", beschriftung?, kopf[], zeilen[][]}      Uebersichtstabelle
 - {typ: "zeitleiste", beschriftung, eintraege[{datum, jahr, ereignis, beleg}]}
                                                           Chronologie
+- {typ: "schaubild", beschriftung, knoten[{id, text, zeile, spalte, stil}],
+   kanten[{von, nach, text, art, gestrichelt, biegung}]}    Struktur-/Beziehungsdiagramm
 
 Baue eine sinnvolle Dramaturgie mit mehreren Textbloecken (## Zwischentitel je
 Abschnitt). Nutze `figur` nur mit einem Dateinamen aus der Liste der
@@ -267,7 +288,21 @@ hoechstens eine pro Einheit, ca. 4-12 Eintraege, chronologisch sortiert).
 Jeder Eintrag braucht einen `beleg`: ein WOERTLICHES, zusammenhaengendes
 Kurzzitat (5-25 Woerter) aus den Quellen, in dem Datum und Ereignis stehen -
 exakt abgeschrieben, ohne Auslassungen. Es wird maschinell gegen die Quellen
-geprueft. Datum ohne Beleg in den Quellen -> Eintrag weglassen."""
+geprueft. Datum ohne Beleg in den Quellen -> Eintrag weglassen.
+
+`schaubild` nur, wenn die Quellen eine klare Struktur hergeben (z.B.
+Gewaltenteilung, Staendeordnung, Ursache-Wirkung, Verwaltungsaufbau);
+hoechstens eines pro Einheit. Alle Elemente und Beziehungen muessen in den
+Quellen stehen. Layout-Regeln (Raster aus zeile/spalte, jede Zelle hoechstens
+ein Knoten):
+- 3-10 Knoten, hoechstens 4 Spalten (0-3) und 5 Zeilen (0-4); Knotentext kurz.
+- Hierarchien von oben nach unten (oberste Instanz in Zeile 0, mittig).
+- Kanten nur zwischen benachbarten Zellen oder so, dass die gerade Linie durch
+  KEINE andere belegte Zelle laeuft; sonst Knoten umstellen.
+- Hin- und Rueckpfeil zwischen zwei Knoten: zwei Kanten mit biegung 20.
+  Sonst biegung 0 (gekruemmte Linien kreuzen leicht andere Knoten).
+- stil "betont" fuer den zentralen Knoten, "neutral" fuer Nebensaechliches,
+  sonst "standard". gestrichelt fuer indirekte/schwache Beziehungen."""
     )
     bilder_hinweis = (
         "Verfuegbare Bilder (nur diese Dateinamen fuer `bild` verwenden): "
@@ -413,6 +448,13 @@ def generate_editorial(unit: Path, log=print) -> dict:
 
     for w in pruefe_zeitleisten_belege(kontext["haupttext"], quellen):
         log(f"  [Warnung] {w}")
+    for blk in kontext["haupttext"]:
+        if blk.get("typ") == "schaubild":
+            for k in blk.get("kanten", []):  # leere Labels nicht drucken
+                if not k.get("text"):
+                    k.pop("text", None)
+            for w in sb.pruefe(blk)[1]:
+                log(f"  [Warnung] {w}")
     speichere()
 
     log("  [4/5] Verstaendnisfragen + Aufgaben ...")

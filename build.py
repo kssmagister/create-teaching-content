@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from src.markup import md_to_typst, tstr, inline
+from src import schaubild as sb
 
 try:
     from src.validate import validate
@@ -76,6 +77,29 @@ def zeitleiste_typst(blk, teacher):
                      f'beleg: {beleg}, warn: {warn}), ')
     bsc = f', beschriftung: {tstr(blk["beschriftung"])}' if blk.get("beschriftung") else ""
     return [f'#zeitleiste(({"".join(items)}){bsc})', ""]
+
+
+def schaubild_typst(blk):
+    """Schaubild-Block -> Typst (fletcher). Alt-Text wird aus der Struktur erzeugt."""
+    kanten, warnungen = sb.pruefe(blk)
+    for w in warnungen:
+        print(f"  [Warnung] {w}")
+
+    def knotentext(t):
+        return " \\ ".join(inline(z.strip()) for z in t.split("\n"))  # Typst-Zeilenumbruch
+
+    kn = "".join(
+        f'(id: {tstr(k["id"])}, text: [{knotentext(k["text"])}], zeile: {int(k["zeile"])}, '
+        f'spalte: {int(k["spalte"])}, stil: {tstr(k.get("stil", "standard"))}), '
+        for k in blk["knoten"])
+    ka = "".join(
+        f'(von: {tstr(e["von"])}, nach: {tstr(e["nach"])}, '
+        f'text: {"[" + inline(e["text"]) + "]" if e.get("text") else "none"}, '
+        f'marks: {tstr(sb.marks(e))}, biegung: {int(e.get("biegung", 0))}), '
+        for e in kanten)
+    alt = blk.get("alt") or sb.beschreibe(blk, kanten)
+    bsc = f', beschriftung: {tstr(blk["beschriftung"])}' if blk.get("beschriftung") else ""
+    return [f'#schaubild(({kn}), ({ka}), alt: {tstr(alt)}{bsc})', ""]
 
 
 def build_typst(data, variant, solutions, figures):
@@ -181,6 +205,8 @@ def build_typst(data, variant, solutions, figures):
             L.append("")
         elif typ == "zeitleiste":
             L += zeitleiste_typst(blk, teacher)
+        elif typ == "schaubild":
+            L += schaubild_typst(blk)
 
     # --- Verstaendnisfragen ---
     if data.get("verstaendnisfragen"):
@@ -307,7 +333,9 @@ def main():
         sys.exit(2)
 
     pdf = out_dir / f"{unit.name}-{suffix}.pdf"
-    cmd = ["typst", "compile", "--font-path", str(ROOT / "assets" / "fonts")]
+    cmd = ["typst", "compile", "--font-path", str(ROOT / "assets" / "fonts"),
+           # Gebuendelte Pakete (fletcher, cetz): kein Download, reproduzierbar.
+           "--package-cache-path", str(ROOT / "assets" / "typst-packages")]
     if not args.no_pdfua:
         # Barrierefreies PDF: Typst prueft Alt-Texte, Ueberschriften-Hierarchie, Sprache, Titel.
         cmd += ["--pdf-standard", "ua-1"]

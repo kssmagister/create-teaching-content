@@ -3,6 +3,10 @@
 //   -> Vorwissen -> Einleitung -> Haupttext (Text/Quelle/Abbildung/Tabelle)
 //   -> Verstaendnisfragen -> Aufgaben -> Glossar -> [Loesungen] -> Apparat.
 
+// Pakete liegen gebuendelt in assets/typst-packages (build.py setzt
+// --package-cache-path), es wird nichts heruntergeladen.
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, node, edge
+
 // ---- Schriften ---------------------------------------------------------
 #let display-font = ("Newsreader", "New Computer Modern")
 #let body-font = ("Spectral", "New Computer Modern")
@@ -260,6 +264,56 @@
     figure(g, kind: "zeitleiste", supplement: [Zeitleiste], caption: beschriftung)
   } else {
     block(above: 1em, below: 1em, g)
+  }
+}
+
+// ---- Schaubild (Knoten + Pfeile, fletcher) ----------------------------
+// knoten: Array von (id, text: content, zeile, spalte, stil: "standard"|"betont"|"neutral")
+// kanten: Array von (von, nach, text: content|none, marks: str, biegung: int)
+//   marks im fletcher-Format: "->", "<->", "-", gestrichelt "-->", "<-->", "--".
+// 'alt' (Pflicht fuer PDF/UA) erzeugt build.py aus der Struktur.
+#let schaubild(knoten, kanten, alt: "", beschriftung: none) = {
+  let spalten = calc.max(..knoten.map(k => k.spalte)) + 1
+  let max-breite = calc.min(16cm / spalten - 1.4cm, 5.5cm)  // Textbreite ~16cm minus Abstand
+  let stile = (
+    standard: (fill: accent-soft, stroke: 0.8pt + accent, farbe: ink),
+    betont: (fill: accent, stroke: 0.8pt + accent, farbe: white),
+    neutral: (fill: white, stroke: 0.8pt + line-grey, farbe: ink),
+  )
+  let pos = (:)
+  for k in knoten { pos.insert(k.id, (k.spalte, k.zeile)) }
+  let d = diagram(
+    spacing: (3.4em, 3.6em),
+    node-corner-radius: 3pt,
+    node-inset: 0.6em,
+    edge-stroke: 0.9pt + muted,
+    ..knoten.map(k => {
+      let st = stile.at(k.stil, default: stile.standard)
+      node((k.spalte, k.zeile), name: label(k.id), fill: st.fill, stroke: st.stroke,
+        context {
+          // Kein Blocksatz/keine Silbentrennung in Kaesten: nur an Wortgrenzen umbrechen.
+          set par(justify: false)
+          let inhalt = text(font: sans-font, size: 9.5pt, fill: st.farbe, hyphenate: false, k.text)
+          if measure(inhalt).width > max-breite {
+            block(width: max-breite, align(center, inhalt))
+          } else { inhalt }
+        })
+    }),
+    ..kanten.map(e => {
+      let args = (label(e.von), label(e.nach), e.marks)
+      let opts = (bend: e.biegung * 1deg, label-sep: 0.3em)
+      if e.text != none {
+        opts.insert("label", text(font: sans-font, size: 8.5pt, fill: muted, e.text))
+        opts.insert("label-fill", white)
+      }
+      edge(..args, ..opts)
+    }),
+  )
+  let inhalt = block(width: 100%, align(center, d))
+  if beschriftung != none {
+    figure(inhalt, kind: "schaubild", supplement: [Schaubild], caption: beschriftung, alt: alt)
+  } else {
+    figure(inhalt, kind: "schaubild", supplement: [Schaubild], numbering: none, alt: alt)
   }
 }
 

@@ -24,6 +24,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from src import schaubild as sb
+
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
@@ -153,6 +155,22 @@ def build_markdown(data, variant, solutions, unit):
                 if teacher and e.get("beleg"):
                     warn = "⚠ nicht in den Quellen gefunden: " if e.get("beleg_gefunden") is False else ""
                     L.append(f'  *Beleg: {warn}„{e["beleg"]}“*')
+            L.append("")
+        elif typ == "schaubild":
+            # Kein Diagramm-Renderer in Pandoc: Struktur als Text.
+            kanten, warnungen = sb.pruefe(blk)
+            for w in warnungen:
+                print(f"  [Warnung] {w}")
+            L += [f'**Schaubild: {blk.get("beschriftung", "")}**', ""]
+            txt = {k["id"]: " ".join(k["text"].split()) for k in blk["knoten"]}
+            for e in kanten:
+                pfeil = {"pfeil": "→", "doppelpfeil": "↔"}.get(e.get("art", "pfeil"), "–")
+                zusatz = f' ({e["text"]})' if e.get("text") else ""
+                L.append(f'- {txt[e["von"]]} {pfeil} {txt[e["nach"]]}{zusatz}')
+            verbunden = {x for e in kanten for x in (e["von"], e["nach"])}
+            for k in blk["knoten"]:
+                if k["id"] not in verbunden:
+                    L.append(f'- {txt[k["id"]]}')
             L.append("")
 
     # --- Verstaendnisfragen ---

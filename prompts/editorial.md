@@ -42,6 +42,7 @@ Schema (`schema_version` = `"2.0"`).
   - `{ typ: "figur", bild, beschriftung, alt, quelle?, breite? }`  ← `bild` = Datei in `images/`, `alt` = Alternativtext (was ist zu sehen)
   - `{ typ: "tabelle", beschriftung?, kopf[], zeilen[][] }`
   - `{ typ: "zeitleiste", beschriftung?, eintraege[] { datum, jahr, ereignis, beleg } }`  ← chronologisch; `jahr` als Zahl (v. Chr. negativ); `beleg` = wörtliches Kurzzitat aus den Quellen
+  - `{ typ: "schaubild", beschriftung?, knoten[] { id, text, zeile, spalte, stil? }, kanten[] { von, nach, text?, art?, gestrichelt?, biegung? } }`  ← Raster ab 0 (zeile oben→unten, spalte links→rechts), je Zelle ein Knoten; `art`: pfeil | doppelpfeil | linie; `stil`: standard | betont | neutral
 - `verstaendnisfragen[]?`: niederschwellige Fragen (ohne AFB, ohne Lösung)
 - `aufgaben[]?`: `{ afb: 1|2|3, text, loesung? }`  ← AFB = Anforderungsbereich I–III
 - `glossar[]?`: `{ begriff, definition }`

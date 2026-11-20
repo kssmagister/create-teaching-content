@@ -154,6 +154,42 @@
                 }
               }
             }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "knoten"],
+            "description": "Schaubild aus Knoten (Kaesten im Raster) und Kanten (Pfeile/Linien), gerendert mit fletcher.",
+            "properties": {
+              "typ": { "const": "schaubild" },
+              "beschriftung": { "type": "string" },
+              "alt": { "type": "string", "description": "Optionaler Alternativtext; fehlt er, erzeugt build.py ihn aus Knoten und Kanten." },
+              "knoten": {
+                "type": "array", "minItems": 2, "maxItems": 16,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["id", "text", "zeile", "spalte"],
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1, "description": "Eindeutiger Kurzname, auf den Kanten verweisen." },
+                    "text": { "type": "string", "description": "Kurz (max. ca. 6 Woerter); Inline-Markdown erlaubt, \\n fuer Zeilenumbruch." },
+                    "zeile": { "type": "integer", "minimum": 0, "maximum": 7, "description": "Rasterzeile, 0 = oben." },
+                    "spalte": { "type": "integer", "minimum": 0, "maximum": 4, "description": "Rasterspalte, 0 = links." },
+                    "stil": { "enum": ["standard", "betont", "neutral"] }
+                  }
+                }
+              },
+              "kanten": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["von", "nach"],
+                  "properties": {
+                    "von": { "type": "string" },
+                    "nach": { "type": "string" },
+                    "text": { "type": "string", "description": "Kurze Beschriftung am Pfeil (max. ca. 3 Woerter)." },
+                    "art": { "enum": ["pfeil", "doppelpfeil", "linie"], "description": "Standard: pfeil (von -> nach)." },
+                    "gestrichelt": { "type": "boolean" },
+                    "biegung": { "type": "integer", "minimum": -90, "maximum": 90, "description": "Kruemmung in Grad, z. B. 30 fuer Hin- und Rueckpfeil zwischen denselben Knoten." }
+                  }
+                }
+              }
+            }
           }
         ]
       }
