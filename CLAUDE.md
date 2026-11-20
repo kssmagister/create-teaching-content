@@ -68,7 +68,9 @@ create-teaching-content/
 
 `editorial.json` mit `schema_version` `"2.0"`, deutsche ASCII-Keys. Felder:
 
-- `meta` (titel, fach, stufe, dauer?, cover_bild?, cover_zeilen?)
+- `meta` (titel, fach, stufe, dauer?, titelseite?{bild?, kicker?, zeilen[]?, autor?, klasse?, email?})
+  (agent.py: LLM liefert `cover_zeilen` → `titelseite.zeilen`; von Hand gesetzte
+  Titelseiten-Felder bleiben beim erneuten Generieren erhalten)
 - `lernziele` (kognitiv[], fertigkeiten[]?, metakognitiv[]?)
 - `lehrerhinweis?` (text, kernpunkte[]?) – nur in der Lehrerversion
 - `evidenzbasis?` (prinzipien[]?, studien[]{studie, prinzip, effektstaerke?, anwendung?, **geprueft**})

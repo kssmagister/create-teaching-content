@@ -88,9 +88,8 @@ Der Dateiname kodiert die Variante, z. B. `…-teacher-loesung.pdf`.
 ```
 units/001-schweiz-2wk/
 ├── editorial.json        ← vom LLM erzeugt (Schema v2), gegen schema/ validiert
-├── cover.svg             ← optionales Cover-Bild (meta.cover_bild), ersetzbar
 ├── sources/              ← Rohmaterial (LLM-Input, wird NICHT gerendert)
-├── images/               ← Abbildungen (im JSON per Dateiname referenziert)
+├── images/               ← Abbildungen + optionales Titelbild (im JSON per Dateiname referenziert)
 └── out/                  ← generiert (main-*.typ, *.pdf)
 ```
 
@@ -106,8 +105,11 @@ Tabellenverzeichnis**. Rubriken sind nummeriert und beginnen auf neuer Seite.
 [`prompts/editorial.md`](prompts/editorial.md)). `haupttext` ist eine geordnete
 Liste von Blöcken der Typen `text`, `quelle`, `figur`, `tabelle`, `zeitleiste`, `schaubild`.
 
-**Cover-Bild:** `meta.cover_bild` = Dateiname relativ zum Unit-Ordner
-(PNG/JPG/**SVG**). Fehlt es, nutzt das Cover ein rein typografisches Layout.
+**Titelseite:** `meta.titelseite` mit `bild` (Dateiname in `images/`,
+PNG/JPG/SVG, vollflächig), `kicker`, `zeilen` (max. 4), `autor`, `klasse`,
+`email`. Ohne `bild` nutzt das Cover ein rein typografisches Layout.
+`agent.py` füllt nur `zeilen`; von Hand gesetzte Felder bleiben beim erneuten
+Generieren erhalten.
 
 **Markdown in Textfeldern:** Überschriften (`## …`), Absätze, Listen, Zitate,
 `**fett**`, `*kursiv*`, `` `Code` ``, `[Links](url)` werden nach Typst

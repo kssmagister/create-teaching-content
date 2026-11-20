@@ -84,6 +84,7 @@ def schaubild_typst(blk):
     kanten, warnungen = sb.pruefe(blk)
     for w in warnungen:
         print(f"  [Warnung] {w}")
+    kanten = sb.entzerre_gegenkanten(kanten)
 
     def knotentext(t):
         return " \\ ".join(inline(z.strip()) for z in t.split("\n"))  # Typst-Zeilenumbruch

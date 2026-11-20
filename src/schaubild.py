@@ -65,6 +65,19 @@ def _knoten_auf_strecke(a: dict, b: dict, knoten: list) -> list:
     return treffer
 
 
+def entzerre_gegenkanten(kanten: list) -> list:
+    """Hin- und Rueckkante zwischen denselben Knoten (a->b und b->a) wuerden
+    sich ueberlagern, wenn nicht beide gebogen sind. Dann bekommen beide
+    biegung 20 (gleiches Vorzeichen = wegen der Gegenrichtung entgegengesetzte
+    Seiten). Gibt Kopien zurueck; editorial.json bleibt unveraendert."""
+    kanten = [dict(e) for e in kanten]
+    for i, e in enumerate(kanten):
+        for f in kanten[i + 1:]:
+            if (e["von"], e["nach"]) == (f["nach"], f["von"]) and not (e.get("biegung") and f.get("biegung")):
+                e["biegung"] = f["biegung"] = 20
+    return kanten
+
+
 def beschreibe(blk: dict, kanten: list | None = None) -> str:
     """Textfassung der Struktur, z. B. fuer Screenreader."""
     if kanten is None:

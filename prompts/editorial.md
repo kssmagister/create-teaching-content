@@ -30,7 +30,7 @@ Schema (`schema_version` = `"2.0"`).
 
 ## Schema (Felder)
 
-- `meta`: `{ titel, fach, stufe, dauer?, cover_bild?, cover_zeilen? }`
+- `meta`: `{ titel, fach, stufe, dauer?, titelseite?: { bild?, kicker?, zeilen[]?, autor?, klasse?, email? } }`
 - `lernziele`: `{ kognitiv[], fertigkeiten[]?, metakognitiv[]? }`
 - `lehrerhinweis?`: `{ text, kernpunkte[]? }`  ← didaktische Begründung
 - `evidenzbasis?`: `{ prinzipien[]?, studien[]? { studie, prinzip, effektstaerke?, anwendung?, geprueft? } }`

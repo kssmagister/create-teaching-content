@@ -162,6 +162,12 @@
           "nach": "jud",
           "text": "ernennt",
           "biegung": 30
+        },
+        {
+          "von": "exe",
+          "nach": "leg",
+          "text": "berichtet",
+          "gestrichelt": true
         }
       ]
     },

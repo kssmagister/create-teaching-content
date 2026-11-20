@@ -468,6 +468,19 @@ def generate_editorial(unit: Path, log=print) -> dict:
     return kontext
 
 
+def uebernimm_titelseite(data: dict, bisher: dict) -> None:
+    """LLM-Feld meta.cover_zeilen -> meta.titelseite.zeilen (Schema v2).
+    Von Hand gestaltete Titelseiten-Felder (bild, kicker, autor, ...) der
+    bisherigen editorial.json bleiben erhalten."""
+    meta = data["meta"]
+    zeilen = meta.pop("cover_zeilen", None)
+    titelseite = dict(bisher.get("meta", {}).get("titelseite", {}))
+    if zeilen:
+        titelseite["zeilen"] = zeilen[:4]
+    if titelseite:
+        meta["titelseite"] = titelseite
+
+
 def main():
     ap = argparse.ArgumentParser(description="Generiert editorial.json aus units/<unit>/sources/ via Claude-API.")
     ap.add_argument("unit")
@@ -480,6 +493,19 @@ def main():
     data = generate_editorial(unit)
 
     ed_path = unit / "editorial.json"
+    bisher = {}
+    if ed_path.exists():
+        try:
+            bisher = json.loads(ed_path.read_text(encoding="utf-8") or "{}")
+        except json.JSONDecodeError:
+            pass
+    uebernimm_titelseite(data, bisher)
+
+    from src.validate import validate
+    fehler, _ = validate(data, ROOT / "schema" / "editorial.schema.json")
+    for f in fehler:
+        print(f"  [Warnung] Schema: {f}")
+
     if ed_path.exists() and ed_path.read_text(encoding="utf-8").strip() not in ("", "{}"):
         (unit / "editorial.json.bak").write_text(ed_path.read_text(encoding="utf-8"), encoding="utf-8")
         print("  Bisherige editorial.json gesichert nach editorial.json.bak")
