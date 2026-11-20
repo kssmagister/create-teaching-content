@@ -104,7 +104,7 @@ Tabellenverzeichnis**. Rubriken sind nummeriert und beginnen auf neuer Seite.
 **Inhaltsblöcke** definierst du in `editorial.json` (siehe
 [`schema/editorial.schema.json`](schema/editorial.schema.json) und
 [`prompts/editorial.md`](prompts/editorial.md)). `haupttext` ist eine geordnete
-Liste von Blöcken der Typen `text`, `quelle`, `figur`, `tabelle`.
+Liste von Blöcken der Typen `text`, `quelle`, `figur`, `tabelle`, `zeitleiste`.
 
 **Cover-Bild:** `meta.cover_bild` = Dateiname relativ zum Unit-Ordner
 (PNG/JPG/**SVG**). Fehlt es, nutzt das Cover ein rein typografisches Layout.

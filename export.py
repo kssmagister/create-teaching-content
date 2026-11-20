@@ -145,6 +145,15 @@ def build_markdown(data, variant, solutions, unit):
             if blk.get("beschriftung"):
                 L.append(f'*{blk["beschriftung"]}*')
             L.append("")
+        elif typ == "zeitleiste":
+            if blk.get("beschriftung"):
+                L += [f'**{blk["beschriftung"]}**', ""]
+            for e in blk["eintraege"]:
+                L.append(f'- **{e["datum"]}** – {e["ereignis"]}')
+                if teacher and e.get("beleg"):
+                    warn = "⚠ nicht in den Quellen gefunden: " if e.get("beleg_gefunden") is False else ""
+                    L.append(f'  *Beleg: {warn}„{e["beleg"]}“*')
+            L.append("")
 
     # --- Verstaendnisfragen ---
     if data.get("verstaendnisfragen"):

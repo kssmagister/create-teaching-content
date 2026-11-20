@@ -219,13 +219,22 @@ _BLOCK_TABELLE = {"type": "object", "properties": {
     "kopf": {"type": "array", "items": {"type": "string"}},
     "zeilen": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}},
     "required": ["typ", "kopf", "zeilen"], "additionalProperties": False}
+_BLOCK_ZEITLEISTE = {"type": "object", "properties": {
+    "typ": {"const": "zeitleiste"}, "beschriftung": {"type": "string"},
+    "eintraege": {"type": "array", "items": {"type": "object", "properties": {
+        "datum": {"type": "string", "description": "Anzeige, z.B. '1291' oder 'um 800 v. Chr.'"},
+        "jahr": {"type": "integer", "description": "Sortierjahr, v. Chr. negativ"},
+        "ereignis": {"type": "string", "description": "kurz, eine Zeile"},
+        "beleg": {"type": "string", "description": "woertliches Kurzzitat aus den Quellen, das Datum und Ereignis stuetzt"}},
+        "required": ["datum", "jahr", "ereignis", "beleg"], "additionalProperties": False}}},
+    "required": ["typ", "beschriftung", "eintraege"], "additionalProperties": False}
 
 SCHEMA_C = {
     "type": "object",
     "properties": {
         "haupttext": {
             "type": "array",
-            "items": {"anyOf": [_BLOCK_TEXT, _BLOCK_QUELLE, _BLOCK_FIGUR, _BLOCK_TABELLE]},
+            "items": {"anyOf": [_BLOCK_TEXT, _BLOCK_QUELLE, _BLOCK_FIGUR, _BLOCK_TABELLE, _BLOCK_ZEITLEISTE]},
         },
     },
     "required": ["haupttext"],
@@ -242,6 +251,8 @@ Blocktypen fuer `haupttext`:
 - {typ: "quelle", autor?, titel?, text}                   woertliches Zitat/Primaerquelle
 - {typ: "figur", bild, beschriftung, alt, quelle?, breite?}  bild = Dateiname aus verfuegbaren Bildern
 - {typ: "tabelle", beschriftung?, kopf[], zeilen[][]}      Uebersichtstabelle
+- {typ: "zeitleiste", beschriftung, eintraege[{datum, jahr, ereignis, beleg}]}
+                                                          Chronologie
 
 Baue eine sinnvolle Dramaturgie mit mehreren Textbloecken (## Zwischentitel je
 Abschnitt). Nutze `figur` nur mit einem Dateinamen aus der Liste der
@@ -249,7 +260,14 @@ verfuegbaren Bilder. `alt` ist der Alternativtext fuer Screenreader: beschreibe
 sachlich, was zu sehen ist (nicht die Beschriftung wiederholen). Du siehst die
 Bilder nicht - leite `alt` nur aus Dateiname und Quellen ab und bleibe vorsichtig
 allgemein, statt Details zu erfinden. Nutze `tabelle` fuer Uebersichten, wenn die Quellen das
-hergeben (z.B. Chronologien, Vergleiche)."""
+hergeben (z.B. Vergleiche).
+
+`zeitleiste` fuer Chronologien (mind. 3 datierte Ereignisse in den Quellen;
+hoechstens eine pro Einheit, ca. 4-12 Eintraege, chronologisch sortiert).
+Jeder Eintrag braucht einen `beleg`: ein WOERTLICHES, zusammenhaengendes
+Kurzzitat (5-25 Woerter) aus den Quellen, in dem Datum und Ereignis stehen -
+exakt abgeschrieben, ohne Auslassungen. Es wird maschinell gegen die Quellen
+geprueft. Datum ohne Beleg in den Quellen -> Eintrag weglassen."""
     )
     bilder_hinweis = (
         "Verfuegbare Bilder (nur diese Dateinamen fuer `bild` verwenden): "
@@ -340,6 +358,34 @@ das Rohmaterial selbst als Eintrag."""
     return _call(client, system, user, SCHEMA_E, max_tokens=8000)
 
 
+def _norm(t: str) -> str:
+    """Fuer den Belegabgleich: Typografie und Leerraum vereinheitlichen."""
+    t = t.replace("\u00ad", "")  # weiches Trennzeichen
+    t = re.sub(r"-\s*\n\s*", "", t)  # Silbentrennung am Zeilenende
+    for a, b in (("„", '"'), ("“", '"'), ("”", '"'), ("«", '"'), ("»", '"'),
+                 ("‚", "'"), ("‘", "'"), ("’", "'"), ("–", "-"), ("—", "-")):
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def pruefe_zeitleisten_belege(bloecke: list, quellen: str) -> list:
+    """Setzt `beleg_gefunden` je Zeitleisten-Eintrag (Zitat woertlich in den
+    Quellen?). Gibt Warnungen fuer nicht gefundene Belege zurueck."""
+    q = _norm(quellen)
+    warnungen = []
+    for blk in bloecke:
+        if blk.get("typ") != "zeitleiste":
+            continue
+        for e in blk["eintraege"]:
+            teile = [_norm(t) for t in re.split(r"\.\.\.|…|\[\s*\.\.\.\s*\]", e.get("beleg", ""))]
+            teile = [t.strip(' "\'') for t in teile if t.strip(' "\'')]
+            e["beleg_gefunden"] = bool(teile) and all(t in q for t in teile)
+            if not e["beleg_gefunden"]:
+                warnungen.append(f"Zeitleiste: Beleg fuer '{e.get('datum')}: {e.get('ereignis')}' "
+                                 "nicht woertlich in den Quellen gefunden - bitte pruefen.")
+    return warnungen
+
+
 def generate_editorial(unit: Path, log=print) -> dict:
     client = anthropic.Anthropic()
     quellen = read_sources(unit)
@@ -363,6 +409,10 @@ def generate_editorial(unit: Path, log=print) -> dict:
 
     log("  [3/5] Haupttext ...")
     kontext.update(stufe_haupttext(client, quellen, kontext, bilder))
+    speichere()
+
+    for w in pruefe_zeitleisten_belege(kontext["haupttext"], quellen):
+        log(f"  [Warnung] {w}")
     speichere()
 
     log("  [4/5] Verstaendnisfragen + Aufgaben ...")

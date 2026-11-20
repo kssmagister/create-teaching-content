@@ -69,8 +69,12 @@ create-teaching-content/
 - `lehrerhinweis?` (text, kernpunkte[]?) – nur in der Lehrerversion
 - `evidenzbasis?` (prinzipien[]?, studien[]{studie, prinzip, effektstaerke?, anwendung?, **geprueft**})
 - `vorwissen?` (text) · `einleitung?` (text)
-- `haupttext[]` – geordnete Blöcke, `typ`: `text` | `quelle` | `figur` | `tabelle`
+- `haupttext[]` – geordnete Blöcke, `typ`: `text` | `quelle` | `figur` | `tabelle` | `zeitleiste`
   (`figur` mit `alt` = Alternativtext; fehlt er, dient die Beschriftung als Ersatz)
+  (`zeitleiste`: eintraege[]{datum, jahr?, ereignis, beleg?, beleg_gefunden?};
+  `beleg` = wörtliches Quellenzitat, `agent.py` prüft es mechanisch gegen
+  `sources/` und setzt `beleg_gefunden`; Belege nur in der Lehrerversion,
+  nicht gefundene mit ⚠; `build.py` warnt bei unsortierten `jahr`-Werten)
 - `verstaendnisfragen[]?` (ohne AFB/Lösung)
 - `aufgaben[]?` ({afb: 1|2|3, text, loesung?})
 - `glossar[]?` ({begriff, definition}) · `bibliografie[]?` · `schlagwoerter[]?`

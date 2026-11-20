@@ -233,6 +233,36 @@
   if beschriftung != none { figure(t, kind: table, caption: beschriftung) } else { t }
 }
 
+// ---- Zeitleiste (vertikal, seitenumbruchfaehig) ------------------------
+// eintraege: Array von (datum: str, ereignis: content, beleg: str|none, warn: bool).
+// 'beleg' wird nur uebergeben, wenn er gedruckt werden soll (Lehrerversion);
+// 'warn' markiert Belege, die agent.py in sources/ nicht gefunden hat.
+#let zeitleiste(eintraege, beschriftung: none) = {
+  let punkt = 3.2pt
+  let einzug = 1em
+  let zellen = eintraege.map(e => (
+    grid.cell(inset: (right: 0.9em, y: 0.45em), align(right,
+      text(font: sans-font, size: 9.5pt, weight: "bold", fill: accent, number-type: "lining")[#e.datum])),
+    grid.cell(stroke: (left: 1.2pt + line-grey), inset: (left: einzug, y: 0.45em), {
+      place(left + top, dx: -einzug - punkt, dy: 0.3em,
+        circle(radius: punkt, fill: accent, stroke: 1pt + white))
+      e.ereignis
+      if e.at("beleg", default: none) != none {
+        block(above: 0.35em, text(size: 8pt, fill: if e.warn { warn } else { muted }, font: sans-font)[
+          #if e.warn [⚠ Beleg nicht in den Quellen gefunden: ] else [Beleg: ]„#e.beleg“])
+      }
+    }),
+  )).flatten()
+  // Volle Breite + linksbuendig (figure zentriert sonst den Inhalt).
+  let g = block(width: 100%, align(left, grid(columns: (auto, 1fr), ..zellen)))
+  if beschriftung != none {
+    show figure.where(kind: "zeitleiste"): set block(breakable: true)
+    figure(g, kind: "zeitleiste", supplement: [Zeitleiste], caption: beschriftung)
+  } else {
+    block(above: 1em, below: 1em, g)
+  }
+}
+
 // ---- Aufgabe (serifenlos, AFB-Badge) -----------------------------------
 #let afb-roman(n) = ("I", "II", "III").at(calc.clamp(n, 1, 3) - 1)
 #let aufgabe(nummer, afb, body) = block(

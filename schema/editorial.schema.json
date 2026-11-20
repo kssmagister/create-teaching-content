@@ -134,6 +134,26 @@
               "kopf": { "type": "array", "items": { "type": "string" } },
               "zeilen": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } }
             }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "eintraege"],
+            "properties": {
+              "typ": { "const": "zeitleiste" },
+              "beschriftung": { "type": "string" },
+              "eintraege": {
+                "type": "array", "minItems": 2,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["datum", "ereignis"],
+                  "properties": {
+                    "datum": { "type": "string", "description": "Anzeige, z. B. '1291', 'um 800 v. Chr.', '1914-1918'." },
+                    "jahr": { "type": "integer", "description": "Sortierjahr (v. Chr. negativ); nur fuer die Reihenfolge-Pruefung, wird nicht gedruckt." },
+                    "ereignis": { "type": "string", "description": "Kurz, eine Zeile; Inline-Markdown erlaubt." },
+                    "beleg": { "type": "string", "description": "Woertliches Kurzzitat aus sources/, das Datum und Ereignis stuetzt. Nur in der Lehrerversion gedruckt." },
+                    "beleg_gefunden": { "type": "boolean", "description": "Von agent.py gesetzt (nicht vom LLM): false = Zitat nicht in sources/ gefunden -> Warnung in der Lehrerversion." }
+                  }
+                }
+              }
+            }
           }
         ]
       }

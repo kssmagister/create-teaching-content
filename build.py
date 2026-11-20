@@ -62,6 +62,22 @@ def objectives_body(lo):
     return out
 
 
+def zeitleiste_typst(blk, teacher):
+    """Zeitleisten-Block -> Typst. Belege nur in der Lehrerversion."""
+    eintraege = blk["eintraege"]
+    jahre = [e["jahr"] for e in eintraege if isinstance(e.get("jahr"), int)]
+    if any(b < a for a, b in zip(jahre, jahre[1:])):
+        print(f"  [Warnung] Zeitleiste '{blk.get('beschriftung', '')}': Einträge nicht chronologisch sortiert.")
+    items = []
+    for e in eintraege:
+        beleg = tstr(e["beleg"]) if teacher and e.get("beleg") else "none"
+        warn = "true" if e.get("beleg_gefunden") is False else "false"
+        items.append(f'(datum: {tstr(e["datum"])}, ereignis: [{inline(e["ereignis"])}], '
+                     f'beleg: {beleg}, warn: {warn}), ')
+    bsc = f', beschriftung: {tstr(blk["beschriftung"])}' if blk.get("beschriftung") else ""
+    return [f'#zeitleiste(({"".join(items)}){bsc})', ""]
+
+
 def build_typst(data, variant, solutions, figures):
     """figures: dict {bildname -> relativer Pfad in out/ oder None wenn fehlt}."""
     teacher = variant == "teacher"
@@ -163,6 +179,8 @@ def build_typst(data, variant, solutions, figures):
             bsc = f', beschriftung: {tstr(blk["beschriftung"])}' if blk.get("beschriftung") else ""
             L.append(f"#tabelle(kopf: {kopf}, zeilen: {zeilen}{bsc})")
             L.append("")
+        elif typ == "zeitleiste":
+            L += zeitleiste_typst(blk, teacher)
 
     # --- Verstaendnisfragen ---
     if data.get("verstaendnisfragen"):

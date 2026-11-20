@@ -39,8 +39,9 @@ Schema (`schema_version` = `"2.0"`).
 - `haupttext[]`: geordnete Blöcke, jeder eines Typs:
   - `{ typ: "text", text }`
   - `{ typ: "quelle", autor?, titel?, text }`  ← Zitat/Primärquelle
-  - `{ typ: "figur", bild, beschriftung, quelle?, breite? }`  ← `bild` = Datei in `images/`
+  - `{ typ: "figur", bild, beschriftung, alt, quelle?, breite? }`  ← `bild` = Datei in `images/`, `alt` = Alternativtext (was ist zu sehen)
   - `{ typ: "tabelle", beschriftung?, kopf[], zeilen[][] }`
+  - `{ typ: "zeitleiste", beschriftung?, eintraege[] { datum, jahr, ereignis, beleg } }`  ← chronologisch; `jahr` als Zahl (v. Chr. negativ); `beleg` = wörtliches Kurzzitat aus den Quellen
 - `verstaendnisfragen[]?`: niederschwellige Fragen (ohne AFB, ohne Lösung)
 - `aufgaben[]?`: `{ afb: 1|2|3, text, loesung? }`  ← AFB = Anforderungsbereich I–III
 - `glossar[]?`: `{ begriff, definition }`
