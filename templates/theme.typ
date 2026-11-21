@@ -157,15 +157,27 @@
   if bild != none {
     set page(header: none, footer: none, margin: 0pt,
       background: image(bild, width: 100%, height: 100%, fit: "cover"))
-    place(top + left, dx: 2.3cm, dy: 2.3cm, block(width: 80%, {
-      if kicker != "" {
-        text(font: sans-font, size: 11pt, weight: "bold", fill: white, tracking: 1.6pt)[#upper(kicker)]
-        v(0.4em)
-      }
-      for l in zeilen {
-        block(above: 0pt, below: 0.12em, text(font: sans-font, size: 30pt, weight: "bold", fill: white)[#l])
-      }
-    }))
+    // Titelbereich als halbtransparente Tafel (wie die Box unten rechts),
+    // damit er auf hellen wie dunklen Bildern lesbar bleibt. Die Tafel
+    // schrumpft auf die Textbreite, maximal 80 % der Seitenbreite.
+    if kicker != "" or zeilen.len() > 0 {
+      place(top + left, dx: 1.6cm, dy: 1.6cm, block(width: 80%, box(
+        fill: white.transparentize(15%), inset: (x: 16pt, y: 14pt), radius: 3pt,
+        stroke: (left: 3pt + accent),
+        {
+          set par(justify: false, leading: 9pt)
+          set text(font: sans-font, hyphenate: false)
+          if kicker != "" {
+            block(above: 0pt, below: 12pt,
+              text(size: 10.5pt, weight: "bold", fill: accent, tracking: 1.6pt)[#upper(kicker)])
+          }
+          // Abstand in pt, nicht em: em bezoege sich hier auf 11 pt.
+          for l in zeilen {
+            block(above: 0pt, below: 13pt, text(size: 28pt, weight: "bold", fill: ink)[#l])
+          }
+        },
+      )))
+    }
     if autor != "" or klasse != "" or email != "" {
       place(bottom + right, dx: -1.6cm, dy: -1.6cm, block(
         fill: white.transparentize(15%), inset: (x: 1em, y: 0.8em), radius: 3pt,
