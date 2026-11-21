@@ -66,6 +66,26 @@ def _list(dirpath: Path):
     return sorted(p.name for p in dirpath.glob("*") if p.is_file()) if dirpath.is_dir() else []
 
 
+def _meta(d: Path) -> dict:
+    """Kurzinfo aus editorial.json fuer die Oberflaeche (Titel, Fach, Stufe ...)."""
+    try:
+        data = json.loads((d / "editorial.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    meta = data.get("meta") or {}
+    return {k: meta.get(k) for k in ("titel", "fach", "stufe", "dauer") if meta.get(k)}
+
+
+def _outputs(d: Path) -> list:
+    out = d / "out"
+    if not out.is_dir():
+        return []
+    files = [p for p in out.glob("*") if p.is_file() and p.suffix.lstrip(".") in EXPORT_MEDIA_TYPES
+             and p.name.startswith(d.name + "-")]
+    files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return [{"name": p.name, "size": p.stat().st_size, "mtime": p.stat().st_mtime} for p in files]
+
+
 # ---- Seite -------------------------------------------------------------
 @app.get("/", response_class=HTMLResponse)
 def index():
@@ -91,7 +111,8 @@ def list_units():
     if UNITS.is_dir():
         for d in sorted(UNITS.iterdir()):
             if d.is_dir():
-                out.append({"name": d.name, "has_editorial": (d / "editorial.json").exists()})
+                out.append({"name": d.name, "has_editorial": (d / "editorial.json").exists(),
+                            "meta": _meta(d)})
     return out
 
 
@@ -120,6 +141,8 @@ def unit_detail(unit: str):
         "images": _list(d / "images"),
         "pdfs": [p.name for p in sorted((d / "out").glob("*.pdf"))] if (d / "out").is_dir() else [],
         "has_editorial": (d / "editorial.json").exists(),
+        "meta": _meta(d),
+        "outputs": _outputs(d),
     }
 
 
@@ -240,12 +263,23 @@ def build(unit: str, payload: dict = Body(default={})):
 
 
 @app.get("/api/units/{unit}/pdf/{name}")
-def get_pdf(unit: str, name: str):
+def get_pdf(unit: str, name: str, inline: bool = False):
     d = _unit_dir(unit)
     p = d / "out" / _safe_name(name)
     if not p.exists() or p.suffix != ".pdf":
         raise HTTPException(404, "PDF nicht gefunden.")
-    return FileResponse(p, media_type="application/pdf", filename=name)
+    return FileResponse(p, media_type="application/pdf", filename=name,
+                        content_disposition_type="inline" if inline else "attachment")
+
+
+@app.get("/api/units/{unit}/image/{name}")
+def get_image(unit: str, name: str):
+    """Vorschau fuer Bilder aus images/ (Thumbnails, Titelseiten-Vorschau)."""
+    d = _unit_dir(unit)
+    p = d / "images" / _safe_name(name)
+    if not p.is_file():
+        raise HTTPException(404, "Bild nicht gefunden.")
+    return FileResponse(p)
 
 
 # ---- Ingestion (ingest.py, Docling per Docker-outside-of-Docker) -------
@@ -306,6 +340,11 @@ def get_out_file(unit: str, name: str):
         raise HTTPException(404, "Datei nicht gefunden.")
     return FileResponse(p, media_type=EXPORT_MEDIA_TYPES[ext], filename=name)
 
+
+# Gebuendelte Fonts (dieselben wie im PDF) fuer die Oberflaeche
+FONTS = ROOT / "assets" / "fonts"
+if FONTS.is_dir():
+    app.mount("/fonts", StaticFiles(directory=FONTS), name="fonts")
 
 # Statische Assets (optional, falls spaeter benoetigt)
 if STATIC.is_dir():

@@ -2,456 +2,1302 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>create-teaching-content</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Unterrichtswerkstatt · create-teaching-content</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235746d6'/%3E%3Cpath d='M9 9h9a5 5 0 0 1 5 5v9H14a5 5 0 0 1-5-5z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+  @font-face{font-family:"Libre Franklin";src:url(/fonts/LibreFranklin.ttf) format("truetype");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"Libre Franklin";src:url(/fonts/LibreFranklin-Italic.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+  @font-face{font-family:"Newsreader";src:url(/fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+  @font-face{font-family:"Newsreader";src:url(/fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+
   :root{
-    --ink:#1f2933; --muted:#5b6b7a; --accent:#2c5282; --accent-soft:#eef3f8;
-    --line:#d5dbe1; --ok:#2c7a7b; --warn:#9a3412; --bg:#f7fafc;
+    --bg:#f5f3ee; --bg-2:#ece9e1; --surface:#ffffff; --surface-2:#faf9f6;
+    --ink:#1b1a22; --ink-2:#4a4857; --muted:#7a7787; --line:#e4e0d6; --line-2:#d3cec2;
+    --accent:#5746d6; --accent-2:#7b5cf0; --accent-ink:#ffffff; --accent-soft:#eeebfd; --accent-line:#cfc7f7;
+    --ok:#17845c; --ok-soft:#e3f5ec; --warn:#b4540a; --warn-soft:#fdf0e1; --err:#c2334a; --err-soft:#fde8eb;
+    --shadow-sm:0 1px 2px rgba(27,26,34,.06),0 1px 1px rgba(27,26,34,.04);
+    --shadow:0 1px 2px rgba(27,26,34,.05),0 8px 24px -8px rgba(27,26,34,.12);
+    --shadow-lg:0 24px 64px -16px rgba(27,26,34,.28);
+    --radius:14px; --radius-sm:9px;
+    --sans:"Libre Franklin",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Newsreader",ui-serif,Georgia,serif;
+    --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
+    --sidebar:292px;
   }
+  :root[data-theme="dark"]{
+    --bg:#111017; --bg-2:#17161f; --surface:#1c1b25; --surface-2:#22212c;
+    --ink:#eeecf5; --ink-2:#c3c0d2; --muted:#8f8ca1; --line:#2d2b3a; --line-2:#3a3849;
+    --accent:#8c7bff; --accent-2:#a78bfa; --accent-ink:#14121c; --accent-soft:#272243; --accent-line:#3f3770;
+    --ok:#4cc995; --ok-soft:#163127; --warn:#f0a35a; --warn-soft:#352614; --err:#ff7a8f; --err-soft:#3a1b22;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.5);
+    --shadow-lg:0 24px 64px -16px rgba(0,0,0,.7);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#111017; --bg-2:#17161f; --surface:#1c1b25; --surface-2:#22212c;
+      --ink:#eeecf5; --ink-2:#c3c0d2; --muted:#8f8ca1; --line:#2d2b3a; --line-2:#3a3849;
+      --accent:#8c7bff; --accent-2:#a78bfa; --accent-ink:#14121c; --accent-soft:#272243; --accent-line:#3f3770;
+      --ok:#4cc995; --ok-soft:#163127; --warn:#f0a35a; --warn-soft:#352614; --err:#ff7a8f; --err-soft:#3a1b22;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.5);
+      --shadow-lg:0 24px 64px -16px rgba(0,0,0,.7);
+    }
+  }
+
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-       color:var(--ink);background:var(--bg);line-height:1.5}
-  header{background:var(--accent);color:#fff;padding:14px 20px}
-  header h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.3px}
-  header .tagline{font-size:12.5px;opacity:.9;margin-top:4px}
-  header .status{font-size:12px;opacity:.85;margin-top:2px}
-  .wrap{max-width:1000px;margin:0 auto;padding:16px;display:grid;
-        grid-template-columns:260px 1fr;gap:16px}
-  @media(max-width:760px){.wrap{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
-  h2{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin:0 0 10px}
-  h3{font-size:13px;color:var(--muted);margin:14px 0 6px}
-  #u-title{font-size:20px;text-transform:none;letter-spacing:0;color:var(--ink);
-            margin:4px 0 14px;font-weight:700}
-  .step{display:inline-flex;align-items:center;justify-content:center;
-        width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
-        font-size:11px;margin-right:6px;text-transform:none;letter-spacing:normal;
-        font-weight:700;vertical-align:middle}
-  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:6px;
-         padding:8px 12px;cursor:pointer}
-  button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-  button.sm{padding:4px 8px;font-size:12px}
-  button:disabled{opacity:.5;cursor:default}
-  input[type=text],select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px}
-  input[type=text]{width:100%}
-  ul.list{list-style:none;margin:0;padding:0}
-  ul.list li{padding:6px 8px;border-radius:6px;display:flex;justify-content:space-between;
-             align-items:center;gap:8px}
-  ul.units li{cursor:pointer}
-  ul.units li.active{background:var(--accent-soft);font-weight:600}
-  ul.files li{background:var(--bg);margin-bottom:4px;font-size:13px}
-  textarea{width:100%;min-height:340px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
-           font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .msg{font-size:13px;padding:8px 10px;border-radius:6px;margin-top:8px;white-space:pre-wrap}
-  .msg.ok{background:#e6fffa;color:var(--ok)}
-  .msg.err{background:#fff4ed;color:var(--warn)}
-  .log{background:#1f2933;color:#e5e9ec;font-family:ui-monospace,monospace;font-size:12px;
-       padding:10px;border-radius:6px;white-space:pre-wrap;margin-top:8px;max-height:220px;overflow:auto}
-  label.chk{display:flex;gap:6px;align-items:center;font-size:13px}
-  .muted{color:var(--muted);font-size:13px}
-  a.pdf{color:var(--accent);text-decoration:none;font-size:13px}
-  .hidden{display:none}
-  .hint{background:var(--accent-soft);border-left:3px solid var(--accent);font-size:12.5px;
-        border-radius:4px;padding:8px 10px;margin:0 0 10px;color:var(--ink)}
-  ol.steps{margin:0;padding-left:20px;font-size:13px}
-  ol.steps li{margin-bottom:6px}
-  details{margin-top:12px;font-size:13px}
-  details summary{cursor:pointer;color:var(--accent);font-weight:600}
-  details[open] summary{margin-bottom:8px}
-  .tool{margin-top:8px}
-  .tool code{display:block;background:var(--bg);border:1px solid var(--line);border-radius:6px;
-             padding:6px 8px;margin-top:4px;font-family:ui-monospace,Consolas,monospace;
-             font-size:11.5px;white-space:pre-wrap;word-break:break-all}
+  html,body{height:100%}
+  body{margin:0;font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--bg);
+       line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--accent-soft)}
+  a{color:var(--accent)}
+  .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+     stroke-linecap:round;stroke-linejoin:round}
+  .i.sm{width:15px;height:15px}
+  .i.lg{width:22px;height:22px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hidden{display:none!important}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* ---------- App-Shell ---------- */
+  .app{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh}
+  .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;
+           padding:18px 14px 14px;background:var(--bg-2);border-right:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 6px 6px}
+  .brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;
+              background:linear-gradient(135deg,var(--accent),#c0528f);box-shadow:0 6px 16px -6px var(--accent)}
+  .brand-name{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+  .search{position:relative}
+  .search .i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .search input[type=text]{padding-left:36px;background:var(--surface)}
+  .search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+
+  .unit-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;display:flex;flex-direction:column;gap:2px;
+             margin-inline:-4px;padding-inline:4px}
+  .unit-list button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:11px;align-items:center;
+             padding:9px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+  .unit-list button:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+  .unit-list button:focus-visible{outline:2.5px solid var(--accent);outline-offset:-2px}
+  .unit-list button[aria-current="true"]{background:var(--surface);box-shadow:var(--shadow-sm)}
+  .unit-avatar{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+               font-family:var(--serif);font-weight:600;font-size:15px;color:var(--accent);background:var(--accent-soft)}
+  .unit-list button[aria-current="true"] .unit-avatar{background:var(--accent);color:var(--accent-ink)}
+  .unit-txt{min-width:0;flex:1}
+  .unit-ttl{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .unit-slug{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .unit-empty{padding:12px 10px;color:var(--muted);font-size:13px}
+
+  .side-foot{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);padding:5px 10px;
+        border-radius:99px;background:var(--surface);border:1px solid var(--line);white-space:nowrap;
+        overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .dot.ok{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+  .dot.err{background:var(--err);box-shadow:0 0 0 3px var(--err-soft)}
+
+  .main{min-width:0;padding:28px clamp(16px,4vw,48px) 80px}
+  .main-inner{max-width:1080px;margin:0 auto}
+  .topbar-mobile{display:none}
+  .scrim{display:none}
+
+  @media (max-width:880px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:40;transform:translateX(-102%);
+             transition:transform .25s ease;box-shadow:var(--shadow-lg)}
+    .app.nav-open .sidebar{transform:none}
+    .scrim{display:block;position:fixed;inset:0;background:rgba(10,8,20,.4);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+    .app.nav-open .scrim{opacity:1;pointer-events:auto}
+    .topbar-mobile{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;
+                   padding:10px 14px;background:color-mix(in srgb,var(--bg) 85%,transparent);
+                   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .main{padding-top:18px}
+  }
+
+  /* ---------- Controls ---------- */
+  .btn{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+       min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;
+       background:var(--accent);color:var(--accent-ink);transition:transform .08s,background .15s,box-shadow .15s,opacity .15s;
+       box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 4px 12px -4px color-mix(in srgb,var(--accent) 60%,transparent);
+       white-space:nowrap;text-decoration:none}
+  .btn:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+  .btn.secondary:hover{background:var(--surface-2);border-color:var(--muted)}
+  .btn.ghost{background:transparent;color:var(--ink-2);box-shadow:none}
+  .btn.ghost:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+  .btn.danger:hover{color:var(--err);background:var(--err-soft)}
+  .btn.sm{min-height:32px;padding:0 11px;font-size:13px;border-radius:8px}
+  .btn.icon{width:38px;padding:0;min-height:38px}
+  .btn.icon.sm{width:32px;min-height:32px}
+  .btn.lg{min-height:48px;padding:0 22px;font-size:15px;border-radius:12px}
+  .btn.magic{background:linear-gradient(135deg,var(--accent),#c0528f);color:#fff;border:0}
+  .btn.magic:hover{filter:brightness(1.06)}
+  .btn .spin{display:none}
+  .btn.busy .spin{display:block}
+  .btn.busy .ico{display:none}
+  .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;
+        animation:rot .7s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  input[type=text],input[type=email],select,textarea{font:inherit;font-size:14.5px;color:var(--ink);width:100%;
+     background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;
+     transition:border-color .15s,box-shadow .15s}
+  input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
+     box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  ::placeholder{color:var(--muted);opacity:.8}
+  label.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+  label.field input,label.field textarea{font-weight:400}
+  label.field small{font-weight:400;color:var(--muted)}
+  kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line-2);
+      border-bottom-width:2px;color:var(--muted);background:var(--surface-2)}
+
+  /* ---------- Layout-Bausteine ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+        padding:22px}
+  .panel > .card + .card{margin-top:18px}
+  .card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .card-head .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
+                 background:var(--accent-soft);color:var(--accent)}
+  .card-head h3{margin:0;font-size:16px;font-weight:650}
+  .card-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .card-head .grow{flex:1;min-width:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-ts{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  @media (max-width:980px){.grid2,.grid-ts{grid-template-columns:1fr}.sticky-col{position:static}}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row.end{justify-content:flex-end}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+
+  /* Unit-Header */
+  .u-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .u-kicker{font-size:12.5px;color:var(--muted);font-family:var(--mono);margin-bottom:4px}
+  .u-title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:600;
+           letter-spacing:-.015em;margin:0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--surface);
+        border:1px solid var(--line);color:var(--ink-2)}
+
+  /* Stepper-Tabs */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;margin-bottom:22px;
+        background:var(--bg-2);border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;z-index:10;
+        backdrop-filter:blur(10px)}
+  @media (max-width:880px){.tabs{top:62px}}
+  .tab{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;
+       cursor:pointer;color:var(--ink-2);transition:background .15s,color .15s;min-width:0}
+  .tab:hover{background:color-mix(in srgb,var(--surface) 60%,transparent);color:var(--ink)}
+  .tab:focus-visible{outline:2.5px solid var(--accent);outline-offset:-2px}
+  .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .tab-num{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12.5px;font-weight:700;
+           border:1.5px solid var(--line-2);color:var(--muted);background:var(--surface)}
+  .tab[aria-selected="true"] .tab-num{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .tab.done .tab-num{border-color:var(--ok);background:var(--ok);color:#fff}
+  .tab.done .tab-num span{display:none}
+  .tab .tab-num .i{display:none;width:14px;height:14px;stroke-width:2.6}
+  .tab.done .tab-num .i{display:block}
+  .tab-txt{min-width:0}
+  .tab-ttl,.tab-sub{display:block}
+  .tab-ttl{font-weight:650;font-size:14px;line-height:1.2}
+  .tab-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:720px){.tab-sub{display:none}.tab{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px}
+    .tab-ttl{font-size:12px}}
+
+  .panel{animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* Dropzone */
+  .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+        padding:22px 16px;border:1.5px dashed var(--line-2);border-radius:12px;background:var(--surface-2);cursor:pointer;
+        transition:border-color .15s,background .15s,transform .15s;color:var(--ink-2)}
+  .drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .drop.over{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
+  .drop:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .drop .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);
+            color:var(--accent);box-shadow:var(--shadow-sm)}
+  .drop b{color:var(--ink);font-size:14px}
+  .drop span{font-size:12.5px;color:var(--muted)}
+  .drop.compact{flex-direction:row;padding:12px 14px;gap:12px;text-align:left;justify-content:flex-start}
+  .drop.compact .ic{width:34px;height:34px}
+
+  /* Dateilisten */
+  .files{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .files li{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border:1px solid var(--line);border-radius:10px;
+            background:var(--surface);font-size:13.5px;animation:fade .2s}
+  .files li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ext{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;padding:3px 6px;border-radius:6px;
+       min-width:42px;text-align:center;background:var(--accent-soft);color:var(--accent)}
+  .ext.pdf{background:var(--err-soft);color:var(--err)}
+  .ext.md,.ext.txt{background:var(--ok-soft);color:var(--ok)}
+  .ext.docx,.ext.odt,.ext.pptx,.ext.xlsx{background:var(--warn-soft);color:var(--warn)}
+  .files .empty{justify-content:center;color:var(--muted);border-style:dashed;background:transparent}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
+  .thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);animation:fade .2s}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .cap{position:absolute;inset:auto 0 0 0;padding:16px 8px 6px;font-size:11.5px;color:#fff;
+              background:linear-gradient(transparent,rgba(0,0,0,.7));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .thumb .del{position:absolute;top:6px;right:6px;opacity:0;transition:opacity .15s;background:rgba(20,18,28,.7);color:#fff;
+              border:0;box-shadow:none;backdrop-filter:blur(4px)}
+  .thumb:hover .del,.thumb:focus-within .del{opacity:1}
+  @media (hover:none){.thumb .del{opacity:1}}
+  .thumb .badge{position:absolute;top:6px;left:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;
+                background:var(--accent);color:var(--accent-ink)}
+
+  /* Hinweis / Callout */
+  .note{display:flex;gap:10px;padding:11px 13px;border-radius:11px;font-size:13.5px;background:var(--accent-soft);
+        color:var(--ink-2);border:1px solid var(--accent-line)}
+  .note .i{color:var(--accent);margin-top:1px}
+  .note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+  .note.warn .i{color:var(--warn)}
+
+  /* Aktions-Kacheln */
+  .action{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .action .grow{flex:1;min-width:0}
+  .action h4{margin:0;font-size:14.5px}
+  .action p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .action.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),
+               color-mix(in srgb,#c0528f 8%,var(--surface)));border-color:var(--accent-line)}
+  @media (max-width:600px){.action{flex-wrap:wrap}.action .btn{width:100%}}
+
+  /* Editor */
+  .editor-wrap{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .editor-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .editor-bar{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line);
+              background:var(--surface-2);flex-wrap:wrap}
+  .editor-bar .fname{font-family:var(--mono);font-size:12.5px;font-weight:600}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .status.ok{color:var(--ok)} .status.err{color:var(--err)}
+  .dirty{font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-soft);padding:2px 8px;border-radius:99px}
+  #editor{border:0;border-radius:0;box-shadow:none!important;min-height:52vh;font-family:var(--mono);font-size:13px;
+          line-height:1.6;padding:14px 16px;resize:vertical;tab-size:2;background:var(--surface)}
+
+  /* Titelseiten-Vorschau */
+  .cover-prev{position:relative;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:
+      radial-gradient(120% 80% at 20% 10%,color-mix(in srgb,var(--accent) 45%,#1b1a22),#1b1a22);
+      box-shadow:var(--shadow-lg);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9% 9%}
+  .cover-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover-prev .plate{position:relative;background:rgba(20,18,28,.55);backdrop-filter:blur(2px);padding:7% 8%;border-radius:4px}
+  .cover-prev .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+  .cover-prev .lines{font-family:var(--serif);font-weight:600;font-size:clamp(18px,2.4vw,26px);line-height:1.18}
+  .cover-prev .lines div:empty::before{content:"\00a0"}
+  .cover-prev .foot{position:relative;font-size:11.5px;line-height:1.5;background:rgba(20,18,28,.55);padding:10px 12px;border-radius:4px;align-self:flex-start}
+  .cover-prev .foot:empty{display:none}
+  .sticky-col{position:sticky;top:100px;align-self:start}
+
+  /* Ausgabe */
+  .seg{justify-self:start;display:inline-flex;padding:4px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);gap:4px}
+  .seg label{position:relative}
+  .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .seg span{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;
+            color:var(--ink-2);cursor:pointer;transition:background .15s}
+  .seg input:checked + span{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .seg input:focus-visible + span{outline:2.5px solid var(--accent);outline-offset:1px}
+  .switch{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+  .switch input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line-2);position:relative;
+                cursor:pointer;transition:background .2s;margin:0;flex:none}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+                       box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+  .switch input:checked{background:var(--accent)}
+  .switch input:checked::after{transform:translateX(18px)}
+  .opt-grid{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}
+  .opt-grid > .lbl{font-size:13px;font-weight:600;color:var(--muted)}
+  @media (max-width:600px){.opt-grid{grid-template-columns:1fr;gap:6px}.opt-grid > .lbl{margin-top:8px}}
+  .fmt{display:flex;gap:8px;flex-wrap:wrap}
+  .fmt label{position:relative}
+  .fmt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .fmt span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;border:1px solid var(--line-2);
+            font-size:13.5px;font-weight:600;cursor:pointer;background:var(--surface)}
+  .fmt input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .fmt input:focus-visible + span{outline:2.5px solid var(--accent);outline-offset:1px}
+  .outputs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .outputs li{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;
+              background:var(--surface-2);animation:fade .2s}
+  .outputs li.fresh{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+  .outputs .nm{flex:1;min-width:0}
+  .outputs .nm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .outputs .nm small{color:var(--muted);font-size:12px}
+  .preview{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2)}
+  .preview-bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);
+               font-size:13px;font-weight:600;background:var(--surface)}
+  .preview iframe{width:100%;height:78vh;border:0;display:block;background:#525659}
+
+  /* Protokoll */
+  details.log{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  details.log summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface-2);
+                      list-style:none;display:flex;align-items:center;gap:8px}
+  details.log summary::-webkit-details-marker{display:none}
+  details.log summary::before{content:"›";font-size:16px;transition:transform .15s;display:inline-block}
+  details.log[open] summary::before{transform:rotate(90deg)}
+  details.log pre{margin:0;padding:12px 14px;max-height:300px;overflow:auto;font-family:var(--mono);font-size:12px;
+                  line-height:1.55;background:#16151d;color:#dedbe8;white-space:pre-wrap;word-break:break-word}
+  .result{margin-top:12px}
+  .result:empty{display:none}
+  .msg{display:flex;gap:10px;padding:11px 13px;border-radius:11px;font-size:13.5px;white-space:pre-wrap;border:1px solid}
+  .msg.ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+  .msg.err{background:var(--err-soft);color:var(--err);border-color:color-mix(in srgb,var(--err) 30%,transparent)}
+  .msg .i{margin-top:1px}
+
+  /* Fortschrittsbalken fuer lange Jobs */
+  .job{margin-top:12px;padding:12px 14px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13.5px}
+  .job .bar{height:4px;border-radius:99px;background:color-mix(in srgb,var(--accent) 18%,transparent);overflow:hidden;margin-top:9px}
+  .job .bar i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#c0528f);
+              animation:indet 1.4s ease-in-out infinite}
+  @keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+  .job .t{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+  /* Leerer Zustand */
+  .welcome{padding:clamp(24px,6vw,64px) 0}
+  .welcome h1{font-family:var(--serif);font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:0 0 12px;max-width:16ch}
+  .welcome h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),#c0528f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .welcome .lead{font-size:17px;color:var(--ink-2);max-width:58ch;margin:0 0 28px}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.flow{grid-template-columns:1fr}}
+  .flow .card{padding:18px;box-shadow:var(--shadow-sm)}
+  .flow .n{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--accent);line-height:1}
+  .flow h4{margin:10px 0 4px;font-size:15px}
+  .flow p{margin:0;font-size:13.5px;color:var(--muted)}
+
+  /* Dialoge */
+  dialog{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);
+         width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px)}
+  dialog::backdrop{background:rgba(12,10,22,.45);backdrop-filter:blur(3px)}
+  dialog[open]{animation:pop .18s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .dlg-body{padding:24px}
+  .dlg-body h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 6px}
+  .dlg-body > p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 24px;border-top:1px solid var(--line);background:var(--surface-2)}
+  dialog.wide{width:min(720px,calc(100vw - 32px))}
+  .help-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+  .help-steps li{counter-increment:s;display:flex;gap:12px;font-size:14px}
+  .help-steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;
+                         font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+  pre.cmd{margin:6px 0 0;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--mono);
+          font-size:12px;white-space:pre-wrap;word-break:break-all}
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px;align-items:center}
+
+  /* Toasts */
+  .toasts{position:fixed;right:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+          pointer-events:none;max-width:calc(100vw - 36px)}
+  .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;min-width:260px;max-width:420px;padding:12px 14px;border-radius:12px;
+         background:var(--ink);color:var(--bg);box-shadow:var(--shadow-lg);font-size:14px;animation:tin .25s ease}
+  .toast .i{margin-top:1px}
+  .toast.ok .i{color:#5be3a8} .toast.err .i{color:#ff8fa1}
+  .toast.out{animation:tout .2s ease forwards}
+  @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes tout{to{opacity:0;transform:translateY(6px)}}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>create-teaching-content</h1>
-  <div class="tagline">Erzeugt aus deinem Rohmaterial druckfertige Unterrichtseinheiten (PDF, Lehrer-/Schülerversion, mit Lösungen)</div>
-  <div class="status" id="status">…</div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4-1 1M20 9l-1 1M17.5 2.5v2M21.5 6.5h-2M3 21l11-11M14 10l-2-2"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-<div class="wrap">
-  <!-- Sidebar: Units + Kurzanleitung -->
+<div class="app" id="app">
+  <div class="scrim" onclick="toggleNav(false)"></div>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" aria-label="Einheiten">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i lg"><use href="#i-book"/></svg></div>
+      <div>
+        <div class="brand-name">Unterrichtswerkstatt</div>
+        <div class="brand-sub">create-teaching-content</div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="openNewUnit()"><svg class="i"><use href="#i-plus"/></svg>Neue Einheit</button>
+
+    <div class="search">
+      <svg class="i sm"><use href="#i-search"/></svg>
+      <input type="text" id="unitSearch" placeholder="Einheit suchen" aria-label="Einheiten durchsuchen" oninput="renderUnits()">
+      <kbd>/</kbd>
+    </div>
+
+    <ul class="unit-list" id="units"></ul>
+
+    <div class="side-foot">
+      <span class="pill" id="status" title="Status des Render-Systems"><span class="dot"></span>Verbinde …</span>
+      <button class="btn ghost icon sm" onclick="openHelp()" title="Hilfe & Tastenkürzel" aria-label="Hilfe"><svg class="i"><use href="#i-help"/></svg></button>
+      <button class="btn ghost icon sm" onclick="toggleTheme()" title="Hell/Dunkel umschalten" aria-label="Farbschema umschalten" id="themeBtn"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
   <div>
+    <div class="topbar-mobile">
+      <button class="btn ghost icon" onclick="toggleNav(true)" aria-label="Menü öffnen"><svg class="i"><use href="#i-menu"/></svg></button>
+      <b style="font-family:var(--serif);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="mobileTitle">Unterrichtswerkstatt</b>
+    </div>
+    <main class="main"><div class="main-inner" id="main"></div></main>
+  </div>
+</div>
+
+<!-- ===== Templates ===== -->
+<template id="tpl-welcome">
+  <section class="welcome">
+    <h1>Vom Rohmaterial zur <em>druckfertigen</em> Unterrichtseinheit.</h1>
+    <p class="lead">Lade Quellen hoch, lass Claude die Struktur entwerfen, prüfe den Inhalt und erhalte ein sauber gesetztes PDF – als Lehrer- oder Schülerversion, auf Wunsch mit Lösungen.</p>
+    <div class="row">
+      <button class="btn lg" onclick="openNewUnit()"><svg class="i"><use href="#i-plus"/></svg>Neue Einheit anlegen</button>
+      <button class="btn lg secondary" onclick="openHelp()"><svg class="i"><use href="#i-help"/></svg>So funktioniert's</button>
+    </div>
+    <div class="flow">
+      <div class="card"><div class="n">1</div><h4>Material</h4><p>Texte, PDFs, Scans und Bilder in <b>sources/</b> und <b>images/</b> ablegen.</p></div>
+      <div class="card"><div class="n">2</div><h4>Inhalt</h4><p>Claude erzeugt <b>editorial.json</b> – danach unbedingt inhaltlich prüfen.</p></div>
+      <div class="card"><div class="n">3</div><h4>Titelseite</h4><p>Optional: Titelbild, Überzeile und Angaben zur Klasse.</p></div>
+      <div class="card"><div class="n">4</div><h4>Ausgabe</h4><p>PDF bauen oder als Word, EPUB, ODT exportieren.</p></div>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-unit">
+  <header class="u-head">
+    <div>
+      <div class="u-kicker" id="u-slug"></div>
+      <h1 class="u-title" id="u-title"></h1>
+      <div class="chips" id="u-chips"></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Arbeitsschritte">
+    <button class="tab" role="tab" id="tab-material" data-tab="material" aria-controls="p-material">
+      <span class="tab-num"><span>1</span><svg class="i"><use href="#i-check"/></svg></span>
+      <span class="tab-txt"><span class="tab-ttl">Material</span><span class="tab-sub" id="sub-material">Quellen &amp; Bilder</span></span></button>
+    <button class="tab" role="tab" id="tab-inhalt" data-tab="inhalt" aria-controls="p-inhalt">
+      <span class="tab-num"><span>2</span><svg class="i"><use href="#i-check"/></svg></span>
+      <span class="tab-txt"><span class="tab-ttl">Inhalt</span><span class="tab-sub" id="sub-inhalt">editorial.json</span></span></button>
+    <button class="tab" role="tab" id="tab-titelseite" data-tab="titelseite" aria-controls="p-titelseite">
+      <span class="tab-num"><span>3</span><svg class="i"><use href="#i-check"/></svg></span>
+      <span class="tab-txt"><span class="tab-ttl">Titelseite</span><span class="tab-sub" id="sub-titelseite">optional</span></span></button>
+    <button class="tab" role="tab" id="tab-ausgabe" data-tab="ausgabe" aria-controls="p-ausgabe">
+      <span class="tab-num"><span>4</span><svg class="i"><use href="#i-check"/></svg></span>
+      <span class="tab-txt"><span class="tab-ttl">Ausgabe</span><span class="tab-sub" id="sub-ausgabe">PDF &amp; Export</span></span></button>
+  </nav>
+
+  <!-- 1 Material -->
+  <section class="panel" id="p-material" role="tabpanel" aria-labelledby="tab-material">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <div class="ic"><svg class="i"><use href="#i-folder"/></svg></div>
+          <div class="grow"><h3>Quellen <span class="muted small" style="font-family:var(--mono)">sources/</span></h3>
+            <p>Rohmaterial für die Generierung – wird nicht direkt gedruckt.</p></div>
+        </div>
+        <label class="drop" data-kind="sources">
+          <input type="file" multiple aria-label="Quellen hochladen">
+          <div class="ic"><svg class="i"><use href="#i-upload"/></svg></div>
+          <b>Dateien hierher ziehen</b><span>oder klicken · Text, Markdown, PDF, DOCX, PPTX, Fotos</span>
+        </label>
+        <ul class="files" id="sources"></ul>
+        <div class="action" style="margin-top:16px">
+          <div class="grow"><h4>Konvertieren &amp; OCR</h4>
+            <p>Scans, Fotos, PPTX, XLSX, HTML → Markdown. Beim ersten Mal einige Minuten.</p></div>
+          <button class="btn secondary sm" id="btn-ingest" onclick="ingestSources()">
+            <span class="spin"></span><svg class="i sm ico"><use href="#i-scan"/></svg>Konvertieren</button>
+        </div>
+        <div class="result" id="ingestmsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="ic"><svg class="i"><use href="#i-image"/></svg></div>
+          <div class="grow"><h3>Abbildungen <span class="muted small" style="font-family:var(--mono)">images/</span></h3>
+            <p>In <b>editorial.json</b> per Dateiname referenziert.</p></div>
+        </div>
+        <label class="drop" data-kind="images">
+          <input type="file" multiple accept="image/*" aria-label="Bilder hochladen">
+          <div class="ic"><svg class="i"><use href="#i-upload"/></svg></div>
+          <b>Bilder hierher ziehen</b><span>oder klicken · JPG, PNG, SVG</span>
+        </label>
+        <div class="thumbs" id="images"></div>
+      </div>
+    </div>
+    <div class="row end" style="margin-top:18px">
+      <button class="btn" onclick="go('inhalt')">Weiter zum Inhalt<svg class="i"><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 2 Inhalt -->
+  <section class="panel" id="p-inhalt" role="tabpanel" aria-labelledby="tab-inhalt">
     <div class="card">
-      <h2>Einheiten</h2>
-      <ul class="list units" id="units"></ul>
-      <h3>Neue Einheit</h3>
-      <div class="row">
-        <input type="text" id="newUnit" placeholder="z. B. 002-thema">
-        <button class="sm" onclick="createUnit()">+</button>
+      <div class="stack">
+        <div class="action hero">
+          <div class="card-head" style="margin:0"><div class="ic" style="background:linear-gradient(135deg,var(--accent),#c0528f);color:#fff">
+            <svg class="i"><use href="#i-sparkles"/></svg></div></div>
+          <div class="grow"><h4>Mit Claude aus den Quellen generieren</h4>
+            <p>Lernziele, Haupttext, Aufgaben, Glossar … Die bisherige Fassung wird als <b>editorial.json.bak</b> gesichert.</p></div>
+          <button class="btn magic" id="btn-generate" onclick="generateEditorial()">
+            <span class="spin"></span><svg class="i ico"><use href="#i-sparkles"/></svg>Generieren</button>
+        </div>
+        <div class="result" id="genmsg"></div>
+        <div class="action">
+          <div class="grow"><h4>Haupttext aus Markdown ersetzen</h4>
+            <p>Für einen bereits gegliederten Text mit eigenen Überschriften. Der Rest von editorial.json bleibt erhalten.</p></div>
+          <label class="btn secondary sm" style="position:relative">
+            <svg class="i sm"><use href="#i-upload"/></svg>Markdown wählen
+            <input type="file" id="up-haupttext" accept=".md,.markdown,text/markdown" onchange="uploadHaupttext()"
+                   style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Markdown-Datei für den Haupttext"></label>
+        </div>
+        <div class="result" id="htmsg"></div>
+        <div class="note warn"><svg class="i"><use href="#i-alert"/></svg>
+          <div>Es gibt <b>keinen automatischen Fakten-Check</b>. Generierte Texte immer inhaltlich gegenlesen, bevor gebaut wird.</div></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Ablauf</h2>
-      <ol class="steps">
-        <li>Material sammeln → <b>sources/</b> hochladen (Texte, PDFs, Bilder)</li>
-        <li><b>editorial.json</b> erzeugen (Button) oder von Hand schreiben</li>
-        <li>Ergebnis <b>inhaltlich prüfen</b> – kein automatischer Fakten-Check!</li>
-        <li>Titelseite gestalten <span class="muted">(optional)</span></li>
-        <li>PDF bauen</li>
-      </ol>
-      <details>
-        <summary>Terminal-Befehle (Fallback)</summary>
-        <div class="muted" style="margin-bottom:6px">ingest.py und export.py
-          gibt es auch als Buttons direkt in den Karten rechts – diese
-          Befehle sind nur ein Fallback, z. B. wenn der Docker-Socket auf
-          einem System mal nicht verfügbar ist.</div>
-        <div class="tool">
-          <b>ingest.py</b> – wandelt Scans/Fotos (OCR) und weitere Formate
-          (PPTX, XLSX, HTML) in <b>sources/</b> zu Markdown. Auf dem Server,
-          im Projektordner:
-          <code>docker compose --profile ingest run --rm ingest python ingest.py units/&lt;einheit&gt;</code>
+      <div class="editor-wrap">
+        <div class="editor-bar">
+          <svg class="i sm muted"><use href="#i-braces"/></svg><span class="fname">editorial.json</span>
+          <span class="dirty hidden" id="dirty">ungespeichert</span>
+          <span class="status" id="jsonStatus"></span>
+          <span style="flex:1"></span>
+          <button class="btn ghost sm" onclick="formatJson()" title="JSON einrücken"><svg class="i sm"><use href="#i-wand"/></svg>Formatieren</button>
+          <button class="btn ghost sm" onclick="reloadEditorial()" title="Vom Server neu laden"><svg class="i sm"><use href="#i-refresh"/></svg>Neu laden</button>
+          <button class="btn sm" id="btn-save" onclick="saveEditorial()" title="Validieren & speichern (Strg+S)">
+            <span class="spin"></span><svg class="i sm ico"><use href="#i-save"/></svg>Speichern</button>
         </div>
-        <div class="tool">
-          <b>export.py</b> – erzeugt statt PDF ein Word/EPUB/ODT-Dokument.
-          Auf dem Server, im Projektordner:
-          <code>docker exec ctc python export.py units/&lt;einheit&gt; --format docx</code>
+        <textarea id="editor" spellcheck="false" aria-label="editorial.json bearbeiten"></textarea>
+      </div>
+      <div class="result" id="editmsg"></div>
+      <p class="muted small" style="margin:10px 0 0"><kbd>Strg</kbd> + <kbd>S</kbd> validiert &amp; speichert · <kbd>Tab</kbd> rückt ein</p>
+    </div>
+  </section>
+
+  <!-- 3 Titelseite -->
+  <section class="panel" id="p-titelseite" role="tabpanel" aria-labelledby="tab-titelseite">
+    <div class="grid2 grid-ts">
+      <div class="card">
+        <div class="card-head">
+          <div class="ic"><svg class="i"><use href="#i-layout"/></svg></div>
+          <div class="grow"><h3>Titelseite gestalten</h3>
+            <p>Vollflächiges Titelbild mit Text-Overlay. Ohne Bild entsteht automatisch ein schlichtes Textcover.</p></div>
         </div>
-      </details>
+        <form class="stack" onsubmit="event.preventDefault();saveTitelseite()">
+          <div class="field" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)">Titelbild
+            <label class="drop compact">
+              <input type="file" id="up-cover" accept="image/*" onchange="uploadCover()" aria-label="Titelbild hochladen">
+              <div class="ic"><svg class="i"><use href="#i-image"/></svg></div>
+              <div><b id="cover-current">Kein Titelbild gesetzt</b><br><span>Bild hierher ziehen oder klicken</span></div>
+            </label>
+          </div>
+          <label class="field">Überzeile (Kicker)
+            <input type="text" id="ts-kicker" placeholder="z. B. KSS (Vor-)Geschichte" oninput="renderCover()"></label>
+          <label class="field">Titelzeilen <small>eine pro Zeile, max. 4</small>
+            <textarea id="ts-zeilen" rows="4" placeholder="3 Eisenzeit&#10;3.1 Kelten" oninput="renderCover()"></textarea></label>
+          <div class="grid2" style="gap:14px">
+            <label class="field">Autor<input type="text" id="ts-autor" placeholder="z. B. Daniel Rutz" oninput="renderCover()"></label>
+            <label class="field">Klasse<input type="text" id="ts-klasse" placeholder="z. B. KSS 2025/26 – 1IP" oninput="renderCover()"></label>
+          </div>
+          <label class="field">E-Mail<input type="email" id="ts-email" placeholder="z. B. name@schule.ch" oninput="renderCover()"></label>
+          <div class="row end">
+            <button class="btn" id="btn-ts" type="submit"><span class="spin"></span><svg class="i ico"><use href="#i-save"/></svg>Titelseite speichern</button>
+          </div>
+          <div class="result" id="tsmsg"></div>
+        </form>
+      </div>
+      <div class="sticky-col">
+        <div class="muted small" style="margin:0 0 8px 2px;font-weight:600">Vorschau <span style="font-weight:400">(schematisch)</span></div>
+        <div class="cover-prev" id="coverPrev" aria-hidden="true">
+          <img id="coverImg" alt="" class="hidden">
+          <div class="plate"><div class="kick" id="cpKick"></div><div class="lines" id="cpLines"></div></div>
+          <div class="foot" id="cpFoot"></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Main -->
-  <div id="main">
-    <div class="card"><span class="muted">Wähle links eine Einheit oder lege eine neue an. Der Ablauf ist links in der Kurzanleitung beschrieben.</span></div>
-  </div>
-</div>
+  <!-- 4 Ausgabe -->
+  <section class="panel" id="p-ausgabe" role="tabpanel" aria-labelledby="tab-ausgabe">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <div class="ic"><svg class="i"><use href="#i-printer"/></svg></div>
+          <div class="grow"><h3>Ausgabe erzeugen</h3><p>Variante und Lösungen sind frei kombinierbar.</p></div>
+        </div>
+        <div class="opt-grid">
+          <span class="lbl" id="lbl-var">Fassung</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-var">
+            <label><input type="radio" name="variant" value="teacher" checked><span>Lehrer</span></label>
+            <label><input type="radio" name="variant" value="student"><span>Schüler</span></label>
+          </div>
+          <span class="lbl">Anhang</span>
+          <label class="switch"><input type="checkbox" id="sol" role="switch"> Lösungen anhängen</label>
+        </div>
+        <p class="muted small" id="varHint" style="margin:14px 0 18px"></p>
+        <button class="btn lg" id="btn-build" style="width:100%" onclick="buildUnit()">
+          <span class="spin"></span><svg class="i ico"><use href="#i-printer"/></svg>PDF bauen</button>
+        <div class="result" id="buildmsg"></div>
 
-<template id="tpl-unit">
-  <h2 id="u-title"></h2>
+        <div style="border-top:1px solid var(--line);margin:22px 0 16px"></div>
+        <div class="opt-grid">
+          <span class="lbl" id="lbl-fmt">Andere Formate</span>
+          <div class="fmt" role="radiogroup" aria-labelledby="lbl-fmt">
+            <label><input type="radio" name="fmt" value="docx" checked><span>Word</span></label>
+            <label><input type="radio" name="fmt" value="odt"><span>ODT</span></label>
+            <label><input type="radio" name="fmt" value="epub"><span>EPUB</span></label>
+          </div>
+        </div>
+        <button class="btn secondary" id="btn-export" style="width:100%;margin-top:14px" onclick="exportUnit()">
+          <span class="spin"></span><svg class="i ico"><use href="#i-download"/></svg>Exportieren</button>
+        <div class="result" id="exportmsg"></div>
+      </div>
 
-  <div class="card">
-    <h2><span class="step">1</span> Dateien</h2>
-    <div class="hint">Lege hier dein Rohmaterial ab. <b>sources/</b> ist der
-      Input für die Generierung (Schritt 2), <b>images/</b> enthält
-      Abbildungen, die du in <b>editorial.json</b> per Dateiname referenzierst.</div>
-    <h3>sources/ &nbsp;<span class="muted">(Rohmaterial, LLM-Input)</span></h3>
-    <ul class="list files" id="sources"></ul>
-    <div class="row"><input type="file" id="up-sources" multiple>
-      <button class="sm" onclick="uploadFiles('sources')">Hochladen</button></div>
-    <div class="row" style="margin-top:8px">
-      <button id="btn-ingest" class="sm ghost" onclick="ingestSources()">sources/ konvertieren (ingest.py)</button>
-      <span class="muted">Für Scans/Fotos ohne Textebene (OCR) und weitere
-        Formate (PPTX, XLSX, HTML) → Markdown. Kann beim ersten Mal einige
-        Minuten dauern (OCR-Modelle werden geladen).</span>
+      <div class="card">
+        <div class="card-head">
+          <div class="ic"><svg class="i"><use href="#i-file"/></svg></div>
+          <div class="grow"><h3>Erzeugte Dateien</h3><p>Neueste zuerst.</p></div>
+        </div>
+        <ul class="outputs" id="outputs"></ul>
+      </div>
     </div>
-    <div id="ingestmsg"></div>
-    <h3>images/ &nbsp;<span class="muted">(Abbildungen)</span></h3>
-    <ul class="list files" id="images"></ul>
-    <div class="row"><input type="file" id="up-images" multiple>
-      <button class="sm" onclick="uploadFiles('images')">Hochladen</button></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="step">2</span> editorial.json</h2>
-    <div class="row" style="margin-bottom:8px">
-      <button id="btn-generate" class="ghost" onclick="generateEditorial()">Aus sources/ generieren (Claude)</button>
+    <div class="preview hidden" id="preview">
+      <div class="preview-bar"><svg class="i sm"><use href="#i-eye"/></svg><span id="previewName" style="flex:1"></span>
+        <a class="btn ghost sm" id="previewOpen" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-ext"/></svg>Neuer Tab</a>
+        <button class="btn ghost icon sm" onclick="closePreview()" aria-label="Vorschau schliessen"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <iframe id="previewFrame" title="PDF-Vorschau"></iframe>
     </div>
-    <div class="hint">Erzeugt <b>editorial.json</b> automatisch aus
-      <b>sources/</b> (vorherige Version wird als
-      <b>editorial.json.bak</b> gesichert). Ergebnis unten danach immer
-      <b>inhaltlich prüfen</b> – es gibt keinen automatischen Fakten-Check.</div>
-    <div id="genmsg"></div>
-    <div class="row" style="margin-bottom:8px">
-      <input type="file" id="up-haupttext" accept=".md,.markdown,text/markdown">
-      <button class="sm ghost" onclick="uploadHaupttext()">Haupttext aus Markdown ersetzen</button>
-    </div>
-    <div class="muted" style="margin-bottom:8px">Alternative zu „generieren": ein
-      bereits fertig gegliederter Text (eigene Überschriften). Ersetzt nur
-      den Haupttext, der Rest von editorial.json bleibt erhalten.</div>
-    <div id="htmsg"></div>
-    <textarea id="editor" spellcheck="false"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button onclick="saveEditorial()">Validieren &amp; speichern</button>
-      <button class="ghost" onclick="loadEditorial()">Neu laden</button>
-    </div>
-    <div id="editmsg"></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="step">3</span> Titelseite <span class="muted" style="text-transform:none">(optional)</span></h2>
-    <div class="hint">Vollflächiges Titelbild mit Text-Overlay. Ohne Bild
-      fällt das Cover automatisch auf ein einfaches Textlayout zurück –
-      dieser Schritt kann übersprungen werden.</div>
-    <h3>Titelbild</h3>
-    <div id="cover-current" class="muted" style="margin-bottom:6px"></div>
-    <div class="row"><input type="file" id="up-cover" accept="image/*">
-      <button class="sm" onclick="uploadCover()">Hochladen &amp; setzen</button></div>
-    <h3>Überzeile (Kicker)</h3>
-    <input type="text" id="ts-kicker" placeholder="z. B. KSS (Vor-)Geschichte">
-    <h3>Titelzeilen &nbsp;<span class="muted">(eine pro Zeile, max. 4)</span></h3>
-    <textarea id="ts-zeilen" style="min-height:80px" placeholder="3 Eisenzeit&#10;3.1 Kelten"></textarea>
-    <h3>Autor</h3>
-    <input type="text" id="ts-autor" placeholder="z. B. Daniel Rutz">
-    <h3>Klasse</h3>
-    <input type="text" id="ts-klasse" placeholder="z. B. KSS 2025/26 – Klasse 1IP">
-    <h3>E-Mail</h3>
-    <input type="text" id="ts-email" placeholder="z. B. daniel.rutz@kantisargans.ch">
-    <div class="row" style="margin-top:10px">
-      <button onclick="saveTitelseite()">Titelseite speichern</button>
-    </div>
-    <div id="tsmsg"></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="step">4</span> PDF bauen</h2>
-    <div class="hint"><b>Lehrer</b>-Version enthält Lehrerhinweise und
-      Evidenzbasis, <b>Schüler</b>-Version nicht. „Lösungen" hängt
-      unabhängig davon einen Lösungsanhang an – beliebig kombinierbar.</div>
-    <div class="row">
-      <label class="chk"><input type="radio" name="variant" value="teacher" checked> Lehrer</label>
-      <label class="chk"><input type="radio" name="variant" value="student"> Schüler</label>
-      <label class="chk"><input type="checkbox" id="sol"> Lösungen</label>
-      <button id="btn-build" onclick="buildUnit()">PDF bauen</button>
-    </div>
-    <div id="buildmsg"></div>
-    <div id="pdfs"></div>
-
-    <h3>Andere Formate &nbsp;<span class="muted">(export.py, statt PDF)</span></h3>
-    <div class="row">
-      <select id="exportFormat">
-        <option value="docx">Word (.docx)</option>
-        <option value="epub">EPUB (.epub)</option>
-        <option value="odt">OpenDocument (.odt)</option>
-      </select>
-      <button class="ghost" onclick="exportUnit()">Exportieren</button>
-    </div>
-    <div class="muted" style="margin-top:6px">Nutzt dieselbe Lehrer/Schüler-
-      und Lösungen-Auswahl wie oben.</div>
-    <div id="exportmsg"></div>
-  </div>
+  </section>
 </template>
 
+<!-- ===== Dialoge ===== -->
+<dialog id="dlgNew">
+  <form method="dialog" onsubmit="createUnit(event)">
+    <div class="dlg-body">
+      <h2>Neue Einheit</h2>
+      <p>Der Kurzname wird zum Ordnernamen. Titel, Fach und Stufe legst du später im Inhalt fest.</p>
+      <label class="field">Kurzname <small>Buchstaben, Ziffern, . _ -</small>
+        <input type="text" id="newUnit" placeholder="z. B. 003-roemische-republik" pattern="[A-Za-z0-9._\-]+" required autocomplete="off"></label>
+      <div class="result" id="newmsg"></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" onclick="dlgNew.close()">Abbrechen</button>
+      <button class="btn" type="submit"><svg class="i"><use href="#i-plus"/></svg>Anlegen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirm">
+  <div class="dlg-body"><h2 id="cfTitle">Löschen?</h2><p id="cfText" style="margin:0"></p></div>
+  <div class="dlg-foot">
+    <button class="btn ghost" value="no" onclick="dlgConfirm.close('no')">Abbrechen</button>
+    <button class="btn" style="background:var(--err)" onclick="dlgConfirm.close('yes')"><svg class="i"><use href="#i-trash"/></svg>Löschen</button>
+  </div>
+</dialog>
+
+<dialog id="dlgHelp" class="wide">
+  <div class="dlg-body">
+    <h2>So funktioniert's</h2>
+    <p>Ein LLM entwirft nur die Struktur (<b>editorial.json</b>), gesetzt wird deterministisch mit Typst.</p>
+    <ol class="help-steps">
+      <li><div>Material in <b>sources/</b> hochladen (Texte, PDFs, Scans) – bei Scans und Fotos danach <b>Konvertieren</b>.</div></li>
+      <li><div><b>editorial.json</b> mit Claude generieren oder von Hand schreiben.</div></li>
+      <li><div>Ergebnis <b>inhaltlich prüfen</b> – es gibt keinen automatischen Fakten-Check.</div></li>
+      <li><div>Titelseite gestalten (optional).</div></li>
+      <li><div>PDF bauen oder in ein anderes Format exportieren.</div></li>
+    </ol>
+    <h3 style="font-size:15px;margin:22px 0 10px">Tastenkürzel</h3>
+    <div class="keys">
+      <span><kbd>Strg</kbd> <kbd>S</kbd></span><span>editorial.json validieren &amp; speichern</span>
+      <span><kbd>Strg</kbd> <kbd>Enter</kbd></span><span>PDF bauen</span>
+      <span><kbd>Alt</kbd> <kbd>1</kbd>–<kbd>4</kbd></span><span>Arbeitsschritt wechseln</span>
+      <span><kbd>/</kbd></span><span>Einheit suchen</span>
+    </div>
+    <details class="log" style="margin-top:22px">
+      <summary>Terminal-Befehle (Fallback)</summary>
+      <div style="padding:12px 14px;font-size:13.5px">
+        Falls der Docker-Socket nicht verfügbar ist, auf dem Server im Projektordner:
+        <pre class="cmd">docker compose --profile ingest run --rm ingest python ingest.py units/&lt;einheit&gt;</pre>
+        <pre class="cmd">docker exec ctc python export.py units/&lt;einheit&gt; --format docx</pre>
+      </div>
+    </details>
+  </div>
+  <div class="dlg-foot"><button class="btn" onclick="dlgHelp.close()">Verstanden</button></div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
 <script>
-let current = null;
+const $ = id => document.getElementById(id);
+const TABS = ['material','inhalt','titelseite','ausgabe'];
+let current = undefined, tab = 'material', units = [], detail = null;
+let savedText = '', fresh = null;
 
-async function j(url, opts){ const r = await fetch(url, opts); if(!r.ok && r.status>=500) throw new Error(await r.text()); return r; }
+/* ---------- Helfer ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (n, cls='') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
+const api = u => `/api/units/${encodeURIComponent(current)}${u}`;
 
+async function call(url, opts){
+  let r;
+  try{ r = await fetch(url, opts); }
+  catch(e){ throw new Error('Server nicht erreichbar.'); }
+  let body = null;
+  const ct = r.headers.get('content-type') || '';
+  body = ct.includes('json') ? await r.json() : await r.text();
+  if(!r.ok){
+    const d = body && body.detail;
+    throw new Error(typeof d === 'string' ? d : (Array.isArray(d) ? d.map(x=>x.msg).join('; ') : `Fehler ${r.status}`));
+  }
+  return body;
+}
+const postJson = (url, data, method='POST') => call(url, {method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+
+function toast(text, kind='ok', ms=4200){
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind; t.setAttribute('role', kind==='err' ? 'alert' : 'status');
+  t.innerHTML = icon(kind==='err' ? 'alert' : kind==='info' ? 'info' : 'check') + `<div>${esc(text)}</div>`;
+  $('toasts').appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 220); }, ms);
+}
+
+function busy(btn, on, label){
+  if(!btn) return;
+  btn.classList.toggle('busy', on); btn.disabled = on;
+  btn.setAttribute('aria-busy', on);
+}
+
+function result(el, ok, text, log){
+  el.innerHTML = '';
+  if(text){
+    const m = document.createElement('div'); m.className = 'msg ' + (ok ? 'ok' : 'err');
+    m.innerHTML = icon(ok ? 'check' : 'alert') + '<div></div>';
+    m.lastChild.textContent = text; el.appendChild(m);
+  }
+  if(log){
+    const d = document.createElement('details'); d.className = 'log'; if(!ok) d.open = true;
+    d.innerHTML = '<summary>Protokoll</summary><pre></pre>'; d.querySelector('pre').textContent = log;
+    el.appendChild(d);
+  }
+}
+
+/* Laufende Jobs mit Zeitanzeige */
+function job(el, text){
+  el.innerHTML = `<div class="job" role="status"><div class="row" style="justify-content:space-between">
+    <span>${esc(text)}</span><span class="t">0:00</span></div><div class="bar"><i></i></div></div>`;
+  const t0 = Date.now(), tEl = el.querySelector('.t');
+  const iv = setInterval(()=>{ const s = Math.floor((Date.now()-t0)/1000);
+    tEl.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }, 1000);
+  return () => { clearInterval(iv); el.innerHTML = ''; };
+}
+
+function ago(ts){
+  const s = Math.max(0, Date.now()/1000 - ts);
+  if(s < 60) return 'gerade eben';
+  if(s < 3600) return `vor ${Math.round(s/60)} Min.`;
+  if(s < 86400) return `vor ${Math.round(s/3600)} Std.`;
+  return new Date(ts*1000).toLocaleDateString('de-CH', {day:'numeric', month:'short', year:'numeric'});
+}
+const kb = n => n > 1e6 ? (n/1e6).toFixed(1)+' MB' : Math.max(1, Math.round(n/1e3))+' kB';
+const extOf = n => (n.split('.').pop() || '').toLowerCase();
+
+/* ---------- Theme & Navigation ---------- */
+function applyTheme(){
+  const t = localStorage.getItem('ctc-theme');
+  if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  $('themeBtn').innerHTML = icon(dark ? 'sun' : 'moon');
+}
+function toggleTheme(){
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  try{ localStorage.setItem('ctc-theme', dark ? 'light' : 'dark'); }catch{}
+  applyTheme();
+}
+function toggleNav(on){ $('app').classList.toggle('nav-open', on); }
+function openHelp(){ $('dlgHelp').showModal(); }
+
+/* ---------- Status ---------- */
 async function health(){
-  try{ const h = await (await fetch('/api/health')).json();
-    document.getElementById('status').textContent =
-      h.typst ? ('Typst bereit — ' + h.typst_version) : 'ACHTUNG: Typst nicht gefunden';
-  }catch(e){ document.getElementById('status').textContent = 'Server-Fehler'; }
+  const el = $('status');
+  try{
+    const h = await call('/api/health');
+    el.innerHTML = `<span class="dot ${h.typst ? 'ok' : 'err'}"></span>` + esc(h.typst ? h.typst_version : 'Typst nicht gefunden');
+    el.title = h.typst ? 'Render-System bereit' : 'Typst ist nicht installiert';
+  }catch{ el.innerHTML = '<span class="dot err"></span>Server-Fehler'; }
 }
 
+/* ---------- Units ---------- */
 async function loadUnits(){
-  const units = await (await fetch('/api/units')).json();
-  const ul = document.getElementById('units'); ul.innerHTML='';
-  units.forEach(u=>{
-    const li=document.createElement('li');
-    li.textContent=u.name; li.className = (u.name===current?'active':'');
-    li.onclick=()=>selectUnit(u.name); ul.appendChild(li);
+  try{ units = await call('/api/units'); }catch(e){ toast(e.message, 'err'); units = []; }
+  renderUnits();
+}
+function renderUnits(){
+  const q = ($('unitSearch').value || '').trim().toLowerCase();
+  const ul = $('units'); ul.innerHTML = '';
+  const list = units.filter(u => !q || u.name.toLowerCase().includes(q) || (u.meta?.titel || '').toLowerCase().includes(q));
+  list.forEach(u => {
+    const li = document.createElement('li');
+    const ttl = u.meta?.titel && u.meta.titel !== 'Neue Einheit' ? u.meta.titel : u.name;
+    const initial = (ttl.replace(/^[\d\s._-]+/, '')[0] || ttl[0] || '?').toUpperCase();
+    li.innerHTML = `<button aria-current="${u.name===current}"><span class="unit-avatar">${esc(initial)}</span>
+      <span class="unit-txt"><div class="unit-ttl">${esc(ttl)}</div><div class="unit-slug">${esc([u.meta?.fach, u.name].filter(Boolean).join(' · '))}</div></span></button>`;
+    li.firstChild.onclick = () => { location.hash = `#/${encodeURIComponent(u.name)}/${tab}`; toggleNav(false); };
+    ul.appendChild(li);
+  });
+  if(!list.length) ul.innerHTML = `<li class="unit-empty">${q ? 'Keine Treffer.' : 'Noch keine Einheiten.'}</li>`;
+}
+
+function openNewUnit(){ $('newUnit').value=''; $('newmsg').innerHTML=''; $('dlgNew').showModal(); toggleNav(false); }
+async function createUnit(ev){
+  ev.preventDefault();
+  const name = $('newUnit').value.trim(); if(!name) return false;
+  try{
+    await postJson('/api/units', {name});
+    $('dlgNew').close(); await loadUnits();
+    location.hash = `#/${encodeURIComponent(name)}/material`;
+    toast(`Einheit „${name}" angelegt.`);
+  }catch(e){ result($('newmsg'), false, e.message); }
+  return false;
+}
+
+/* ---------- Routing ---------- */
+function isDirty(){ const ed = $('editor'); return ed && ed.value !== savedText; }
+
+async function route(){
+  const [, u, t] = (location.hash.match(/^#\/([^/]+)\/?([a-z]*)/) || []);
+  const name = u ? decodeURIComponent(u) : null;
+  const newTab = TABS.includes(t) ? t : 'material';
+  if(name !== current){
+    if(isDirty() && !confirm('editorial.json hat ungespeicherte Änderungen. Trotzdem wechseln?')){
+      history.replaceState(null, '', `#/${encodeURIComponent(current)}/${tab}`); return;
+    }
+    current = name; tab = newTab; await renderUnit();
+  } else if(newTab !== tab){ tab = newTab; showTab(); }
+  renderUnits();
+}
+function go(t){ location.hash = `#/${encodeURIComponent(current)}/${t}`; }
+
+async function renderUnit(){
+  const main = $('main'); main.innerHTML = '';
+  savedText = '';
+  if(!current){ main.appendChild($('tpl-welcome').content.cloneNode(true)); $('mobileTitle').textContent = 'Unterrichtswerkstatt'; return; }
+  main.appendChild($('tpl-unit').content.cloneNode(true));
+  $('u-slug').textContent = current;
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.tab));
+  setupDrops(); setupEditor(); setupOutputOptions();
+  showTab();
+  try{ await loadEditorial(); await refreshDetail(); }
+  catch(e){ toast(e.message, 'err'); }
+}
+
+function showTab(){
+  TABS.forEach(t => {
+    const b = $('tab-'+t), p = $('p-'+t); if(!b) return;
+    const on = t === tab;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.classList.toggle('hidden', !on);
   });
 }
 
-async function createUnit(){
-  const name=document.getElementById('newUnit').value.trim(); if(!name) return;
-  const r=await fetch('/api/units',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name})});
-  if(r.ok){ document.getElementById('newUnit').value=''; await loadUnits(); selectUnit(name); }
-  else alert((await r.json()).detail || 'Fehler');
-}
-
-async function selectUnit(name){
-  current=name; await loadUnits();
-  const tpl=document.getElementById('tpl-unit').content.cloneNode(true);
-  const main=document.getElementById('main'); main.innerHTML=''; main.appendChild(tpl);
-  document.getElementById('u-title').textContent=name;
-  await loadEditorial(); await refreshDetail();
-}
-
+/* ---------- Detail ---------- */
 async function refreshDetail(){
-  const d=await (await fetch(`/api/units/${current}`)).json();
-  renderFiles('sources', d.sources); renderFiles('images', d.images);
-  const box=document.getElementById('pdfs');
-  box.innerHTML = d.pdfs.length ? ('<h3>PDFs</h3>' + d.pdfs.map(p=>
-    `<div><a class="pdf" href="/api/units/${current}/pdf/${encodeURIComponent(p)}" target="_blank">↧ ${p}</a></div>`).join('')) : '';
+  detail = await call(api(''));
+  const m = detail.meta || {};
+  const titel = m.titel && m.titel !== 'Neue Einheit' ? m.titel : current;
+  $('u-title').textContent = titel; $('mobileTitle').textContent = titel;
+  document.title = `${titel} · Unterrichtswerkstatt`;
+  $('u-chips').innerHTML = [m.fach, m.stufe, m.dauer].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  renderSources(detail.sources); renderImages(detail.images); renderOutputs(detail.outputs || []);
+  updateProgress();
 }
 
-function renderFiles(kind, files){
-  const ul=document.getElementById(kind); if(!ul) return; ul.innerHTML='';
-  files.forEach(f=>{
-    const li=document.createElement('li');
-    li.innerHTML=`<span>${f}</span>`;
-    const b=document.createElement('button'); b.className='sm ghost'; b.textContent='×';
-    b.onclick=()=>delFile(kind,f); li.appendChild(b); ul.appendChild(li);
+function updateProgress(){
+  if(!detail || !$('tab-material')) return;
+  const ns = detail.sources.length, ni = detail.images.length, no = (detail.outputs||[]).length;
+  let ed = {}; try{ ed = JSON.parse(savedText || '{}'); }catch{}
+  const ht = (ed.haupttext || []).filter(b => b.text !== '...').length;
+  const ts = ed.meta?.titelseite || {};
+  const set = (t, done, sub) => { $('tab-'+t).classList.toggle('done', done); $('sub-'+t).textContent = sub; };
+  set('material', ns > 0, ns ? `${ns} Quelle${ns===1?'':'n'} · ${ni} Bild${ni===1?'':'er'}` : 'Noch leer');
+  set('inhalt', ht > 0, ht ? `${ht} ${ht===1?'Block':'Blöcke'} im Haupttext` : 'Noch nicht erzeugt');
+  set('titelseite', !!(ts.bild || (ts.zeilen||[]).length), ts.bild ? 'Mit Titelbild' : (ts.zeilen||[]).length ? 'Ohne Bild' : 'optional');
+  set('ausgabe', no > 0, no ? `${no} Datei${no===1?'':'en'}` : 'Noch nichts gebaut');
+}
+
+/* ---------- Dateien ---------- */
+function setupDrops(){
+  document.querySelectorAll('.drop').forEach(z => {
+    const inp = z.querySelector('input');
+    ['dragenter','dragover'].forEach(e => z.addEventListener(e, ev => { ev.preventDefault(); z.classList.add('over'); }));
+    ['dragleave','drop'].forEach(e => z.addEventListener(e, () => z.classList.remove('over')));
+    z.addEventListener('drop', ev => {
+      ev.preventDefault();
+      if(!ev.dataTransfer.files.length) return;
+      if(z.dataset.kind) uploadFiles(z.dataset.kind, ev.dataTransfer.files);
+      else if(inp.id === 'up-cover') uploadCover(ev.dataTransfer.files[0]);
+    });
+    if(z.dataset.kind) inp.onchange = () => { uploadFiles(z.dataset.kind, inp.files); };
   });
-  if(!files.length){ const li=document.createElement('li'); li.className='muted';
-    li.textContent='(leer)'; ul.appendChild(li); }
 }
 
-async function uploadFiles(kind){
-  const inp=document.getElementById('up-'+kind); if(!inp.files.length) return;
-  const fd=new FormData(); [...inp.files].forEach(f=>fd.append('files',f));
-  await fetch(`/api/units/${current}/upload?kind=${kind}`,{method:'POST',body:fd});
-  inp.value=''; refreshDetail();
+function renderSources(files){
+  const ul = $('sources'); ul.innerHTML = '';
+  if(!files.length){ ul.innerHTML = '<li class="empty">Noch keine Quellen</li>'; return; }
+  files.forEach(f => {
+    const e = extOf(f), li = document.createElement('li');
+    li.innerHTML = `<span class="ext ${esc(e)}">${esc(e.slice(0,4))}</span><span class="nm" title="${esc(f)}">${esc(f)}</span>
+      <button class="btn ghost icon sm danger" aria-label="${esc(f)} löschen" title="Löschen">${icon('trash','sm')}</button>`;
+    li.querySelector('button').onclick = () => delFile('sources', f);
+    ul.appendChild(li);
+  });
 }
-async function delFile(kind,name){
-  await fetch(`/api/units/${current}/file?kind=${kind}&name=${encodeURIComponent(name)}`,{method:'DELETE'});
+
+function coverName(){ try{ return JSON.parse(savedText).meta?.titelseite?.bild; }catch{ return null; } }
+
+function renderImages(files){
+  const g = $('images'); g.innerHTML = '';
+  const cover = coverName();
+  files.forEach(f => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    d.innerHTML = `<img loading="lazy" alt="${esc(f)}" src="${api('/image/'+encodeURIComponent(f))}">
+      ${f===cover ? '<span class="badge">Titelbild</span>' : ''}
+      <span class="cap">${esc(f)}</span>
+      <button class="btn icon sm del" aria-label="${esc(f)} löschen" title="Löschen">${icon('trash','sm')}</button>`;
+    d.querySelector('button').onclick = () => delFile('images', f);
+    g.appendChild(d);
+  });
+}
+
+async function uploadFiles(kind, files){
+  if(!files || !files.length) return;
+  const fd = new FormData(); [...files].forEach(f => fd.append('files', f));
+  const n = files.length;
+  toast(`Lade ${n} Datei${n===1?'':'en'} hoch …`, 'info', 1800);
+  try{
+    await call(api(`/upload?kind=${kind}`), {method:'POST', body:fd});
+    toast(`${n} Datei${n===1?'':'en'} hochgeladen.`);
+  }catch(e){ toast(e.message, 'err'); }
+  document.querySelectorAll(`.drop[data-kind=${kind}] input`).forEach(i => i.value = '');
   refreshDetail();
 }
 
-async function loadEditorial(){
-  const t=await (await fetch(`/api/units/${current}/editorial`)).text();
-  const el=document.getElementById('editor'); if(el){ try{ el.value=JSON.stringify(JSON.parse(t),null,2);}catch{ el.value=t; } }
-  const m=document.getElementById('editmsg'); if(m) m.innerHTML='';
-  try{ loadTitelseiteForm(JSON.parse(t)); }catch{}
+async function confirmDlg(title, text){
+  $('cfTitle').textContent = title; $('cfText').textContent = text;
+  const d = $('dlgConfirm'); d.returnValue = ''; d.showModal();
+  return new Promise(res => d.addEventListener('close', () => res(d.returnValue === 'yes'), {once:true}));
 }
 
-function loadTitelseiteForm(data){
-  const ts=(data.meta && data.meta.titelseite) || {};
-  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
-  set('ts-kicker', ts.kicker);
-  set('ts-zeilen', (ts.zeilen||[]).join('\n'));
-  set('ts-autor', ts.autor);
-  set('ts-klasse', ts.klasse);
-  set('ts-email', ts.email);
-  const cur=document.getElementById('cover-current');
-  if(cur) cur.textContent = ts.bild ? `Aktuell: ${ts.bild}` : 'Kein Titelbild gesetzt.';
-}
-
-async function saveTitelseite(){
-  const m=document.getElementById('tsmsg');
-  let data; try{ data=JSON.parse(document.getElementById('editor').value); }
-  catch(e){ m.className='msg err'; m.textContent='JSON-Syntaxfehler im editorial.json-Editor: '+e.message; return; }
-  data.meta = data.meta || {};
-  const prevBild = (data.meta.titelseite && data.meta.titelseite.bild) || undefined;
-  const zeilen = document.getElementById('ts-zeilen').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const ts = {
-    kicker: document.getElementById('ts-kicker').value.trim(),
-    zeilen,
-    autor: document.getElementById('ts-autor').value.trim(),
-    klasse: document.getElementById('ts-klasse').value.trim(),
-    email: document.getElementById('ts-email').value.trim(),
-  };
-  if(prevBild) ts.bild = prevBild;
-  Object.keys(ts).forEach(k=>{ if(!ts[k] || (Array.isArray(ts[k]) && !ts[k].length)) delete ts[k]; });
-  data.meta.titelseite = ts;
-  const r=await fetch(`/api/units/${current}/editorial`,{method:'PUT',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  const res=await r.json();
-  if(res.ok){ m.className='msg ok'; m.textContent='Titelseite gespeichert.'
-      + (res.warnings&&res.warnings.length?('\n'+res.warnings.join('\n')):''); await loadEditorial(); }
-  else { m.className='msg err'; m.textContent='Schema-Fehler:\n- '+res.errors.join('\n- '); }
-}
-
-async function uploadCover(){
-  const inp=document.getElementById('up-cover'); if(!inp.files.length) return;
-  const m=document.getElementById('tsmsg');
-  const fd=new FormData(); fd.append('files', inp.files[0]);
-  await fetch(`/api/units/${current}/upload?kind=images`,{method:'POST',body:fd});
-  let data; try{ data=JSON.parse(document.getElementById('editor').value); }
-  catch(e){ m.className='msg err'; m.textContent='Bild hochgeladen, aber editorial.json hat einen Syntaxfehler: '+e.message; inp.value=''; await refreshDetail(); return; }
-  data.meta = data.meta || {};
-  data.meta.titelseite = data.meta.titelseite || {};
-  data.meta.titelseite.bild = _safeUploadName(inp.files[0].name);
-  const r=await fetch(`/api/units/${current}/editorial`,{method:'PUT',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  const res=await r.json();
-  if(res.ok){ m.className='msg ok'; m.textContent='Titelbild hochgeladen & gesetzt.'; await loadEditorial(); }
-  else { m.className='msg err'; m.textContent='Bild hochgeladen, aber Speichern fehlgeschlagen:\n- '+res.errors.join('\n- '); }
-  inp.value=''; await refreshDetail();
-}
-
-function _safeUploadName(name){
-  name = name.split(/[\\/]/).pop();
-  return name.replace(/[^A-Za-z0-9._ \-]/g, '_').trim();
-}
-
-async function saveEditorial(){
-  const m=document.getElementById('editmsg');
-  let data; try{ data=JSON.parse(document.getElementById('editor').value); }
-  catch(e){ m.className='msg err'; m.textContent='JSON-Syntaxfehler: '+e.message; return; }
-  const r=await fetch(`/api/units/${current}/editorial`,{method:'PUT',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  const res=await r.json();
-  if(res.ok){ m.className='msg ok'; m.textContent='Gespeichert & schema-valide.'
-      + (res.warnings&&res.warnings.length?('\n'+res.warnings.join('\n')):''); }
-  else { m.className='msg err'; m.textContent='Schema-Fehler:\n- '+res.errors.join('\n- '); }
-}
-
-async function generateEditorial(){
-  const btn=document.getElementById('btn-generate'); btn.disabled=true; btn.textContent='generiert … (kann 1-2 Minuten dauern)';
-  const m=document.getElementById('genmsg');
-  m.innerHTML='';
-  const r=await fetch(`/api/units/${current}/generate`,{method:'POST'});
-  const res=await r.json();
-  if(res.ok){
-    m.innerHTML='<div class="msg ok">Generiert. Bitte inhaltlich pruefen (Fakten-Check!), bevor gebaut wird.</div>';
-    if(res.log) m.innerHTML+=`<div class="log">${res.log}</div>`;
-    await loadEditorial();
-  } else {
-    m.innerHTML=`<div class="msg err">Generierung fehlgeschlagen.</div><div class="log">${res.log||res.detail||''}</div>`;
-  }
-  btn.disabled=false; btn.textContent='Aus sources/ generieren (Claude)';
-}
-
-async function uploadHaupttext(){
-  const inp=document.getElementById('up-haupttext'); if(!inp.files.length) return;
-  const fd=new FormData(); fd.append('file', inp.files[0]);
-  const m=document.getElementById('htmsg');
-  const r=await fetch(`/api/units/${current}/haupttext`,{method:'POST',body:fd});
-  const res=await r.json();
-  if(res.ok){
-    m.className='msg ok';
-    m.textContent=`Haupttext ersetzt (${res.bloecke} Block${res.bloecke===1?'':'e'}). Bitte pruefen.`
-      + (res.warnings&&res.warnings.length?('\n'+res.warnings.join('\n')):'');
-    await loadEditorial();
-  } else {
-    m.className='msg err';
-    m.textContent='Fehler:\n- '+(res.errors||[res.detail||'Unbekannter Fehler']).join('\n- ');
-  }
-  inp.value='';
+async function delFile(kind, name){
+  if(!await confirmDlg('Datei löschen?', `„${name}" wird endgültig aus ${kind}/ entfernt.`)) return;
+  try{ await call(api(`/file?kind=${kind}&name=${encodeURIComponent(name)}`), {method:'DELETE'}); toast(`„${name}" gelöscht.`); }
+  catch(e){ toast(e.message, 'err'); }
+  refreshDetail();
 }
 
 async function ingestSources(){
-  const btn=document.getElementById('btn-ingest'); btn.disabled=true; btn.textContent='konvertiert …';
-  const m=document.getElementById('ingestmsg'); m.innerHTML='';
-  const r=await fetch(`/api/units/${current}/ingest`,{method:'POST'});
-  const res=await r.json();
-  if(res.ok){ m.innerHTML='<div class="msg ok">sources/ konvertiert.</div>'; }
-  else { m.innerHTML=`<div class="msg err">Konvertierung fehlgeschlagen.</div>`; }
-  if(res.log) m.innerHTML+=`<div class="log">${res.log}</div>`;
-  btn.disabled=false; btn.textContent='sources/ konvertieren (ingest.py)';
-  refreshDetail();
+  const btn = $('btn-ingest'); busy(btn, true);
+  const stop = job($('ingestmsg'), 'Konvertiere Quellen (Docling/OCR) …');
+  try{
+    const res = await call(api('/ingest'), {method:'POST'});
+    stop(); result($('ingestmsg'), res.ok, res.ok ? 'Quellen konvertiert.' : 'Konvertierung fehlgeschlagen.', res.log);
+    toast(res.ok ? 'Quellen konvertiert.' : 'Konvertierung fehlgeschlagen.', res.ok ? 'ok' : 'err');
+  }catch(e){ stop(); result($('ingestmsg'), false, e.message); }
+  busy(btn, false); refreshDetail();
+}
+
+/* ---------- editorial.json ---------- */
+function setupEditor(){
+  const ed = $('editor');
+  let timer;
+  ed.addEventListener('input', () => { markDirty(); clearTimeout(timer); timer = setTimeout(checkJson, 250); });
+  ed.addEventListener('keydown', e => {
+    if(e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+      const s = ed.selectionStart, en = ed.selectionEnd;
+      if(s === en && !e.shiftKey){ ed.setRangeText('  ', s, en, 'end'); }
+      else{
+        const ls = ed.value.lastIndexOf('\n', s - 1) + 1;
+        const block = ed.value.slice(ls, en);
+        const out = e.shiftKey ? block.replace(/^ {1,2}/gm, '') : block.replace(/^/gm, '  ');
+        ed.setRangeText(out, ls, en, 'select');
+      }
+      ed.dispatchEvent(new Event('input'));
+    }
+  });
+}
+
+function markDirty(){ const d = $('dirty'); if(d) d.classList.toggle('hidden', !isDirty()); }
+
+function checkJson(){
+  const el = $('jsonStatus'), ed = $('editor'); if(!el) return null;
+  try{ const data = JSON.parse(ed.value); el.className = 'status ok'; el.innerHTML = icon('check','sm') + 'Gültiges JSON'; return data; }
+  catch(e){
+    let pos = +(e.message.match(/position (\d+)/) || [])[1];
+    let where = '';
+    if(!isNaN(pos)){ const before = ed.value.slice(0, pos); where = ` – Zeile ${before.split('\n').length}`; }
+    el.className = 'status err'; el.innerHTML = icon('alert','sm') + esc('Syntaxfehler' + where);
+    el.title = e.message; return null;
+  }
+}
+
+async function loadEditorial(){
+  const t = await call(api('/editorial'));
+  const txt = typeof t === 'string' ? t : JSON.stringify(t);
+  let pretty = txt; try{ pretty = JSON.stringify(JSON.parse(txt), null, 2); }catch{}
+  savedText = pretty;
+  const ed = $('editor'); if(ed){ ed.value = pretty; }
+  markDirty(); checkJson();
+  try{ loadTitelseiteForm(JSON.parse(txt)); }catch{}
+  updateProgress();
+}
+
+async function reloadEditorial(){
+  if(isDirty() && !confirm('Ungespeicherte Änderungen verwerfen und neu laden?')) return;
+  await loadEditorial(); $('editmsg').innerHTML = ''; toast('editorial.json neu geladen.', 'info');
+}
+
+function formatJson(){
+  const d = checkJson(); if(!d){ toast('Formatieren nicht möglich: JSON enthält einen Syntaxfehler.', 'err'); return; }
+  $('editor').value = JSON.stringify(d, null, 2); markDirty();
+}
+
+async function putEditorial(data){ return postJson(api('/editorial'), data, 'PUT'); }
+
+async function saveEditorial(){
+  const m = $('editmsg'), btn = $('btn-save');
+  const data = checkJson();
+  if(!data){ result(m, false, 'JSON-Syntaxfehler – bitte zuerst beheben. ' + ($('jsonStatus').title || '')); return; }
+  busy(btn, true);
+  try{
+    const res = await putEditorial(data);
+    if(res.ok){
+      savedText = $('editor').value; markDirty();
+      result(m, true, 'Gespeichert & schema-valide.' + (res.warnings?.length ? '\n' + res.warnings.join('\n') : ''));
+      toast('editorial.json gespeichert.');
+      loadTitelseiteForm(data); await refreshDetail(); loadUnits();
+    } else result(m, false, 'Schema-Fehler:\n• ' + res.errors.join('\n• '));
+  }catch(e){ result(m, false, e.message); }
+  busy(btn, false);
+}
+
+async function generateEditorial(){
+  if(isDirty() && !confirm('Der Editor enthält ungespeicherte Änderungen, die beim Generieren überschrieben werden. Fortfahren?')) return;
+  const btn = $('btn-generate'); busy(btn, true);
+  const stop = job($('genmsg'), 'Claude arbeitet die Quellen durch – das dauert meist 1–2 Minuten …');
+  try{
+    const res = await call(api('/generate'), {method:'POST'});
+    stop();
+    result($('genmsg'), res.ok, res.ok ? 'Generiert. Bitte inhaltlich prüfen (Fakten-Check!), bevor gebaut wird.' : 'Generierung fehlgeschlagen.', res.log);
+    toast(res.ok ? 'editorial.json generiert.' : 'Generierung fehlgeschlagen.', res.ok ? 'ok' : 'err');
+    if(res.ok){ await loadEditorial(); await refreshDetail(); loadUnits(); }
+  }catch(e){ stop(); result($('genmsg'), false, e.message); }
+  busy(btn, false);
+}
+
+async function uploadHaupttext(){
+  const inp = $('up-haupttext'); if(!inp.files.length) return;
+  if(isDirty() && !confirm('Ungespeicherte Änderungen im Editor gehen verloren. Fortfahren?')){ inp.value=''; return; }
+  const fd = new FormData(); fd.append('file', inp.files[0]);
+  try{
+    const res = await call(api('/haupttext'), {method:'POST', body:fd});
+    if(res.ok){
+      result($('htmsg'), true, `Haupttext ersetzt (${res.bloecke} ${res.bloecke===1?'Block':'Blöcke'}). Bitte prüfen.`
+        + (res.warnings?.length ? '\n' + res.warnings.join('\n') : ''));
+      await loadEditorial(); refreshDetail();
+    } else result($('htmsg'), false, 'Fehler:\n• ' + (res.errors || ['Unbekannter Fehler']).join('\n• '));
+  }catch(e){ result($('htmsg'), false, e.message); }
+  inp.value = '';
+}
+
+/* ---------- Titelseite ---------- */
+function loadTitelseiteForm(data){
+  const ts = data.meta?.titelseite || {};
+  const set = (id, v) => { const el = $(id); if(el) el.value = v || ''; };
+  set('ts-kicker', ts.kicker); set('ts-zeilen', (ts.zeilen||[]).join('\n'));
+  set('ts-autor', ts.autor); set('ts-klasse', ts.klasse); set('ts-email', ts.email);
+  const cur = $('cover-current'); if(cur) cur.textContent = ts.bild ? ts.bild : 'Kein Titelbild gesetzt';
+  const img = $('coverImg');
+  if(img){
+    if(ts.bild){ img.src = api('/image/' + encodeURIComponent(ts.bild)); img.classList.remove('hidden');
+      img.onerror = () => img.classList.add('hidden'); }
+    else img.classList.add('hidden');
+  }
+  if(!(ts.zeilen||[]).length && data.meta?.titel && $('ts-zeilen')) $('ts-zeilen').placeholder = data.meta.titel;
+  renderCover();
+}
+
+function renderCover(){
+  if(!$('cpLines')) return;
+  const v = id => $(id).value.trim();
+  const lines = $('ts-zeilen').value.split('\n').map(s => s.trim()).filter(Boolean);
+  let titel = ''; try{ titel = JSON.parse(savedText).meta?.titel || ''; }catch{}
+  $('cpKick').textContent = v('ts-kicker');
+  $('cpLines').innerHTML = (lines.length ? lines : [titel || 'Titel']).slice(0,4).map(l => `<div>${esc(l)}</div>`).join('');
+  $('cpFoot').innerHTML = [v('ts-autor'), v('ts-klasse'), v('ts-email')].filter(Boolean).map(esc).join('<br>');
+}
+
+async function saveTitelseite(){
+  const m = $('tsmsg'), btn = $('btn-ts');
+  let data; try{ data = JSON.parse($('editor').value); }
+  catch(e){ result(m, false, 'JSON-Syntaxfehler im editorial.json-Editor (Schritt 2): ' + e.message); return; }
+  data.meta = data.meta || {};
+  const prevBild = data.meta.titelseite?.bild;
+  const ts = {
+    kicker: $('ts-kicker').value.trim(),
+    zeilen: $('ts-zeilen').value.split('\n').map(s => s.trim()).filter(Boolean),
+    autor: $('ts-autor').value.trim(), klasse: $('ts-klasse').value.trim(), email: $('ts-email').value.trim(),
+  };
+  if(ts.zeilen.length > 4) toast('Mehr als 4 Titelzeilen – nur die ersten vier passen gut aufs Cover.', 'info');
+  if(prevBild) ts.bild = prevBild;
+  Object.keys(ts).forEach(k => { if(!ts[k] || (Array.isArray(ts[k]) && !ts[k].length)) delete ts[k]; });
+  data.meta.titelseite = ts;
+  busy(btn, true);
+  try{
+    const res = await putEditorial(data);
+    if(res.ok){ result(m, true, 'Titelseite gespeichert.' + (res.warnings?.length ? '\n' + res.warnings.join('\n') : ''));
+      toast('Titelseite gespeichert.'); await loadEditorial(); refreshDetail(); }
+    else result(m, false, 'Schema-Fehler:\n• ' + res.errors.join('\n• '));
+  }catch(e){ result(m, false, e.message); }
+  busy(btn, false);
+}
+
+function _safeUploadName(name){ name = name.split(/[\\/]/).pop(); return name.replace(/[^A-Za-z0-9._ \-]/g, '_').trim(); }
+
+async function uploadCover(file){
+  const inp = $('up-cover'); file = file || inp.files[0]; if(!file) return;
+  const m = $('tsmsg');
+  const fd = new FormData(); fd.append('files', file);
+  try{
+    await call(api('/upload?kind=images'), {method:'POST', body:fd});
+    let data; try{ data = JSON.parse($('editor').value); }
+    catch(e){ result(m, false, 'Bild hochgeladen, aber editorial.json hat einen Syntaxfehler: ' + e.message); inp.value=''; refreshDetail(); return; }
+    data.meta = data.meta || {}; data.meta.titelseite = data.meta.titelseite || {};
+    data.meta.titelseite.bild = _safeUploadName(file.name);
+    const res = await putEditorial(data);
+    if(res.ok){ result(m, true, 'Titelbild hochgeladen & gesetzt.'); toast('Titelbild gesetzt.'); await loadEditorial(); }
+    else result(m, false, 'Bild hochgeladen, aber Speichern fehlgeschlagen:\n• ' + res.errors.join('\n• '));
+  }catch(e){ result(m, false, e.message); }
+  inp.value = ''; refreshDetail();
+}
+
+/* ---------- Ausgabe ---------- */
+function opts(){
+  return { variant: document.querySelector('input[name=variant]:checked').value, solutions: $('sol').checked };
+}
+function setupOutputOptions(){
+  const upd = () => {
+    const o = opts();
+    $('varHint').textContent = (o.variant === 'teacher'
+      ? 'Lehrerfassung: mit Lehrerhinweisen, Evidenzbasis und Zeitleisten-Belegen.'
+      : 'Schülerfassung: ohne Lehrerhinweise und Evidenzbasis.')
+      + (o.solutions ? ' Mit Lösungsanhang.' : '');
+  };
+  document.querySelectorAll('input[name=variant], #sol').forEach(i => i.onchange = upd); upd();
+}
+
+function renderOutputs(list){
+  const ul = $('outputs'); if(!ul) return; ul.innerHTML = '';
+  if(!list.length){ ul.innerHTML = '<li class="muted small" style="justify-content:center;border-style:dashed;background:transparent">Noch keine Dateien – baue links dein erstes PDF.</li>'; return; }
+  list.forEach(o => {
+    const e = extOf(o.name), isPdf = e === 'pdf';
+    const base = o.name.replace(current + '-', '').replace(/\.\w+$/, '');
+    const label = (base.startsWith('teacher') ? 'Lehrer' : 'Schüler') + (base.includes('loesung') ? ' + Lösungen' : '');
+    const href = isPdf ? api('/pdf/' + encodeURIComponent(o.name)) : api('/out/' + encodeURIComponent(o.name));
+    const li = document.createElement('li'); if(o.name === fresh) li.className = 'fresh';
+    li.innerHTML = `<span class="ext ${esc(e)}">${esc(e)}</span>
+      <span class="nm"><b>${esc(label)}</b><small>${esc(o.name)} · ${kb(o.size)} · ${ago(o.mtime)}</small></span>
+      ${isPdf ? `<button class="btn ghost icon sm" title="Vorschau" aria-label="Vorschau ${esc(o.name)}">${icon('eye')}</button>` : ''}
+      <a class="btn secondary icon sm" href="${href}" download title="Herunterladen" aria-label="${esc(o.name)} herunterladen">${icon('download','sm')}</a>`;
+    if(isPdf) li.querySelector('button').onclick = () => preview(o.name);
+    ul.appendChild(li);
+  });
+}
+
+function preview(name){
+  const url = api('/pdf/' + encodeURIComponent(name)) + '?inline=1';
+  $('previewName').textContent = name; $('previewOpen').href = url;
+  $('previewFrame').src = url + '&t=' + Date.now();
+  $('preview').classList.remove('hidden');
+  $('preview').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function closePreview(){ $('preview').classList.add('hidden'); $('previewFrame').src = 'about:blank'; }
+
+async function buildUnit(){
+  if(isDirty() && !confirm('editorial.json hat ungespeicherte Änderungen – gebaut wird die gespeicherte Fassung. Trotzdem bauen?')) return;
+  const btn = $('btn-build'); busy(btn, true);
+  const stop = job($('buildmsg'), 'Setze PDF mit Typst …');
+  try{
+    const res = await postJson(api('/build'), opts());
+    stop();
+    result($('buildmsg'), res.ok, res.ok ? `Fertig: ${res.pdf}` : 'Build fehlgeschlagen.', res.log);
+    if(res.ok){ fresh = res.pdf; toast('PDF gebaut.'); await refreshDetail(); preview(res.pdf); }
+    else toast('Build fehlgeschlagen – siehe Protokoll.', 'err');
+  }catch(e){ stop(); result($('buildmsg'), false, e.message); }
+  busy(btn, false);
 }
 
 async function exportUnit(){
-  const format=document.getElementById('exportFormat').value;
-  const variant=document.querySelector('input[name=variant]:checked').value;
-  const solutions=document.getElementById('sol').checked;
-  const m=document.getElementById('exportmsg'); m.innerHTML='exportiert …';
-  const r=await fetch(`/api/units/${current}/export`,{method:'POST',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({format,variant,solutions})});
-  const res=await r.json();
-  if(res.ok){
-    m.innerHTML=`<div class="msg ok">Fertig: <a class="pdf" href="/api/units/${current}/out/${encodeURIComponent(res.file)}" target="_blank">↧ ${res.file}</a></div>`;
-  } else {
-    m.innerHTML=`<div class="msg err">Export fehlgeschlagen.</div>`;
-  }
-  if(res.log) m.innerHTML+=`<div class="log">${res.log}</div>`;
+  const btn = $('btn-export'); busy(btn, true);
+  const format = document.querySelector('input[name=fmt]:checked').value;
+  const stop = job($('exportmsg'), `Exportiere als ${format.toUpperCase()} …`);
+  try{
+    const res = await postJson(api('/export'), {format, ...opts()});
+    stop();
+    result($('exportmsg'), res.ok, res.ok ? `Fertig: ${res.file}` : 'Export fehlgeschlagen.', res.log);
+    if(res.ok){ fresh = res.file; toast(`${format.toUpperCase()} erstellt.`); await refreshDetail(); }
+  }catch(e){ stop(); result($('exportmsg'), false, e.message); }
+  busy(btn, false);
 }
 
-async function buildUnit(){
-  const variant=document.querySelector('input[name=variant]:checked').value;
-  const solutions=document.getElementById('sol').checked;
-  const btn=document.getElementById('btn-build'); btn.disabled=true; btn.textContent='baut …';
-  const m=document.getElementById('buildmsg');
-  const r=await fetch(`/api/units/${current}/build`,{method:'POST',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({variant,solutions})});
-  const res=await r.json();
-  if(res.ok){ m.innerHTML=`<div class="msg ok">Fertig: ${res.pdf}</div>`;
-    if(res.log) m.innerHTML+=`<div class="log">${res.log}</div>`; }
-  else { m.innerHTML=`<div class="msg err">Build fehlgeschlagen.</div><div class="log">${res.log||''}</div>`; }
-  btn.disabled=false; btn.textContent='PDF bauen'; refreshDetail();
-}
+/* ---------- Tastatur ---------- */
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if(mod && e.key.toLowerCase() === 's' && current){ e.preventDefault(); if(tab !== 'inhalt') go('inhalt'); saveEditorial(); }
+  else if(mod && e.key === 'Enter' && current){ e.preventDefault(); go('ausgabe'); setTimeout(buildUnit, 50); }
+  else if(e.altKey && /^[1-4]$/.test(e.key) && current){ e.preventDefault(); go(TABS[+e.key - 1]); }
+  else if(e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); toggleNav(true); $('unitSearch').focus(); }
+  else if(e.key === 'Escape') toggleNav(false);
+});
+/* Pfeiltasten in der Tab-Leiste (ARIA-Muster) */
+document.addEventListener('keydown', e => {
+  if(!e.target.classList?.contains('tab') || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  e.preventDefault();
+  let i = TABS.indexOf(tab);
+  i = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : (i + (e.key === 'ArrowRight' ? 1 : 3)) % 4;
+  go(TABS[i]); setTimeout(() => $('tab-' + TABS[i])?.focus(), 30);
+});
+window.addEventListener('beforeunload', e => { if(isDirty()){ e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('hashchange', route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
-health(); loadUnits();
+applyTheme(); health();
+loadUnits().then(route);
 </script>
 </body>
 </html>
