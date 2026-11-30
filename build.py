@@ -65,6 +65,12 @@ def objectives_body(lo):
     return out
 
 
+def objectives_schueler_body(ziele):
+    out = ["*Nach dieser Einheit kannst du …* \\"]
+    out += ["- " + inline(z) for z in ziele]
+    return out
+
+
 def zeitleiste_typst(blk, teacher):
     """Zeitleisten-Block -> Typst. Belege nur in der Lehrerversion."""
     eintraege = blk["eintraege"]
@@ -129,14 +135,13 @@ def build_typst(data, variant, solutions, figures, ohne=frozenset()):
     L.append("")
 
     # --- Ueberblick: Lernziele + Inhalt ---
-    if mit("lernziele") or mit("inhaltsverzeichnis"):
+    schueler = data.get("lernziele_schueler") if mit("lernziele_schueler") else None
+    if mit("lernziele") or schueler or mit("inhaltsverzeichnis"):
         inhalt = "true" if mit("inhaltsverzeichnis") else "false"
-        if mit("lernziele"):
-            L.append(f"#overview(inhalt: {inhalt})[")
-            L += objectives_body(data["lernziele"])
-            L += ["]", ""]
-        else:
-            L += [f"#overview(none, inhalt: {inhalt})", ""]
+        lz = ["["] + objectives_body(data["lernziele"]) + ["]"] if mit("lernziele") else ["none"]
+        ls = ["["] + objectives_schueler_body(schueler) + ["]"] if schueler else ["none"]
+        L.append("#overview(")
+        L += lz + [", schueler: "] + ls + [f", inhalt: {inhalt})", ""]
 
     # --- Lehrerteil (nur teacher) ---
     if teacher and mit("lehrerhinweise") and (data.get("lehrerhinweis") or data.get("evidenzbasis")):

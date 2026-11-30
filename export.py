@@ -92,6 +92,10 @@ def build_markdown(data, variant, solutions, unit, ohne=frozenset()):
         if data["lernziele"].get("metakognitiv"):
             L += ["", "**Metakognition / Reflexion**", ""] + ["- " + o for o in data["lernziele"]["metakognitiv"]]
         L.append("")
+    if mit("lernziele_schueler") and data.get("lernziele_schueler"):
+        L += ["## Lernziele für Schüler", "", "**Nach dieser Einheit kannst du …**", ""]
+        L += ["- " + z for z in data["lernziele_schueler"]]
+        L.append("")
 
     # --- Lehrerteil (nur teacher) ---
     if teacher and mit("lehrerhinweise") and (data.get("lehrerhinweis") or data.get("evidenzbasis")):

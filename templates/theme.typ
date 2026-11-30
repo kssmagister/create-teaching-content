@@ -225,10 +225,15 @@
 // ---- Ueberblick: Lernziele + Inhaltsverzeichnis ------------------------
 // objectives-body: none = ohne Lernziele; inhalt: false = ohne Inhaltsverzeichnis
 // (Teile-Auswahl, build.py --ohne).
-#let overview(objectives-body, inhalt: true) = {
+// schueler: Lernziele fuer Schueler (einfache Sprache), gleiches Kastenlayout.
+#let overview(objectives-body, schueler: none, inhalt: true) = {
   pagebreak(weak: true)
   if objectives-body != none {
     objectives-box(objectives-body)
+    v(1em)
+  }
+  if schueler != none {
+    objectives-box(title: "Lernziele für Schüler", schueler)
     v(1em)
   }
   if inhalt {

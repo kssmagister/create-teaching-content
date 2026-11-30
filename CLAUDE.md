@@ -74,6 +74,9 @@ create-teaching-content/
   (agent.py: LLM liefert `cover_zeilen` → `titelseite.zeilen`; von Hand gesetzte
   Titelseiten-Felder bleiben beim erneuten Generieren erhalten)
 - `lernziele` (kognitiv[], fertigkeiten[]?, metakognitiv[]?)
+- `lernziele_schueler[]?` – 5–7 Ziele in einfacher Sprache (Du-Form, ergänzen
+  „Nach dieser Einheit kannst du …"); eigener Kasten im Lernziele-Layout,
+  in der Teile-Auswahl abwählbar; agent.py erzeugt sie in Stufe D (nach dem Haupttext)
 - `lehrerhinweis?` (text, kernpunkte[]?) – nur in der Lehrerversion
 - `evidenzbasis?` (prinzipien[]?, studien[]{studie, prinzip, effektstaerke?, anwendung?, **geprueft**})
 - `vorwissen?` (text) · `einleitung?` (text)

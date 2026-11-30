@@ -321,6 +321,8 @@ ein Knoten):
 SCHEMA_D = {
     "type": "object",
     "properties": {
+        "lernziele_schueler": {"type": "array", "items": {"type": "string"},
+                               "description": "5-7 Lernziele in einfacher Sprache, Du-Form, ergaenzen 'Nach dieser Einheit kannst du ...'"},
         "verstaendnisfragen": {"type": "array", "items": {"type": "string"}},
         "aufgaben": {
             "type": "array",
@@ -336,7 +338,7 @@ SCHEMA_D = {
             },
         },
     },
-    "required": ["verstaendnisfragen", "aufgaben"],
+    "required": ["lernziele_schueler", "verstaendnisfragen", "aufgaben"],
     "additionalProperties": False,
 }
 
@@ -348,11 +350,16 @@ def stufe_aufgaben(client, kontext):
 AFB = Anforderungsbereich (I-III, hier 1/2/3): I reproduzieren, II
 reorganisieren/analysieren, III werten/beurteilen. Erzeuge mindestens je eine
 Aufgabe pro AFB. Verstaendnisfragen sind niederschwellig (ohne AFB, ohne Loesung).
+`lernziele_schueler`: 5-7 Lernziele zu den grundlegenden Themen des Haupttexts,
+in einfacher Sprache direkt an die Schuelerinnen und Schueler gerichtet. Jedes
+Ziel ergaenzt den Satzanfang "Nach dieser Einheit kannst du ..." (also z. B.
+"erklären, warum ..."), ist kurz (eine Zeile), nutzt ein klares Verb und
+kommt ohne Fachjargon aus (Fachbegriffe nur, wenn sie im Haupttext erklaert werden).
 Beziehe dich AUSSCHLIESSLICH auf den unten angehaengten Haupttext - kein
 Allgemeinwissen, keine erfundenen Fakten."""
     )
     user = (
-        "Erzeuge `verstaendnisfragen` und `aufgaben` zu diesem Haupttext:\n\n"
+        "Erzeuge `lernziele_schueler`, `verstaendnisfragen` und `aufgaben` zu diesem Haupttext:\n\n"
         + json.dumps(kontext["haupttext"], ensure_ascii=False, indent=2)
     )
     return _call(client, system, user, SCHEMA_D, max_tokens=10000)
@@ -457,7 +464,7 @@ def generate_editorial(unit: Path, log=print) -> dict:
                 log(f"  [Warnung] {w}")
     speichere()
 
-    log("  [4/5] Verstaendnisfragen + Aufgaben ...")
+    log("  [4/5] Lernziele fuer Schueler + Verstaendnisfragen + Aufgaben ...")
     kontext.update(stufe_aufgaben(client, kontext))
     speichere()
 

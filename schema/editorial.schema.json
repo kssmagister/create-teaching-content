@@ -46,6 +46,12 @@
       }
     },
 
+    "lernziele_schueler": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "5-7 Lernziele zu den Grundthemen des Haupttexts in einfacher Sprache, direkt an die Schuelerinnen und Schueler gerichtet (Du-Form, ergaenzt 'Nach dieser Einheit kannst du ...')."
+    },
+
     "lehrerhinweis": {
       "type": "object",
       "additionalProperties": false,

@@ -90,6 +90,9 @@ def erwartungen(data: dict, variant: str, solutions: bool):
     muss.append(("Abschnitt", "Inhalt"))
     for z in data["lernziele"]["kognitiv"]:
         muss.append(("Lernziel", anfang(z)))
+    if data.get("lernziele_schueler"):
+        muss.append(("Kasten", "Lernziele für Schüler"))
+        muss += [("Lernziel für Schüler", anfang(z)) for z in data["lernziele_schueler"]]
 
     lh = data.get("lehrerhinweis")
     if lh:

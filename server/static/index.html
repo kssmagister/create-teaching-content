@@ -1260,7 +1260,7 @@ const NEU = {
   begriff: () => ({begriff:'', definition:''}),
   titel: () => ({autor:'', titel:'', jahr:'', verlag:'', ort:'', url:''}),
 };
-const ORDER = ['schema_version','meta','lernziele','lehrerhinweis','evidenzbasis','vorwissen','einleitung','haupttext',
+const ORDER = ['schema_version','meta','lernziele','lernziele_schueler','lehrerhinweis','evidenzbasis','vorwissen','einleitung','haupttext',
                'verstaendnisfragen','aufgaben','glossar','bibliografie','schlagwoerter'];
 const META_ORDER = ['titel','fach','stufe','dauer','haupttext_titel','titelseite'];
 
@@ -1293,7 +1293,7 @@ function cleanEditorial(src){
     d.bibliografie = d.bibliografie.filter(b => Object.values(b).some(v => !leer(v)));
     d.bibliografie.forEach(b => strip(b, ['autor','jahr','ort','verlag','url']));
   }
-  strip(d, ['verstaendnisfragen','aufgaben','glossar','bibliografie','schlagwoerter']);
+  strip(d, ['lernziele_schueler','verstaendnisfragen','aufgaben','glossar','bibliografie','schlagwoerter']);
   return ordered(d, ORDER);
 }
 
@@ -1416,6 +1416,9 @@ function renderForm(){
       ta('lernziele.kognitiv', 'Kognitive Lernziele', lz.kognitiv, {kind: 'lines', rows: 4, hint: zeile()})
       + ta('lernziele.fertigkeiten', 'Fähigkeiten', lz.fertigkeiten, {kind: 'lines', hint: zeile() + ' · optional'})
       + ta('lernziele.metakognitiv', 'Metakognition / Reflexion', lz.metakognitiv, {kind: 'lines', hint: zeile() + ' · optional'})),
+    sec('lzs', 'Lernziele für Schüler <span class="sub">einfache Sprache</span>', `${(d.lernziele_schueler || []).length} Ziele`,
+      ta('lernziele_schueler', 'Nach dieser Einheit kannst du …', d.lernziele_schueler, {kind: 'lines', rows: 6,
+        hint: 'ein Ziel pro Zeile · 5–7 Ziele, kurz und mit klarem Verb', ph: 'erklären, warum …\nbeschreiben, wie …'})),
     sec('lehrer', 'Lehrerhinweise <span class="sub">nur Lehrerversion</span>', d.lehrerhinweis?.text ? `${words(d.lehrerhinweis.text)} Wörter` : 'leer',
       ta('lehrerhinweis.text', 'Didaktischer Kommentar', d.lehrerhinweis?.text, {rows: 5, cls: 'md'})
       + ta('lehrerhinweis.kernpunkte', 'Kernpunkte', d.lehrerhinweis?.kernpunkte, {kind: 'lines', hint: zeile()})
@@ -1621,7 +1624,7 @@ function setupOutputOptions(){
 }
 
 /* ---------- Teile-Auswahl ---------- */
-let TEILE = [['lernziele','Lernziele'],['inhaltsverzeichnis','Inhaltsverzeichnis'],['lehrerhinweise','Lehrerhinweise'],
+let TEILE = [['lernziele','Lernziele'],['lernziele_schueler','Lernziele für Schüler'],['inhaltsverzeichnis','Inhaltsverzeichnis'],['lehrerhinweise','Lehrerhinweise'],
   ['vorwissen','Vorwissen'],['einleitung','Einleitung'],['haupttext','Haupttext'],['verstaendnisfragen','Verständnisfragen'],
   ['aufgaben','Aufgaben'],['glossar','Glossar'],['bibliografie','Bibliografie'],['verzeichnisse','Bild-/Tabellenverzeichnis']];
 call('/api/teile').then(l => { if(Array.isArray(l) && l.length){ TEILE = l.map(t => [t.key, t.label]); renderTeile(); } }).catch(()=>{});
@@ -1634,7 +1637,7 @@ function renderTeile(){
   const box = $('teile'); if(!box) return;
   let ed = {}; try{ ed = JSON.parse(savedText || '{}'); }catch{}
   const ht = ed.haupttext || [], n = k => (ed[k] || []).length > 0;
-  const da = { lernziele: true, inhaltsverzeichnis: true, lehrerhinweise: !!(ed.lehrerhinweis || ed.evidenzbasis),
+  const da = { lernziele: true, lernziele_schueler: n('lernziele_schueler'), inhaltsverzeichnis: true, lehrerhinweise: !!(ed.lehrerhinweis || ed.evidenzbasis),
     vorwissen: !!ed.vorwissen, einleitung: !!ed.einleitung, haupttext: ht.length > 0, verstaendnisfragen: n('verstaendnisfragen'),
     aufgaben: n('aufgaben'), glossar: n('glossar'), bibliografie: n('bibliografie'),
     verzeichnisse: ht.some(b => b.typ === 'figur' || b.typ === 'tabelle') };

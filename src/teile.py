@@ -8,6 +8,7 @@ Das Titelblatt ist immer dabei; Loesungen steuert weiterhin --solutions.
 # (Schluessel, Anzeige) in der Reihenfolge der Dramaturgie
 TEILE = [
     ("lernziele", "Lernziele"),
+    ("lernziele_schueler", "Lernziele für Schüler"),
     ("inhaltsverzeichnis", "Inhaltsverzeichnis"),
     ("lehrerhinweise", "Lehrerhinweise"),
     ("vorwissen", "Vorwissen"),
