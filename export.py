@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 from src import schaubild as sb
+from src import teile as tl
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -62,9 +63,10 @@ def bibliografie_line(e):
     return "- " + line
 
 
-def build_markdown(data, variant, solutions, unit):
+def build_markdown(data, variant, solutions, unit, ohne=frozenset()):
     """Erzeugt eine flache Markdown-Datei, Dramaturgie analog build.py's build_typst()."""
     teacher = variant == "teacher"
+    mit = lambda teil: teil not in ohne  # noqa: E731
     meta = data["meta"]
     L = [f'# {meta["titel"]}', ""]
 
@@ -82,16 +84,17 @@ def build_markdown(data, variant, solutions, unit):
             print(f"  [Warnung] Titelbild '{cover}' nicht gefunden (units/<unit>/images/).")
 
     # --- Lernziele ---
-    L += ["## Lernziele", "", "**Kognitive Lernziele**", ""]
-    L += ["- " + o for o in data["lernziele"]["kognitiv"]]
-    if data["lernziele"].get("fertigkeiten"):
-        L += ["", "**Fähigkeiten**", ""] + ["- " + o for o in data["lernziele"]["fertigkeiten"]]
-    if data["lernziele"].get("metakognitiv"):
-        L += ["", "**Metakognition / Reflexion**", ""] + ["- " + o for o in data["lernziele"]["metakognitiv"]]
-    L.append("")
+    if mit("lernziele"):
+        L += ["## Lernziele", "", "**Kognitive Lernziele**", ""]
+        L += ["- " + o for o in data["lernziele"]["kognitiv"]]
+        if data["lernziele"].get("fertigkeiten"):
+            L += ["", "**Fähigkeiten**", ""] + ["- " + o for o in data["lernziele"]["fertigkeiten"]]
+        if data["lernziele"].get("metakognitiv"):
+            L += ["", "**Metakognition / Reflexion**", ""] + ["- " + o for o in data["lernziele"]["metakognitiv"]]
+        L.append("")
 
     # --- Lehrerteil (nur teacher) ---
-    if teacher and (data.get("lehrerhinweis") or data.get("evidenzbasis")):
+    if teacher and mit("lehrerhinweise") and (data.get("lehrerhinweis") or data.get("evidenzbasis")):
         L += ["## Lehrerhinweise", ""]
         lh = data.get("lehrerhinweis")
         if lh:
@@ -111,14 +114,15 @@ def build_markdown(data, variant, solutions, unit):
             L.append("")
 
     # --- Vorwissen / Einleitung ---
-    if data.get("vorwissen"):
+    if mit("vorwissen") and data.get("vorwissen"):
         L += ["## Vorwissen", "", data["vorwissen"]["text"], ""]
-    if data.get("einleitung"):
+    if mit("einleitung") and data.get("einleitung"):
         L += ["## Einleitung", "", data["einleitung"]["text"], ""]
 
     # --- Haupttext ---
-    L += ["## Haupttext", ""]
-    for blk in data["haupttext"]:
+    if mit("haupttext"):
+        L += [f"## {tl.haupttext_titel(meta)}", ""]
+    for blk in (data["haupttext"] if mit("haupttext") else []):
         typ = blk["typ"]
         if typ == "text":
             L += [blk["text"], ""]
@@ -174,20 +178,20 @@ def build_markdown(data, variant, solutions, unit):
             L.append("")
 
     # --- Verstaendnisfragen ---
-    if data.get("verstaendnisfragen"):
+    if mit("verstaendnisfragen") and data.get("verstaendnisfragen"):
         L += ["## Verständnisfragen", ""]
         L += [f"{i}. {f}" for i, f in enumerate(data["verstaendnisfragen"], 1)]
         L.append("")
 
     # --- Aufgaben ---
     aufgaben = data.get("aufgaben", [])
-    if aufgaben:
+    if mit("aufgaben") and aufgaben:
         L += ["## Aufgaben", ""]
         for i, a in enumerate(aufgaben, 1):
             L += [f'### Aufgabe {i} (AFB {a["afb"]})', "", a["text"], ""]
 
     # --- Glossar ---
-    if data.get("glossar"):
+    if mit("glossar") and data.get("glossar"):
         L += ["## Glossar", ""]
         for e in data["glossar"]:
             L += [f'**{e["begriff"]}**', f': {e["definition"]}', ""]
@@ -201,7 +205,7 @@ def build_markdown(data, variant, solutions, unit):
             L.append("")
 
     # --- Bibliografie ---
-    if data.get("bibliografie"):
+    if mit("bibliografie") and data.get("bibliografie"):
         L += ["## Bibliografie", ""]
         L += [bibliografie_line(e) for e in data["bibliografie"]]
         L.append("")
@@ -216,7 +220,13 @@ def main():
     ap.add_argument("--variant", choices=["teacher", "student"], default="teacher")
     ap.add_argument("--solutions", action="store_true", help="Loesungs-Anhang einfuegen")
     ap.add_argument("--open", action="store_true")
+    ap.add_argument("--ohne", default="", metavar="TEILE",
+                    help="Teile weglassen, kommagetrennt: " + ",".join(tl.SCHLUESSEL))
     args = ap.parse_args()
+    try:
+        ohne = tl.parse_ohne(args.ohne)
+    except ValueError as e:
+        sys.exit(f"FEHLER: {e}")
 
     unit = Path(args.unit).resolve()
     ed_path = unit / "editorial.json"
@@ -240,9 +250,9 @@ def main():
     out_dir = unit / "out"
     out_dir.mkdir(exist_ok=True)
 
-    suffix = args.variant + ("-loesung" if args.solutions else "")
+    suffix = tl.datei_suffix(args.variant, args.solutions, ohne)
     md_path = out_dir / f"main-{suffix}.md"
-    md_path.write_text(build_markdown(data, args.variant, args.solutions, unit), encoding="utf-8")
+    md_path.write_text(build_markdown(data, args.variant, args.solutions, unit, ohne), encoding="utf-8")
     print(f"  Markdown geschrieben: {md_path}")
 
     out_path = out_dir / f"{unit.name}-{suffix}.{args.format}"

@@ -29,6 +29,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from src import teile as tl
+
 ROOT = Path(__file__).resolve().parent
 PRAEFIX_WOERTER = 8
 
@@ -104,7 +106,7 @@ def erwartungen(data: dict, variant: str, solutions: bool):
         muss.append(("Rubrik", "Einleitung"))
         text_block("Einleitung", data["einleitung"]["text"])
 
-    muss.append(("Rubrik", "Haupttext"))
+    muss.append(("Rubrik", tl.haupttext_titel(data["meta"])))
     for i, blk in enumerate(data["haupttext"], 1):
         typ, lab = blk["typ"], f"Haupttext-Block {i} ({blk['typ']})"
         if typ == "text":

@@ -479,6 +479,10 @@ def uebernimm_titelseite(data: dict, bisher: dict) -> None:
         titelseite["zeilen"] = zeilen[:4]
     if titelseite:
         meta["titelseite"] = titelseite
+    # Selbst formulierte Haupttext-Ueberschrift ebenfalls behalten.
+    ht_titel = bisher.get("meta", {}).get("haupttext_titel")
+    if ht_titel:
+        meta["haupttext_titel"] = ht_titel
 
 
 def main():

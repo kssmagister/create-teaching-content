@@ -276,6 +276,59 @@
   #editor{border:0;border-radius:0;box-shadow:none!important;min-height:52vh;font-family:var(--mono);font-size:13px;
           line-height:1.6;padding:14px 16px;resize:vertical;tab-size:2;background:var(--surface)}
 
+  /* Formular-Editor */
+  .seg.sm{padding:3px;border-radius:10px}
+  .seg.sm span{padding:4px 12px;font-size:13px;border-radius:7px}
+  .editor-wrap.form-mode:focus-within{border-color:var(--line-2);box-shadow:none}
+  .editor-wrap.form-mode #editor,.editor-wrap.form-mode .json-only{display:none}
+  .editor-wrap:not(.form-mode) .form-view{display:none}
+  .form-view{padding:4px 14px 18px;background:var(--surface-2)}
+  .fsec{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:10px}
+  .fsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;
+                font-weight:650;font-size:15px;border-radius:12px}
+  .fsec>summary::-webkit-details-marker{display:none}
+  .fsec>summary::before{content:"›";font-size:18px;line-height:1;color:var(--muted);transition:transform .15s;display:inline-block;width:10px}
+  .fsec[open]>summary::before{transform:rotate(90deg)}
+  .fsec>summary:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+  .fsec>summary:focus-visible{outline:2.5px solid var(--accent);outline-offset:-2px}
+  .fsec .cnt{margin-left:auto;font-weight:500;font-size:12.5px;color:var(--muted)}
+  .fsec .sub{font-weight:500;font-size:12.5px;color:var(--muted)}
+  .fbody{padding:2px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .fbody textarea{resize:vertical;min-height:62px;line-height:1.55;overflow-y:auto}
+  .fbody textarea.md{font-family:var(--serif);font-size:16px;line-height:1.5}
+  .fbody textarea.mono,.zrow input.mono{font-family:var(--mono);font-size:12.5px}
+  .fbody textarea.bad{border-color:var(--err);box-shadow:0 0 0 3px var(--err-soft)}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fgrid.g3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:700px){.fgrid,.fgrid.g3{grid-template-columns:1fr}}
+  .fitem{border:1px solid var(--line);border-radius:11px;padding:12px 14px 14px;background:var(--surface-2);
+         display:flex;flex-direction:column;gap:10px}
+  .fitem-head{display:flex;align-items:center;gap:8px;min-height:32px}
+  .fitem-head .typ{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;
+                   border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+  .fitem-head .nr{font-weight:650;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fitem-head .btn:disabled{opacity:.3;cursor:default}
+  .addbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .addbar .lbl{font-size:12.5px;color:var(--muted);font-weight:600;margin-right:4px}
+  .zrows{display:flex;flex-direction:column;gap:8px}
+  .zrow{display:grid;grid-template-columns:130px 96px 1fr auto;gap:6px;align-items:center}
+  .zrow .beleg{grid-column:1 / -2;font-size:13px}
+  .zrow .beleg.warn{border-color:var(--warn);background:var(--warn-soft)}
+  @media (max-width:700px){.zrow{grid-template-columns:1fr 1fr auto}.zrow .ev{grid-column:1 / -2}}
+  .fhint{font-size:12.5px;color:var(--muted);margin:0}
+
+  /* Teile-Auswahl (Ausgabe) */
+  .teile{display:flex;gap:6px;flex-wrap:wrap}
+  .teile label{position:relative}
+  .teile input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .teile span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line-2);
+              font-size:13px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--muted);transition:background .15s}
+  .teile span .i{display:none;width:13px;height:13px;stroke-width:2.6}
+  .teile input:checked + span{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+  .teile input:checked + span .i{display:block}
+  .teile input:focus-visible + span{outline:2.5px solid var(--accent);outline-offset:1px}
+  .teile label.leer span{border-style:dashed;opacity:.55}
+
   /* Titelseiten-Vorschau */
   .cover-prev{position:relative;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:
       radial-gradient(120% 80% at 20% 10%,color-mix(in srgb,var(--accent) 45%,#1b1a22),#1b1a22);
@@ -425,6 +478,8 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4-1 1M20 9l-1 1M17.5 2.5v2M21.5 6.5h-2M3 21l11-11M14 10l-2-2"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -581,21 +636,25 @@
     </div>
 
     <div class="card">
-      <div class="editor-wrap">
+      <div class="editor-wrap form-mode" id="edWrap">
         <div class="editor-bar">
-          <svg class="i sm muted"><use href="#i-braces"/></svg><span class="fname">editorial.json</span>
+          <div class="seg sm" role="radiogroup" aria-label="Bearbeitungsart">
+            <label><input type="radio" name="edmode" value="form" checked onchange="setMode('form')"><span>Formular</span></label>
+            <label><input type="radio" name="edmode" value="json" onchange="setMode('json')"><span>JSON</span></label>
+          </div>
           <span class="dirty hidden" id="dirty">ungespeichert</span>
           <span class="status" id="jsonStatus"></span>
           <span style="flex:1"></span>
-          <button class="btn ghost sm" onclick="formatJson()" title="JSON einrücken"><svg class="i sm"><use href="#i-wand"/></svg>Formatieren</button>
+          <button class="btn ghost sm json-only" onclick="formatJson()" title="Häufige Fehler reparieren und sauber einrücken"><svg class="i sm"><use href="#i-wand"/></svg>Reparieren &amp; formatieren</button>
           <button class="btn ghost sm" onclick="reloadEditorial()" title="Vom Server neu laden"><svg class="i sm"><use href="#i-refresh"/></svg>Neu laden</button>
           <button class="btn sm" id="btn-save" onclick="saveEditorial()" title="Validieren & speichern (Strg+S)">
             <span class="spin"></span><svg class="i sm ico"><use href="#i-save"/></svg>Speichern</button>
         </div>
+        <div class="form-view" id="formView"></div>
         <textarea id="editor" spellcheck="false" aria-label="editorial.json bearbeiten"></textarea>
       </div>
       <div class="result" id="editmsg"></div>
-      <p class="muted small" style="margin:10px 0 0"><kbd>Strg</kbd> + <kbd>S</kbd> validiert &amp; speichert · <kbd>Tab</kbd> rückt ein</p>
+      <p class="muted small" style="margin:10px 0 0" id="edHint"></p>
     </div>
   </section>
 
@@ -658,6 +717,14 @@
           </div>
           <span class="lbl">Anhang</span>
           <label class="switch"><input type="checkbox" id="sol" role="switch"> Lösungen anhängen</label>
+          <span class="lbl" id="lbl-teile" style="align-self:start;margin-top:7px">Inhalt</span>
+          <div>
+            <div class="teile" id="teile" role="group" aria-labelledby="lbl-teile"></div>
+            <div class="row" style="gap:2px;margin-top:6px">
+              <button class="btn ghost sm" type="button" onclick="setTeile(true)">Alle</button>
+              <button class="btn ghost sm" type="button" onclick="setTeile(false)">Keine</button>
+            </div>
+          </div>
         </div>
         <p class="muted small" id="varHint" style="margin:14px 0 18px"></p>
         <button class="btn lg" id="btn-build" style="width:100%" onclick="buildUnit()">
@@ -888,7 +955,7 @@ async function createUnit(ev){
 }
 
 /* ---------- Routing ---------- */
-function isDirty(){ const ed = $('editor'); return ed && ed.value !== savedText; }
+function isDirty(){ flushForm(); const ed = $('editor'); return ed && ed.value !== savedText; }
 
 async function route(){
   const [, u, t] = (location.hash.match(/^#\/([^/]+)\/?([a-z]*)/) || []);
@@ -911,7 +978,7 @@ async function renderUnit(){
   main.appendChild($('tpl-unit').content.cloneNode(true));
   $('u-slug').textContent = current;
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.tab));
-  setupDrops(); setupEditor(); setupOutputOptions();
+  setupDrops(); setupEditor(); setupForm(); setupOutputOptions();
   showTab();
   try{ await loadEditorial(); await refreshDetail(); }
   catch(e){ toast(e.message, 'err'); }
@@ -923,6 +990,7 @@ function showTab(){
     const on = t === tab;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.classList.toggle('hidden', !on);
   });
+  if(tab === 'inhalt') requestAnimationFrame(autosizeAll);
 }
 
 /* ---------- Detail ---------- */
@@ -934,7 +1002,7 @@ async function refreshDetail(){
   document.title = `${titel} · Unterrichtswerkstatt`;
   $('u-chips').innerHTML = [m.fach, m.stufe, m.dauer].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
   renderSources(detail.sources); renderImages(detail.images); renderOutputs(detail.outputs || []);
-  updateProgress();
+  updateImgSelects(); updateProgress();
 }
 
 function updateProgress(){
@@ -1074,7 +1142,8 @@ async function loadEditorial(){
   const ed = $('editor'); if(ed){ ed.value = pretty; }
   markDirty(); checkJson();
   try{ loadTitelseiteForm(JSON.parse(txt)); }catch{}
-  updateProgress();
+  if($('edWrap')) setMode(edMode, true);
+  updateProgress(); renderTeile();
 }
 
 async function reloadEditorial(){
@@ -1083,13 +1152,47 @@ async function reloadEditorial(){
 }
 
 function formatJson(){
-  const d = checkJson(); if(!d){ toast('Formatieren nicht möglich: JSON enthält einen Syntaxfehler.', 'err'); return; }
-  $('editor').value = JSON.stringify(d, null, 2); markDirty();
+  const ed = $('editor');
+  let d = checkJson();
+  if(!d){
+    const r = repairJson(ed.value);
+    if(!r){ toast('Konnte nicht automatisch repariert werden – siehe Zeilenangabe oben.', 'err'); return; }
+    d = r; toast('JSON repariert (Zeilenumbrüche in Texten, fehlende/überzählige Kommas). Bitte kurz prüfen.', 'info', 6000);
+  }
+  ed.value = JSON.stringify(d, null, 2); markDirty(); checkJson();
+}
+
+/* Repariert typische Handfehler: echte Zeilenumbrueche/Tabs in Strings,
+   Komma vor } oder ], fehlendes Komma zwischen Eintraegen. Gibt das
+   geparste Objekt zurueck oder null. */
+function repairJson(t){
+  let out = '', inStr = false, bs = false, last = '', kommaPos = -1;
+  for(const c of t.replace(/^﻿/, '')){
+    if(inStr){
+      if(bs){ out += c; bs = false; continue; }
+      if(c === '\\'){ out += c; bs = true; continue; }
+      if(c === '"'){ inStr = false; out += c; last = '"'; continue; }
+      if(c === '\n'){ out += '\\n'; continue; }
+      if(c === '\r') continue;
+      if(c === '\t'){ out += '\\t'; continue; }
+      out += c; continue;
+    }
+    if(/\s/.test(c)){ out += c; continue; }
+    // Komma vor } oder ] entfernen
+    if((c === '}' || c === ']') && last === ','){ out = out.slice(0, kommaPos) + out.slice(kommaPos + 1); }
+    // Fehlendes Komma zwischen zwei Eintraegen einfuegen
+    if((c === '"' || c === '{' || c === '[') && (last === '"' || last === '}' || last === ']' || /[0-9el]/.test(last))) out += ',';
+    if(c === ',') kommaPos = out.length;
+    if(c === '"') inStr = true;
+    out += c; last = c;
+  }
+  try{ return JSON.parse(out); }catch{ return null; }
 }
 
 async function putEditorial(data){ return postJson(api('/editorial'), data, 'PUT'); }
 
 async function saveEditorial(){
+  flushForm();
   const m = $('editmsg'), btn = $('btn-save');
   const data = checkJson();
   if(!data){ result(m, false, 'JSON-Syntaxfehler – bitte zuerst beheben. ' + ($('jsonStatus').title || '')); return; }
@@ -1097,7 +1200,9 @@ async function saveEditorial(){
   try{
     const res = await putEditorial(data);
     if(res.ok){
-      savedText = $('editor').value; markDirty();
+      const pretty = JSON.stringify(data, null, 2);
+      if($('editor').value !== pretty) $('editor').value = pretty;
+      savedText = pretty; markDirty(); renderTeile();
       result(m, true, 'Gespeichert & schema-valide.' + (res.warnings?.length ? '\n' + res.warnings.join('\n') : ''));
       toast('editorial.json gespeichert.');
       loadTitelseiteForm(data); await refreshDetail(); loadUnits();
@@ -1135,6 +1240,294 @@ async function uploadHaupttext(){
   inp.value = '';
 }
 
+/* ---------- Formular-Editor ----------
+   Das Formular arbeitet auf einer Kopie von editorial.json ('form') und
+   schreibt bei jeder Eingabe sauber formatiertes JSON in den (versteckten)
+   Editor. Gespeichert wird wie bisher ueber saveEditorial(). */
+let edMode = (() => { try{ return localStorage.getItem('ctc-edmode') || 'form'; }catch{ return 'form'; } })();
+let form = null, syncTimer = null;
+const formOpen = new Set(['allgemein']);
+
+const BLOCKTYP = {text:'Text', quelle:'Quelle', figur:'Abbildung', tabelle:'Tabelle', zeitleiste:'Zeitleiste', schaubild:'Schaubild'};
+const NEU = {
+  text: () => ({typ:'text', text:''}),
+  quelle: () => ({typ:'quelle', autor:'', titel:'', text:''}),
+  figur: () => ({typ:'figur', bild:'', beschriftung:'', alt:''}),
+  tabelle: () => ({typ:'tabelle', beschriftung:'', kopf:['Spalte 1', 'Spalte 2'], zeilen:[['', '']]}),
+  zeitleiste: () => ({typ:'zeitleiste', beschriftung:'', eintraege:[{datum:'', ereignis:''}, {datum:'', ereignis:''}]}),
+  eintrag: () => ({datum:'', ereignis:''}),
+  aufgabe: () => ({afb:1, text:'', loesung:''}),
+  begriff: () => ({begriff:'', definition:''}),
+  titel: () => ({autor:'', titel:'', jahr:'', verlag:'', ort:'', url:''}),
+};
+const ORDER = ['schema_version','meta','lernziele','lehrerhinweis','evidenzbasis','vorwissen','einleitung','haupttext',
+               'verstaendnisfragen','aufgaben','glossar','bibliografie','schlagwoerter'];
+const META_ORDER = ['titel','fach','stufe','dauer','haupttext_titel','titelseite'];
+
+const segs = p => p.split('.').map(x => /^\d+$/.test(x) ? +x : x);
+const getP = (o, p) => segs(p).reduce((a, k) => a == null ? undefined : a[k], o);
+function setP(o, p, v){
+  const s = segs(p);
+  s.slice(0, -1).forEach((k, i) => { if(o[k] == null) o[k] = typeof s[i+1] === 'number' ? [] : {}; o = o[k]; });
+  o[s.at(-1)] = v;
+}
+const ordered = (o, keys) => Object.fromEntries([...keys.filter(k => k in o), ...Object.keys(o).filter(k => !keys.includes(k))].map(k => [k, o[k]]));
+
+/* Leere optionale Felder entfernen, Schluessel in Dramaturgie-Reihenfolge. */
+function cleanEditorial(src){
+  const d = JSON.parse(JSON.stringify(src));
+  const leer = v => v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length);
+  const strip = (o, keys) => o && keys.forEach(k => { if(leer(o[k])) delete o[k]; });
+  if(d.meta){ strip(d.meta, ['dauer', 'haupttext_titel']); d.meta = ordered(d.meta, META_ORDER); }
+  strip(d.lernziele, ['fertigkeiten', 'metakognitiv']);
+  if(d.lehrerhinweis){ strip(d.lehrerhinweis, ['kernpunkte']);
+    if(leer(d.lehrerhinweis.text) && !d.lehrerhinweis.kernpunkte) delete d.lehrerhinweis; }
+  ['vorwissen', 'einleitung'].forEach(k => { if(d[k] && leer(d[k].text)) delete d[k]; });
+  (d.haupttext || []).forEach(b => {
+    strip(b, {quelle:['autor','titel'], figur:['alt','quelle','breite']}[b.typ] || ['beschriftung']);
+    (b.eintraege || []).forEach(e => { strip(e, ['beleg', 'jahr']); if(!e.beleg) delete e.beleg_gefunden; });
+  });
+  if(d.aufgaben){ d.aufgaben = d.aufgaben.filter(a => !leer(a.text) || !leer(a.loesung)); d.aufgaben.forEach(a => strip(a, ['loesung'])); }
+  if(d.glossar) d.glossar = d.glossar.filter(g => !leer(g.begriff) || !leer(g.definition));
+  if(d.bibliografie){
+    d.bibliografie = d.bibliografie.filter(b => Object.values(b).some(v => !leer(v)));
+    d.bibliografie.forEach(b => strip(b, ['autor','jahr','ort','verlag','url']));
+  }
+  strip(d, ['verstaendnisfragen','aufgaben','glossar','bibliografie','schlagwoerter']);
+  return ordered(d, ORDER);
+}
+
+function syncFromForm(now){
+  clearTimeout(syncTimer);
+  const run = () => { syncTimer = null; $('editor').value = JSON.stringify(cleanEditorial(form), null, 2); markDirty(); checkJson(); };
+  if(now) run(); else syncTimer = setTimeout(run, 150);
+}
+
+function setMode(m, quiet){
+  if(m === 'form'){
+    let d = checkJson();
+    if(!d){
+      const r = repairJson($('editor').value);
+      if(r){ $('editor').value = JSON.stringify(r, null, 2); markDirty(); checkJson(); d = r;
+        if(!quiet) toast('JSON-Fehler automatisch repariert.', 'info'); }
+      else{ if(!quiet || edMode === 'form') toast('Das Formular braucht gültiges JSON – bitte den Fehler zuerst im JSON-Modus beheben.', 'err', 6000); m = 'json'; }
+    }
+    if(d){ form = d; renderForm(); }
+  } else if(edMode === 'form' && form && !quiet) flushForm();
+  edMode = m; try{ localStorage.setItem('ctc-edmode', m); }catch{}
+  $('edWrap').classList.toggle('form-mode', m === 'form');
+  document.querySelectorAll('input[name=edmode]').forEach(i => i.checked = i.value === m);
+  $('edHint').innerHTML = m === 'form'
+    ? 'Änderungen landen sofort sauber formatiert in editorial.json. <kbd>Strg</kbd> + <kbd>S</kbd> speichert. Texte verstehen Markdown: <code>## Zwischentitel</code>, <code>**fett**</code>, <code>*kursiv*</code>, <code>- Aufzählung</code>.'
+    : '<kbd>Strg</kbd> + <kbd>S</kbd> validiert, formatiert &amp; speichert · <kbd>Tab</kbd> rückt ein · „Reparieren &amp; formatieren“ behebt Zeilenumbrüche in Texten und Komma-Fehler.';
+}
+/* Ausstehende Formular-Eingaben sofort in den Editor schreiben. */
+function flushForm(){ if(edMode === 'form' && form && syncTimer){ syncFromForm(true); } }
+
+function imgOptions(cur){
+  const imgs = [...(detail?.images || [])];
+  if(cur && !imgs.includes(cur)) imgs.unshift(cur);
+  return `<option value="">– Bild wählen –</option>` + imgs.map(n => `<option ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
+}
+function updateImgSelects(){
+  document.querySelectorAll('#formView select[data-img]').forEach(sel => { sel.innerHTML = imgOptions(sel.value); });
+}
+
+function tabText(b){ return [b.kopf || [], ...(b.zeilen || [])].map(r => r.join(' | ')).join('\n'); }
+function parseTab(v){
+  return v.split('\n').map(l => l.trim()).filter(l => l && !/^\|?[\s:|-]+\|?$/.test(l))
+          .map(l => l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim()));
+}
+
+function autosize(el){
+  if(!el || !el.offsetParent) return;
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight + 2, window.innerHeight * 0.7) + 'px';
+}
+function autosizeAll(){ document.querySelectorAll('#formView details[open] textarea').forEach(autosize); }
+
+function renderForm(){
+  const v = $('formView'); if(!v || !form) return;
+  const d = form, m = d.meta || {}, lz = d.lernziele || {}, ht = d.haupttext || [];
+  const words = t => (t || '').split(/\s+/).filter(Boolean).length;
+  const sec = (id, title, cnt, body) => `<details class="fsec" data-sec="${id}" ${formOpen.has(id) ? 'open' : ''}>
+    <summary><span class="ttl">${title}</span><span class="cnt">${esc(cnt ?? '')}</span></summary><div class="fbody">${body}</div></details>`;
+  const inp = (p, label, val, ph = '') => `<label class="field">${label}<input type="text" data-p="${p}" value="${esc(val ?? '')}" placeholder="${esc(ph)}"></label>`;
+  const ta = (p, label, val, o = {}) => `<label class="field">${label}${o.hint ? ` <small>${o.hint}</small>` : ''}
+    <textarea data-p="${p}" data-k="${o.kind || 'str'}" rows="${o.rows || 3}" class="${o.cls || ''}" placeholder="${esc(o.ph || '')}">${esc(o.kind === 'lines' ? (val || []).join('\n') : (val ?? ''))}</textarea></label>`;
+  const head = (list, i, n, title, badge) => `<div class="fitem-head">${badge ? `<span class="typ">${esc(badge)}</span>` : ''}
+    <span class="nr">${esc(title)}</span><span style="flex:1"></span>
+    <button type="button" class="btn ghost icon sm" data-act="up" data-list="${list}" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Nach oben" aria-label="Nach oben">${icon('up', 'sm')}</button>
+    <button type="button" class="btn ghost icon sm" data-act="down" data-list="${list}" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} title="Nach unten" aria-label="Nach unten">${icon('down', 'sm')}</button>
+    <button type="button" class="btn ghost icon sm danger" data-act="del" data-list="${list}" data-i="${i}" title="Löschen" aria-label="Löschen">${icon('trash', 'sm')}</button></div>`;
+  const add = (list, art, label) => `<button type="button" class="btn secondary sm" data-act="add" data-list="${list}" data-new="${art}">${icon('plus', 'sm')}${label}</button>`;
+  const zeile = l => 'eine Angabe pro Zeile';
+
+  const block = (b, i) => {
+    const p = `haupttext.${i}`;
+    const erste = (b.text || b.beschriftung || b.titel || '').split('\n').find(l => l.trim()) || '';
+    let body;
+    switch(b.typ){
+      case 'text':
+        body = ta(p + '.text', 'Text', b.text, {rows: 8, cls: 'md'}); break;
+      case 'quelle':
+        body = `<div class="fgrid">${inp(p + '.autor', 'Autor', b.autor)}${inp(p + '.titel', 'Titel', b.titel)}</div>`
+             + ta(p + '.text', 'Quellentext', b.text, {rows: 5, cls: 'md'}); break;
+      case 'figur':
+        body = `<div class="fgrid"><label class="field">Bild <small>aus Material › Bilder</small><select data-p="${p}.bild" data-img>${imgOptions(b.bild)}</select></label>
+                ${inp(p + '.breite', 'Breite <small>z. B. 80%</small>', b.breite, '85%')}</div>`
+             + inp(p + '.beschriftung', 'Beschriftung', b.beschriftung)
+             + inp(p + '.alt', 'Alternativtext <small>Was ist zu sehen? (für Screenreader)</small>', b.alt)
+             + inp(p + '.quelle', 'Bildquelle', b.quelle); break;
+      case 'tabelle':
+        body = inp(p + '.beschriftung', 'Beschriftung', b.beschriftung)
+             + ta(p, 'Tabelle', null, {kind: 'tabelle', rows: 5, cls: 'mono', hint: 'erste Zeile = Kopfzeile · Spalten mit | trennen'})
+               .replace('></textarea>', `>${esc(tabText(b))}</textarea>`); break;
+      case 'zeitleiste': {
+        const es = b.eintraege || [];
+        body = inp(p + '.beschriftung', 'Beschriftung', b.beschriftung)
+          + `<div class="zrows">` + es.map((e, j) => { const q = `${p}.eintraege.${j}`; return `<div class="zrow">
+              <input type="text" data-p="${q}.datum" value="${esc(e.datum)}" placeholder="Datum, z. B. um 800 v. Chr." aria-label="Datum">
+              <input type="text" data-p="${q}.jahr" data-k="int" value="${esc(e.jahr ?? '')}" placeholder="Jahr" title="Sortierjahr (v. Chr. negativ), wird nicht gedruckt" aria-label="Sortierjahr">
+              <input type="text" class="ev" data-p="${q}.ereignis" value="${esc(e.ereignis)}" placeholder="Ereignis" aria-label="Ereignis">
+              <button type="button" class="btn ghost icon sm danger" data-act="del" data-list="${p}.eintraege" data-i="${j}" aria-label="Eintrag löschen">${icon('x', 'sm')}</button>
+              <input type="text" class="beleg ${e.beleg_gefunden === false ? 'warn' : ''}" data-p="${q}.beleg" data-k="beleg" value="${esc(e.beleg ?? '')}"
+                placeholder="Beleg: wörtliches Zitat aus den Quellen (nur Lehrerversion, optional)" aria-label="Beleg"
+                title="${e.beleg_gefunden === false ? '⚠ Zitat wurde in den Quellen nicht gefunden' : ''}"></div>`; }).join('')
+          + `</div><div class="addbar">${add(p + '.eintraege', 'eintrag', 'Eintrag')}</div>`; break;
+      }
+      default:
+        body = `<p class="fhint">Dieser Blocktyp ist komplex und wird direkt als JSON bearbeitet (nur dieser Block).</p>`
+             + `<textarea data-p="${p}" data-k="blockjson" rows="12" class="mono" spellcheck="false">${esc(JSON.stringify(b, null, 2))}</textarea>`;
+    }
+    return `<div class="fitem">${head('haupttext', i, ht.length, `${i + 1}. ${erste.replace(/^#+\s*/, '').slice(0, 70)}`, BLOCKTYP[b.typ] || b.typ)}${body}</div>`;
+  };
+
+  const auf = d.aufgaben || [], glo = d.glossar || [], bib = d.bibliografie || [];
+  const afbSel = (p, v) => `<label class="field">Anforderungsbereich<select data-p="${p}" data-k="int">${[1, 2, 3].map(n =>
+    `<option value="${n}" ${+v === n ? 'selected' : ''}>AFB ${'I'.repeat(n)} – ${['Wiedergeben', 'Erklären/Anwenden', 'Beurteilen/Gestalten'][n - 1]}</option>`).join('')}</select></label>`;
+
+  v.innerHTML = [
+    sec('allgemein', 'Allgemein', m.titel || '',
+      inp('meta.titel', 'Titel der Einheit', m.titel)
+      + `<div class="fgrid g3">${inp('meta.fach', 'Fach', m.fach, 'z. B. Geschichte')}${inp('meta.stufe', 'Stufe', m.stufe, 'z. B. Gymnasium 1. Klasse')}${inp('meta.dauer', 'Dauer', m.dauer, 'z. B. 4 Lektionen')}</div>`
+      + `<p class="fhint">Titelbild, Kicker und Autor stellst du im Reiter „Titelseite“ ein.</p>`),
+    sec('lernziele', 'Lernziele', `${(lz.kognitiv || []).length + (lz.fertigkeiten || []).length + (lz.metakognitiv || []).length} Ziele`,
+      ta('lernziele.kognitiv', 'Kognitive Lernziele', lz.kognitiv, {kind: 'lines', rows: 4, hint: zeile()})
+      + ta('lernziele.fertigkeiten', 'Fähigkeiten', lz.fertigkeiten, {kind: 'lines', hint: zeile() + ' · optional'})
+      + ta('lernziele.metakognitiv', 'Metakognition / Reflexion', lz.metakognitiv, {kind: 'lines', hint: zeile() + ' · optional'})),
+    sec('lehrer', 'Lehrerhinweise <span class="sub">nur Lehrerversion</span>', d.lehrerhinweis?.text ? `${words(d.lehrerhinweis.text)} Wörter` : 'leer',
+      ta('lehrerhinweis.text', 'Didaktischer Kommentar', d.lehrerhinweis?.text, {rows: 5, cls: 'md'})
+      + ta('lehrerhinweis.kernpunkte', 'Kernpunkte', d.lehrerhinweis?.kernpunkte, {kind: 'lines', hint: zeile()})
+      + (d.evidenzbasis ? `<p class="fhint">Die Evidenzbasis (Studien/Effektstärken) bleibt erhalten und ist im JSON-Modus bearbeitbar.</p>` : '')),
+    sec('vorwissen', 'Vorwissen', d.vorwissen?.text ? `${words(d.vorwissen.text)} Wörter` : 'leer',
+      ta('vorwissen.text', 'Vorwissen aktivieren', d.vorwissen?.text, {rows: 4, cls: 'md', ph: 'Leer lassen, wenn die Rubrik entfallen soll.'})),
+    sec('einleitung', 'Einleitung', d.einleitung?.text ? `${words(d.einleitung.text)} Wörter` : 'leer',
+      ta('einleitung.text', 'Einleitung', d.einleitung?.text, {rows: 5, cls: 'md', ph: 'Leer lassen, wenn die Rubrik entfallen soll.'})),
+    sec('haupttext', esc(m.haupttext_titel?.trim() || 'Haupttext'), `${ht.length} ${ht.length === 1 ? 'Block' : 'Blöcke'}`,
+      inp('meta.haupttext_titel', 'Überschrift im Dokument <small>leer = „Haupttext“</small>', m.haupttext_titel, 'Haupttext')
+      + ht.map(block).join('')
+      + `<div class="addbar"><span class="lbl">Block anfügen:</span>${add('haupttext', 'text', 'Text')}${add('haupttext', 'quelle', 'Quelle')}${add('haupttext', 'figur', 'Abbildung')}${add('haupttext', 'tabelle', 'Tabelle')}${add('haupttext', 'zeitleiste', 'Zeitleiste')}</div>`),
+    sec('fragen', 'Verständnisfragen', `${(d.verstaendnisfragen || []).length} Fragen`,
+      ta('verstaendnisfragen', 'Fragen', d.verstaendnisfragen, {kind: 'lines', rows: 4, hint: 'eine Frage pro Zeile'})),
+    sec('aufgaben', 'Aufgaben', `${auf.length} Aufgaben`,
+      auf.map((a, i) => `<div class="fitem">${head('aufgaben', i, auf.length, `Aufgabe ${i + 1}`)}
+        ${afbSel(`aufgaben.${i}.afb`, a.afb)}
+        ${ta(`aufgaben.${i}.text`, 'Aufgabenstellung', a.text, {rows: 3, cls: 'md'})}
+        ${ta(`aufgaben.${i}.loesung`, 'Lösung <small>erscheint nur mit „Lösungen anhängen“</small>', a.loesung, {rows: 2})}</div>`).join('')
+      + `<div class="addbar">${add('aufgaben', 'aufgabe', 'Aufgabe')}</div>`),
+    sec('glossar', 'Glossar', `${glo.length} Begriffe`,
+      glo.map((g, i) => `<div class="fitem">${head('glossar', i, glo.length, g.begriff || `Begriff ${i + 1}`)}
+        ${inp(`glossar.${i}.begriff`, 'Begriff', g.begriff)}${ta(`glossar.${i}.definition`, 'Definition', g.definition, {rows: 2})}</div>`).join('')
+      + `<div class="addbar">${add('glossar', 'begriff', 'Begriff')}<button type="button" class="btn ghost sm" data-act="sort" data-list="glossar">Alphabetisch sortieren</button></div>`),
+    sec('bibliografie', 'Bibliografie', `${bib.length} Titel`,
+      bib.map((b, i) => `<div class="fitem">${head('bibliografie', i, bib.length, b.titel || `Titel ${i + 1}`)}
+        <div class="fgrid">${inp(`bibliografie.${i}.autor`, 'Autor', b.autor)}${inp(`bibliografie.${i}.titel`, 'Titel', b.titel)}</div>
+        <div class="fgrid g3">${inp(`bibliografie.${i}.jahr`, 'Jahr', b.jahr)}${inp(`bibliografie.${i}.verlag`, 'Verlag', b.verlag)}${inp(`bibliografie.${i}.ort`, 'Ort', b.ort)}</div>
+        ${inp(`bibliografie.${i}.url`, 'URL', b.url)}</div>`).join('')
+      + `<div class="addbar">${add('bibliografie', 'titel', 'Titel')}</div>`),
+    sec('schlagwoerter', 'Schlagwörter', `${(d.schlagwoerter || []).length}`,
+      ta('schlagwoerter', 'Schlagwörter', d.schlagwoerter, {kind: 'lines', hint: 'eines pro Zeile · werden nicht gedruckt'})),
+  ].join('');
+  requestAnimationFrame(autosizeAll);
+}
+
+function onFormInput(e){
+  const el = e.target, p = el.dataset?.p; if(!p || !form) return;
+  const k = el.dataset.k || 'str';
+  let v = el.value;
+  if(el.tagName === 'TEXTAREA') autosize(el);
+  if(k === 'lines') v = v.split('\n').map(x => x.trim()).filter(Boolean);
+  else if(k === 'int'){
+    if(!v.trim()) v = undefined;
+    else if(!/^-?\d+$/.test(v.trim())){ el.setCustomValidity('Ganze Zahl erwartet'); el.reportValidity(); return; }
+    else v = parseInt(v, 10);
+    el.setCustomValidity('');
+  }
+  else if(k === 'tabelle'){
+    const rows = parseTab(v), b = getP(form, p);
+    b.kopf = rows[0] || []; b.zeilen = rows.slice(1); syncFromForm(); return;
+  }
+  else if(k === 'blockjson'){
+    try{ setP(form, p, JSON.parse(v)); el.classList.remove('bad'); el.title = ''; }
+    catch(err){ el.classList.add('bad'); el.title = err.message; return; }
+    syncFromForm(); return;
+  }
+  else if(k === 'beleg'){ const e2 = getP(form, p.replace(/\.beleg$/, '')); if(e2) delete e2.beleg_gefunden; el.classList.remove('warn'); }
+  setP(form, p, v);
+  if(p === 'meta.haupttext_titel'){
+    const t = document.querySelector('#formView details[data-sec="haupttext"] .ttl');
+    if(t) t.textContent = v.trim() || 'Haupttext';
+  }
+  syncFromForm();
+}
+
+function onFormClick(e){
+  const b = e.target.closest('[data-act]'); if(!b || !form) return;
+  const list = b.dataset.list, i = +b.dataset.i;
+  let arr = getP(form, list);
+  if(b.dataset.act === 'add'){
+    if(!Array.isArray(arr)){ setP(form, list, []); arr = getP(form, list); }
+    arr.push(NEU[b.dataset.new]());
+    const sec = b.closest('details')?.dataset.sec; if(sec) formOpen.add(sec);
+    renderForm(); syncFromForm(true);
+    const items = b.dataset.new === 'eintrag' ? null : [...document.querySelectorAll(`#formView details[data-sec="${sec}"] .fitem`)];
+    const ziel = items?.at(-1);
+    if(ziel){ ziel.scrollIntoView({behavior:'smooth', block:'center'}); ziel.querySelector('input,textarea,select')?.focus({preventScroll:true}); }
+    return;
+  }
+  if(!Array.isArray(arr)) return;
+  if(b.dataset.act === 'sort') arr.sort((x, y) => (x.begriff || '').localeCompare(y.begriff || '', 'de'));
+  else if(b.dataset.act === 'del'){
+    const it = arr[i];
+    const inhalt = typeof it === 'object' && Object.entries(it).some(([k, x]) => k !== 'typ' && k !== 'afb' && (Array.isArray(x) ? x.length : String(x ?? '').trim()));
+    if(inhalt && !confirm('Diesen Eintrag wirklich löschen?')) return;
+    arr.splice(i, 1);
+  }
+  else{
+    const j = b.dataset.act === 'up' ? i - 1 : i + 1;
+    if(j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  const y = b.getBoundingClientRect().top;
+  renderForm(); syncFromForm(true);
+  // Position halten, damit die Liste beim Verschieben nicht springt
+  const same = document.querySelector(`#formView [data-act="${b.dataset.act}"][data-list="${list}"][data-i="${b.dataset.act === 'up' ? i - 1 : b.dataset.act === 'down' ? i + 1 : i}"]`);
+  if(same){ window.scrollBy(0, same.getBoundingClientRect().top - y); if(!same.disabled) same.focus({preventScroll:true}); }
+}
+
+function setupForm(){
+  const v = $('formView'); if(!v) return;
+  v.addEventListener('input', onFormInput);
+  v.addEventListener('change', e => { if(e.target.tagName === 'SELECT') onFormInput(e); });
+  v.addEventListener('click', onFormClick);
+  v.addEventListener('toggle', e => {
+    const id = e.target.dataset?.sec; if(!id) return;
+    e.target.open ? formOpen.add(id) : formOpen.delete(id);
+    if(e.target.open) e.target.querySelectorAll('textarea').forEach(autosize);
+  }, true);
+}
+
 /* ---------- Titelseite ---------- */
 function loadTitelseiteForm(data){
   const ts = data.meta?.titelseite || {};
@@ -1163,6 +1556,7 @@ function renderCover(){
 }
 
 async function saveTitelseite(){
+  flushForm();
   const m = $('tsmsg'), btn = $('btn-ts');
   let data; try{ data = JSON.parse($('editor').value); }
   catch(e){ result(m, false, 'JSON-Syntaxfehler im editorial.json-Editor (Schritt 2): ' + e.message); return; }
@@ -1191,6 +1585,7 @@ function _safeUploadName(name){ name = name.split(/[\\/]/).pop(); return name.re
 
 async function uploadCover(file){
   const inp = $('up-cover'); file = file || inp.files[0]; if(!file) return;
+  flushForm();
   const m = $('tsmsg');
   const fd = new FormData(); fd.append('files', file);
   try{
@@ -1208,17 +1603,54 @@ async function uploadCover(file){
 
 /* ---------- Ausgabe ---------- */
 function opts(){
-  return { variant: document.querySelector('input[name=variant]:checked').value, solutions: $('sol').checked };
+  const ohne = [...document.querySelectorAll('#teile input:not(:checked)')].map(i => i.value);
+  return { variant: document.querySelector('input[name=variant]:checked').value, solutions: $('sol').checked, ohne };
+}
+function updVarHint(){
+  const o = opts();
+  const lbl = k => (TEILE.find(t => t[0] === k) || [k, k])[1];
+  $('varHint').textContent = (o.variant === 'teacher'
+    ? 'Lehrerfassung: mit Lehrerhinweisen, Evidenzbasis und Zeitleisten-Belegen.'
+    : 'Schülerfassung: ohne Lehrerhinweise und Evidenzbasis.')
+    + (o.solutions ? ' Mit Lösungsanhang.' : '')
+    + (o.ohne.length ? ` Ohne: ${o.ohne.map(lbl).join(', ')} – Datei erhält den Zusatz „-auswahl“.` : '');
 }
 function setupOutputOptions(){
-  const upd = () => {
-    const o = opts();
-    $('varHint').textContent = (o.variant === 'teacher'
-      ? 'Lehrerfassung: mit Lehrerhinweisen, Evidenzbasis und Zeitleisten-Belegen.'
-      : 'Schülerfassung: ohne Lehrerhinweise und Evidenzbasis.')
-      + (o.solutions ? ' Mit Lösungsanhang.' : '');
-  };
-  document.querySelectorAll('input[name=variant], #sol').forEach(i => i.onchange = upd); upd();
+  document.querySelectorAll('input[name=variant], #sol').forEach(i => i.onchange = updVarHint);
+  renderTeile(); updVarHint();
+}
+
+/* ---------- Teile-Auswahl ---------- */
+let TEILE = [['lernziele','Lernziele'],['inhaltsverzeichnis','Inhaltsverzeichnis'],['lehrerhinweise','Lehrerhinweise'],
+  ['vorwissen','Vorwissen'],['einleitung','Einleitung'],['haupttext','Haupttext'],['verstaendnisfragen','Verständnisfragen'],
+  ['aufgaben','Aufgaben'],['glossar','Glossar'],['bibliografie','Bibliografie'],['verzeichnisse','Bild-/Tabellenverzeichnis']];
+call('/api/teile').then(l => { if(Array.isArray(l) && l.length){ TEILE = l.map(t => [t.key, t.label]); renderTeile(); } }).catch(()=>{});
+
+const ohneKey = () => 'ctc-ohne:' + current;
+function getOhne(){ try{ return JSON.parse(localStorage.getItem(ohneKey()) || '[]'); }catch{ return []; } }
+function saveOhne(){ try{ localStorage.setItem(ohneKey(), JSON.stringify(opts().ohne)); }catch{} }
+
+function renderTeile(){
+  const box = $('teile'); if(!box) return;
+  let ed = {}; try{ ed = JSON.parse(savedText || '{}'); }catch{}
+  const ht = ed.haupttext || [], n = k => (ed[k] || []).length > 0;
+  const da = { lernziele: true, inhaltsverzeichnis: true, lehrerhinweise: !!(ed.lehrerhinweis || ed.evidenzbasis),
+    vorwissen: !!ed.vorwissen, einleitung: !!ed.einleitung, haupttext: ht.length > 0, verstaendnisfragen: n('verstaendnisfragen'),
+    aufgaben: n('aufgaben'), glossar: n('glossar'), bibliografie: n('bibliografie'),
+    verzeichnisse: ht.some(b => b.typ === 'figur' || b.typ === 'tabelle') };
+  const ohne = new Set(getOhne());
+  box.innerHTML = TEILE.map(([k, l]) => {
+    const label = k === 'haupttext' && ed.meta?.haupttext_titel?.trim() ? ed.meta.haupttext_titel.trim() : l;
+    const leer = da[k] === false;
+    return `<label class="${leer ? 'leer' : ''}" title="${leer ? 'In dieser Einheit (noch) nicht vorhanden' : ''}">
+      <input type="checkbox" value="${esc(k)}" ${ohne.has(k) ? '' : 'checked'}><span>${icon('check')}${esc(label)}</span></label>`;
+  }).join('');
+  box.onchange = () => { saveOhne(); updVarHint(); };
+  if($('varHint')) updVarHint();
+}
+function setTeile(alle){
+  document.querySelectorAll('#teile input').forEach(i => i.checked = alle);
+  saveOhne(); updVarHint();
 }
 
 function renderOutputs(list){
@@ -1227,7 +1659,8 @@ function renderOutputs(list){
   list.forEach(o => {
     const e = extOf(o.name), isPdf = e === 'pdf';
     const base = o.name.replace(current + '-', '').replace(/\.\w+$/, '');
-    const label = (base.startsWith('teacher') ? 'Lehrer' : 'Schüler') + (base.includes('loesung') ? ' + Lösungen' : '');
+    const label = (base.startsWith('teacher') ? 'Lehrer' : 'Schüler') + (base.includes('loesung') ? ' + Lösungen' : '')
+      + (base.includes('auswahl') ? ' · Auswahl' : '');
     const href = isPdf ? api('/pdf/' + encodeURIComponent(o.name)) : api('/out/' + encodeURIComponent(o.name));
     const li = document.createElement('li'); if(o.name === fresh) li.className = 'fresh';
     li.innerHTML = `<span class="ext ${esc(e)}">${esc(e)}</span>

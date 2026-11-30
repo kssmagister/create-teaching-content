@@ -223,17 +223,23 @@
 #let abschnitt(titel) = heading(level: 1, outlined: false, numbering: none, titel)
 
 // ---- Ueberblick: Lernziele + Inhaltsverzeichnis ------------------------
-#let overview(objectives-body) = {
+// objectives-body: none = ohne Lernziele; inhalt: false = ohne Inhaltsverzeichnis
+// (Teile-Auswahl, build.py --ohne).
+#let overview(objectives-body, inhalt: true) = {
   pagebreak(weak: true)
-  objectives-box(objectives-body)
-  v(1em)
-  // Inhaltsverzeichnis bis Ebene 3; Rubriken fett mit etwas Abstand davor.
-  set outline(indent: auto)
-  show outline.entry.where(level: 1): set text(size: 10.5pt, weight: "bold")
-  show outline.entry.where(level: 1): set block(above: 0.9em)
-  // Titel + Verzeichnis als ein Block: 'sticky' greift bei outline nicht,
-  // sonst kann "Inhalt" allein unten auf der Seite stehen bleiben.
-  block(breakable: false, { abschnitt[Inhalt]; outline(title: none, target: heading, depth: 3) })
+  if objectives-body != none {
+    objectives-box(objectives-body)
+    v(1em)
+  }
+  if inhalt {
+    // Inhaltsverzeichnis bis Ebene 3; Rubriken fett mit etwas Abstand davor.
+    set outline(indent: auto)
+    show outline.entry.where(level: 1): set text(size: 10.5pt, weight: "bold")
+    show outline.entry.where(level: 1): set block(above: 0.9em)
+    // Titel + Verzeichnis als ein Block: 'sticky' greift bei outline nicht,
+    // sonst kann "Inhalt" allein unten auf der Seite stehen bleiben.
+    block(breakable: false, { abschnitt[Inhalt]; outline(title: none, target: heading, depth: 3) })
+  }
   pagebreak(weak: true)
 }
 

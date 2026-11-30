@@ -68,7 +68,9 @@ create-teaching-content/
 
 `editorial.json` mit `schema_version` `"2.0"`, deutsche ASCII-Keys. Felder:
 
-- `meta` (titel, fach, stufe, dauer?, titelseite?{bild?, kicker?, zeilen[]?, autor?, klasse?, email?})
+- `meta` (titel, fach, stufe, dauer?, haupttext_titel?, titelseite?{bild?, kicker?, zeilen[]?, autor?, klasse?, email?})
+  (`haupttext_titel` = eigene Rubrik-Überschrift statt „Haupttext"; bleibt wie
+  die Titelseite beim erneuten Generieren erhalten)
   (agent.py: LLM liefert `cover_zeilen` → `titelseite.zeilen`; von Hand gesetzte
   Titelseiten-Felder bleiben beim erneuten Generieren erhalten)
 - `lernziele` (kognitiv[], fertigkeiten[]?, metakognitiv[]?)
@@ -119,6 +121,16 @@ docker exec ctc python check.py [units/<unit> ...]
 
 `--variant` (Lehrer/Schüler) und `--solutions` (Lösungs-Anhang) sind frei
 kombinierbar; der Dateiname kodiert die Variante (z. B. `…-teacher-loesung.pdf`).
+`--ohne lernziele,glossar,…` (build.py **und** export.py) lässt Teile weg;
+Schlüssel in `src/teile.py`, Dateiname erhält dann `-auswahl`. Im UI:
+Ausgabe → „Inhalt" (Auswahl pro Unit im localStorage gemerkt).
+
+**UI-Editor:** Reiter „Inhalt" hat einen Formularmodus (Standard) und einen
+JSON-Modus. Das Formular schreibt bei jeder Eingabe bereinigtes, formatiertes
+JSON (leere optionale Felder weg, Schlüssel in Dramaturgie-Reihenfolge) in
+den versteckten Editor; gespeichert wird wie bisher per PUT. Neue
+Blocktypen/Felder brauchen daher auch eine Darstellung in `renderForm()`
+(`server/static/index.html`); unbekannte Blocktypen erscheinen als JSON-Feld.
 
 ---
 
@@ -137,7 +149,8 @@ kombinierbar; der Dateiname kodiert die Variante (z. B. `…-teacher-loesung.pdf
   Markdown-Überschriften normalisiert `markup.py` relativ auf Ebene 2+.
   Notausgang: `build.py --no-pdfua`.
 - **Neuer Blocktyp/neues Feld:** Schema, `agent.py`, `build.py`/`theme.typ`,
-  `export.py` **und** `check.py` (`erwartungen()`) anpassen und die Test-Unit
+  `export.py`, das Formular in `server/static/index.html` (`renderForm()`)
+  **und** `check.py` (`erwartungen()`) anpassen und die Test-Unit
   `tests/fixtures/vollstaendig` ergänzen; danach `check.py` laufen lassen.
 
 ---

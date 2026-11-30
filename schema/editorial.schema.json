@@ -18,6 +18,7 @@
         "fach": { "type": "string" },
         "stufe": { "type": "string", "description": "z. B. 'Gymnasium 11. Klasse'" },
         "dauer": { "type": "string" },
+        "haupttext_titel": { "type": "string", "description": "Eigene Rubrik-Ueberschrift fuer den Haupttext; Standard 'Haupttext'." },
         "titelseite": {
           "type": "object",
           "additionalProperties": false,

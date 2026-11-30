@@ -13,6 +13,7 @@ Nutzung:
   python build.py units/001-schweiz-2wk --solutions          # Loesungs-Anhang
   python build.py units/001-schweiz-2wk --variant teacher --solutions --open
   python build.py units/001-schweiz-2wk --no-compile          # nur .typ
+  python build.py units/001-schweiz-2wk --ohne lernziele,glossar   # Teile weglassen
 """
 import argparse
 import json
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.markup import md_to_typst, tstr, inline
 from src import schaubild as sb
+from src import teile as tl
 
 try:
     from src.validate import validate
@@ -103,9 +105,11 @@ def schaubild_typst(blk):
     return [f'#schaubild(({kn}), ({ka}), alt: {tstr(alt)}{bsc})', ""]
 
 
-def build_typst(data, variant, solutions, figures):
-    """figures: dict {bildname -> relativer Pfad in out/ oder None wenn fehlt}."""
+def build_typst(data, variant, solutions, figures, ohne=frozenset()):
+    """figures: dict {bildname -> relativer Pfad in out/ oder None wenn fehlt}.
+    ohne: Teile, die weggelassen werden (siehe src/teile.py)."""
     teacher = variant == "teacher"
+    mit = lambda teil: teil not in ohne  # noqa: E731
     meta = data["meta"]
     L = ['#import "theme.typ": *', ""]
     L.append(f'#show: doc => conf(titel: {tstr(meta["titel"])}, variant: {tstr(variant)}, doc)')
@@ -125,12 +129,17 @@ def build_typst(data, variant, solutions, figures):
     L.append("")
 
     # --- Ueberblick: Lernziele + Inhalt ---
-    L.append("#overview[")
-    L += objectives_body(data["lernziele"])
-    L += ["]", ""]
+    if mit("lernziele") or mit("inhaltsverzeichnis"):
+        inhalt = "true" if mit("inhaltsverzeichnis") else "false"
+        if mit("lernziele"):
+            L.append(f"#overview(inhalt: {inhalt})[")
+            L += objectives_body(data["lernziele"])
+            L += ["]", ""]
+        else:
+            L += [f"#overview(none, inhalt: {inhalt})", ""]
 
     # --- Lehrerteil (nur teacher) ---
-    if teacher and (data.get("lehrerhinweis") or data.get("evidenzbasis")):
+    if teacher and mit("lehrerhinweise") and (data.get("lehrerhinweis") or data.get("evidenzbasis")):
         L.append("#pagebreak()")
         L.append('#abschnitt[Lehrerhinweise]')
         L.append("")
@@ -157,22 +166,23 @@ def build_typst(data, variant, solutions, figures):
             L += ["]", ""]
 
     # --- Vorwissen ---
-    if data.get("vorwissen"):
+    if mit("vorwissen") and data.get("vorwissen"):
         L.append("#rubrik[Vorwissen]")
         L.append("#prior-box[")
         L.append(md_to_typst(data["vorwissen"]["text"]))
         L += ["]", ""]
 
     # --- Einleitung ---
-    if data.get("einleitung"):
+    if mit("einleitung") and data.get("einleitung"):
         L.append("#rubrik[Einleitung]")
         L.append(md_to_typst(data["einleitung"]["text"]))
         L.append("")
 
     # --- Haupttext (Bloecke) ---
-    L.append("#rubrik[Haupttext]")
-    L.append("")
-    for blk in data["haupttext"]:
+    if mit("haupttext"):
+        L.append(f"#rubrik[{inline(tl.haupttext_titel(meta))}]")
+        L.append("")
+    for blk in (data["haupttext"] if mit("haupttext") else []):
         typ = blk["typ"]
         if typ == "text":
             L.append(md_to_typst(blk["text"]))
@@ -212,7 +222,7 @@ def build_typst(data, variant, solutions, figures):
             L += schaubild_typst(blk)
 
     # --- Verstaendnisfragen ---
-    if data.get("verstaendnisfragen"):
+    if mit("verstaendnisfragen") and data.get("verstaendnisfragen"):
         L.append("#rubrik[Verständnisfragen]")
         # Kein Kastentitel: die Rubrik heisst bereits so.
         L.append("#questions-box[")
@@ -223,7 +233,7 @@ def build_typst(data, variant, solutions, figures):
 
     # --- Aufgaben ---
     aufgaben = data.get("aufgaben", [])
-    if aufgaben:
+    if mit("aufgaben") and aufgaben:
         L.append("#rubrik[Aufgaben]")
         L.append("")
         for i, a in enumerate(aufgaben, 1):
@@ -232,7 +242,7 @@ def build_typst(data, variant, solutions, figures):
             L += ["]", ""]
 
     # --- Glossar ---
-    if data.get("glossar"):
+    if mit("glossar") and data.get("glossar"):
         arr = "(" + "".join(tdict(e, ["begriff", "definition"]) + ", " for e in data["glossar"]) + ")"
         L.append("#rubrik[Glossar]")
         L.append(f"#glossar({arr})")
@@ -249,14 +259,15 @@ def build_typst(data, variant, solutions, figures):
             L.append("")
 
     # --- Apparat: Bibliografie + Verzeichnisse ---
-    if data.get("bibliografie"):
+    if mit("bibliografie") and data.get("bibliografie"):
         arr = "(" + "".join(tdict(e, ["autor", "titel", "jahr", "ort", "verlag", "url"]) + ", " for e in data["bibliografie"]) + ")"
         L.append("#pagebreak(weak: true)")
         L.append('#abschnitt[Bibliografie]')
         L.append(f"#bibliografie({arr})")
         L.append("")
-    L.append("#bildverzeichnis()")
-    L.append("#tabellenverzeichnis()")
+    if mit("verzeichnisse"):
+        L.append("#bildverzeichnis()")
+        L.append("#tabellenverzeichnis()")
     L.append("")
     return "\n".join(L)
 
@@ -297,9 +308,16 @@ def main():
     ap.add_argument("--solutions", action="store_true", help="Loesungs-Anhang einfuegen")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--no-compile", action="store_true")
+    ap.add_argument("--ohne", default="", metavar="TEILE",
+                    help="Teile weglassen, kommagetrennt: " + ",".join(tl.SCHLUESSEL))
     ap.add_argument("--no-pdfua", action="store_true",
                     help="Ohne PDF/UA-1-Pruefung kompilieren (Notausgang, falls Typst den Build ablehnt)")
     args = ap.parse_args()
+
+    try:
+        ohne = tl.parse_ohne(args.ohne)
+    except ValueError as e:
+        sys.exit(f"FEHLER: {e}")
 
     unit = Path(args.unit).resolve()
     ed_path = unit / "editorial.json"
@@ -322,8 +340,10 @@ def main():
     shutil.copyfile(THEME, out_dir / "theme.typ")
     figures = copy_images(unit, data, out_dir)
 
-    typ = build_typst(data, args.variant, args.solutions, figures)
-    suffix = args.variant + ("-loesung" if args.solutions else "")
+    if ohne:
+        print(f"  Ohne: {', '.join(sorted(ohne))}")
+    typ = build_typst(data, args.variant, args.solutions, figures, ohne)
+    suffix = tl.datei_suffix(args.variant, args.solutions, ohne)
     main_typ = out_dir / f"main-{suffix}.typ"
     main_typ.write_text(typ, encoding="utf-8")
     print(f"  Typst geschrieben: {main_typ}")

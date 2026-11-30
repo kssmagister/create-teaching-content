@@ -22,6 +22,7 @@ STATIC = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT))
 from src.validate import validate  # noqa: E402
 from src.markup import split_haupttext_md  # noqa: E402
+from src import teile as tl  # noqa: E402
 
 app = FastAPI(title="create-teaching-content")
 
@@ -102,6 +103,23 @@ def health():
     except FileNotFoundError:
         pass
     return {"typst": ok, "typst_version": ver}
+
+
+# ---- Teile-Auswahl -------------------------------------------------------
+@app.get("/api/teile")
+def list_teile():
+    return [{"key": k, "label": lbl} for k, lbl in tl.TEILE]
+
+
+def _ohne(payload: dict) -> list:
+    """Teile-Auswahl aus dem Request (Liste weggelassener Teile) pruefen."""
+    ohne = payload.get("ohne") or []
+    if not isinstance(ohne, list):
+        raise HTTPException(400, "ohne muss eine Liste sein.")
+    try:
+        return sorted(tl.parse_ohne(",".join(map(str, ohne))))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 # ---- Units -------------------------------------------------------------
@@ -248,11 +266,14 @@ def build(unit: str, payload: dict = Body(default={})):
     solutions = bool(payload.get("solutions", False))
     if variant not in ("teacher", "student"):
         raise HTTPException(400, "variant muss 'teacher' oder 'student' sein.")
+    ohne = _ohne(payload)
     cmd = [sys.executable, str(ROOT / "build.py"), f"units/{unit}", "--variant", variant]
     if solutions:
         cmd.append("--solutions")
+    if ohne:
+        cmd += ["--ohne", ",".join(ohne)]
     res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    suffix = variant + ("-loesung" if solutions else "")
+    suffix = tl.datei_suffix(variant, solutions, ohne)
     pdf = f"{unit}-{suffix}.pdf"
     ok = res.returncode == 0 and (d / "out" / pdf).exists()
     return {
@@ -318,12 +339,15 @@ def export_unit(unit: str, payload: dict = Body(default={})):
         raise HTTPException(400, "format muss 'docx', 'epub' oder 'odt' sein.")
     if variant not in ("teacher", "student"):
         raise HTTPException(400, "variant muss 'teacher' oder 'student' sein.")
+    ohne = _ohne(payload)
     cmd = [sys.executable, str(ROOT / "export.py"), f"units/{unit}",
            "--format", fmt, "--variant", variant]
     if solutions:
         cmd.append("--solutions")
+    if ohne:
+        cmd += ["--ohne", ",".join(ohne)]
     res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    suffix = variant + ("-loesung" if solutions else "")
+    suffix = tl.datei_suffix(variant, solutions, ohne)
     name = f"{unit}-{suffix}.{fmt}"
     ok = res.returncode == 0 and (d / "out" / name).exists()
     return {"ok": ok, "file": name if ok else None, "log": (res.stdout + res.stderr).strip()}

@@ -76,10 +76,15 @@ python build.py units/001-schweiz-2wk --solutions
 # PDF danach öffnen  /  nur .typ erzeugen (kein Typst nötig)
 python build.py units/001-schweiz-2wk --open
 python build.py units/001-schweiz-2wk --no-compile
+
+# Nur ausgewählte Teile (gilt auch für export.py); Schlüssel siehe src/teile.py
+python build.py units/001-schweiz-2wk --ohne lernziele,glossar,verzeichnisse
 ```
 
 Ausgaben landen in `units/<unit>/out/` (per `.gitignore` ausgeschlossen).
-Der Dateiname kodiert die Variante, z. B. `…-teacher-loesung.pdf`.
+Der Dateiname kodiert die Variante, z. B. `…-teacher-loesung.pdf`; mit `--ohne`
+kommt `-auswahl` dazu. Die Rubrik-Überschrift des Haupttexts lässt sich über
+`meta.haupttext_titel` selbst formulieren (Standard „Haupttext").
 
 ---
 
@@ -139,8 +144,10 @@ Docling bleibt bewusst draußen (sonst GB-Image) – dafür gibt es den separate
 `ingest`-Service, siehe [Ingestion](#ingestion-ingestpy).
 
 **Die Web-Oberfläche kann:** Einheiten anlegen/auswählen · `sources/` und
-`images/` per Upload verwalten · `editorial.json` bearbeiten **mit
-Live-Schema-Validierung** · PDF bauen (teacher/student/`--solutions`) · PDF
+`images/` per Upload verwalten · `editorial.json` bearbeiten – im
+**Formular** (Abschnitte, Blöcke anfügen/verschieben, kein JSON nötig) oder
+als JSON mit **Reparieren & formatieren** – **mit Live-Schema-Validierung** ·
+PDF bauen (teacher/student/`--solutions`, Teile per Auswahl) · PDF
 ansehen/herunterladen. Der Build läuft synchron (Typst < 1 s), daher ohne
 Job-Queue.
 
