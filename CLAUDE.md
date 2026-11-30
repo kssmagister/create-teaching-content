@@ -94,7 +94,7 @@ create-teaching-content/
 - `aufgaben[]?` ({afb: 1|2|3, text, loesung?})
 - `glossar[]?` ({begriff, definition}) · `bibliografie[]?` · `schlagwoerter[]?`
 
-**Dramaturgie im PDF:** Cover → Überblick (Lernziele + Inhaltsverzeichnis) →
+**Dramaturgie im PDF:** Cover → Überblick (Lernziele + Lernziele für Schüler + Inhaltsverzeichnis) →
 [Lehrerhinweise] → Vorwissen → Einleitung → Haupttext → Verständnisfragen →
 Aufgaben → Glossar → [Lösungen] → Bibliografie + Bild-/Tabellenverzeichnis.
 

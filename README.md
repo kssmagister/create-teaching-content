@@ -99,11 +99,18 @@ units/001-schweiz-2wk/
 ```
 
 **Aufbau des erzeugten Hefts (Reader-Modell):** Cover → Überblick (Lernziele +
-automatisches **Inhaltsverzeichnis**, in beiden Versionen) → [Lehrerhinweise,
+**Lernziele für Schüler** + automatisches **Inhaltsverzeichnis**, in beiden
+Versionen) → [Lehrerhinweise,
 nur Lehrerversion] → **Vorwissen → Einleitung → Haupttext** (Text, Quellen­kästen,
 Abbildungen, Tabellen) → **Verständnisfragen → Aufgaben** (AFB I–III) →
 **Glossar** → [Lösungen, nur mit `--solutions`] → **Bibliografie + Bild-/
 Tabellenverzeichnis**. Rubriken sind nummeriert und beginnen auf neuer Seite.
+Jeder Teil lässt sich per `--ohne` bzw. im UI (Ausgabe → „Inhalt") weglassen.
+
+**Lernziele für Schüler:** `lernziele_schueler` enthält 5–7 Ziele zu den
+Grundthemen des Haupttexts in einfacher Sprache (Du-Form, ergänzen „Nach dieser
+Einheit kannst du …"). Sie stehen in einem eigenen Kasten im gleichen Layout
+wie die Lernziele; `agent.py` erzeugt sie nach dem Haupttext.
 
 **Inhaltsblöcke** definierst du in `editorial.json` (siehe
 [`schema/editorial.schema.json`](schema/editorial.schema.json) und
@@ -161,8 +168,8 @@ python -m uvicorn server.app:app --reload
 
 **Sicherheit:** Der Port ist für den Zugriff über das private Tailnet gedacht –
 nicht öffentlich exposen. Die LLM-Automatisierung (Claude-API, `agent.py`) ist
-als nächster Schritt vorgesehen; `ANTHROPIC_API_KEY` ist in `docker-compose.yml`
-bereits reserviert.
+über den Button „Generieren" bzw. `POST /api/units/{unit}/generate` verfügbar;
+der `ANTHROPIC_API_KEY` kommt aus `.env`.
 
 ---
 
@@ -231,7 +238,7 @@ python export.py units/001-schweiz-2wk --solutions --open
 ```
 
 `export.py` baut aus `editorial.json` dieselbe Dramaturgie wie `build.py`
-(Lernziele → [Lehrerhinweise] → Vorwissen → Einleitung → Haupttext →
+(Lernziele → Lernziele für Schüler → [Lehrerhinweise] → Vorwissen → Einleitung → Haupttext →
 Verständnisfragen → Aufgaben → Glossar → [Lösungen] → Bibliografie) als
 Markdown (`out/main-<variante>.md`, einsehbar/nachbearbeitbar) und ruft
 anschliessend Pandoc auf. Pandoc ist im Container bereits enthalten (schlankes
