@@ -10,6 +10,9 @@ FROM python:3.12-slim
 
 ARG TYPST_VERSION=0.15.0
 ARG DOCKER_CLI_VERSION=27.3.1
+# Node + marp-cli nur fuer den HTML-Foliensatz (slides.py). Bewusst OHNE
+# Chromium: marp-cli braucht einen Browser nur fuer PDF/PPTX, nicht fuer HTML.
+ARG NODE_VERSION=20.18.1
 
 # Typst-CLI + Docker-CLI + Pandoc + DejaVu als Symbol-/Fallback-Font (fuer ✓ / ⚠ etc.)
 RUN apt-get update \
@@ -22,6 +25,11 @@ RUN apt-get update \
  && tar -xf /tmp/docker-cli.tgz -C /tmp \
  && mv /tmp/docker/docker /usr/local/bin/docker \
  && rm -rf /tmp/docker* \
+ && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" -o /tmp/node.tar.xz \
+ && tar -xf /tmp/node.tar.xz -C /usr/local --strip-components=1 \
+ && rm -rf /tmp/node.tar.xz \
+ && npm install -g @marp-team/marp-cli@^4 \
+ && npm cache clean --force \
  && apt-get purge -y curl xz-utils \
  && apt-get autoremove -y \
  && rm -rf /var/lib/apt/lists/*

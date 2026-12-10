@@ -743,6 +743,16 @@
         <button class="btn secondary" id="btn-export" style="width:100%;margin-top:14px" onclick="exportUnit()">
           <span class="spin"></span><svg class="i ico"><use href="#i-download"/></svg>Exportieren</button>
         <div class="result" id="exportmsg"></div>
+
+        <div style="border-top:1px solid var(--line);margin:22px 0 16px"></div>
+        <div class="opt-grid">
+          <span class="lbl" id="lbl-slides">Foliensatz</span>
+          <label class="switch"><input type="checkbox" id="slregen" role="switch"> Folien neu mit Claude erzeugen</label>
+        </div>
+        <p class="muted small" style="margin:10px 0 0">MARP-Präsentation (HTML) aus der Einheit. Beim ersten Mal destilliert Claude die Folien; danach genügt ein erneuter Bau.</p>
+        <button class="btn secondary" id="btn-slides" style="width:100%;margin-top:12px" onclick="slidesUnit()">
+          <span class="spin"></span><svg class="i ico"><use href="#i-layout"/></svg>Foliensatz bauen</button>
+        <div class="result" id="slidesmsg"></div>
       </div>
 
       <div class="card">
@@ -1660,25 +1670,28 @@ function renderOutputs(list){
   const ul = $('outputs'); if(!ul) return; ul.innerHTML = '';
   if(!list.length){ ul.innerHTML = '<li class="muted small" style="justify-content:center;border-style:dashed;background:transparent">Noch keine Dateien – baue links dein erstes PDF.</li>'; return; }
   list.forEach(o => {
-    const e = extOf(o.name), isPdf = e === 'pdf';
+    const e = extOf(o.name), isPdf = e === 'pdf', isView = isPdf || e === 'html';
     const base = o.name.replace(current + '-', '').replace(/\.\w+$/, '');
-    const label = (base.startsWith('teacher') ? 'Lehrer' : 'Schüler') + (base.includes('loesung') ? ' + Lösungen' : '')
-      + (base.includes('auswahl') ? ' · Auswahl' : '');
+    const label = base.startsWith('slides') ? 'Foliensatz'
+      : (base.startsWith('teacher') ? 'Lehrer' : 'Schüler') + (base.includes('loesung') ? ' + Lösungen' : '')
+        + (base.includes('auswahl') ? ' · Auswahl' : '');
     const href = isPdf ? api('/pdf/' + encodeURIComponent(o.name)) : api('/out/' + encodeURIComponent(o.name));
     const li = document.createElement('li'); if(o.name === fresh) li.className = 'fresh';
     li.innerHTML = `<span class="ext ${esc(e)}">${esc(e)}</span>
       <span class="nm"><b>${esc(label)}</b><small>${esc(o.name)} · ${kb(o.size)} · ${ago(o.mtime)}</small></span>
-      ${isPdf ? `<button class="btn ghost icon sm" title="Vorschau" aria-label="Vorschau ${esc(o.name)}">${icon('eye')}</button>` : ''}
+      ${isView ? `<button class="btn ghost icon sm" title="Vorschau" aria-label="Vorschau ${esc(o.name)}">${icon('eye')}</button>` : ''}
       <a class="btn secondary icon sm" href="${href}" download title="Herunterladen" aria-label="${esc(o.name)} herunterladen">${icon('download','sm')}</a>`;
-    if(isPdf) li.querySelector('button').onclick = () => preview(o.name);
+    if(isView) li.querySelector('button').onclick = () => preview(o.name);
     ul.appendChild(li);
   });
 }
 
 function preview(name){
-  const url = api('/pdf/' + encodeURIComponent(name)) + '?inline=1';
+  const isPdf = extOf(name) === 'pdf';
+  const url = isPdf ? api('/pdf/' + encodeURIComponent(name)) + '?inline=1'
+                    : api('/out/' + encodeURIComponent(name));
   $('previewName').textContent = name; $('previewOpen').href = url;
-  $('previewFrame').src = url + '&t=' + Date.now();
+  $('previewFrame').src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
   $('preview').classList.remove('hidden');
   $('preview').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1708,6 +1721,20 @@ async function exportUnit(){
     result($('exportmsg'), res.ok, res.ok ? `Fertig: ${res.file}` : 'Export fehlgeschlagen.', res.log);
     if(res.ok){ fresh = res.file; toast(`${format.toUpperCase()} erstellt.`); await refreshDetail(); }
   }catch(e){ stop(); result($('exportmsg'), false, e.message); }
+  busy(btn, false);
+}
+
+async function slidesUnit(){
+  const btn = $('btn-slides'); busy(btn, true);
+  const regenerate = $('slregen').checked;
+  const stop = job($('slidesmsg'), regenerate ? 'Claude destilliert Folien, dann MARP …' : 'Baue MARP-Foliensatz …');
+  try{
+    const res = await postJson(api('/slides'), {regenerate});
+    stop();
+    result($('slidesmsg'), res.ok, res.ok ? `Fertig: ${res.file}` : 'Foliensatz fehlgeschlagen.', res.log);
+    if(res.ok){ fresh = res.file; $('slregen').checked = false; toast('Foliensatz erstellt.'); await refreshDetail(); preview(res.file); }
+    else toast('Foliensatz fehlgeschlagen – siehe Protokoll.', 'err');
+  }catch(e){ stop(); result($('slidesmsg'), false, e.message); }
   busy(btn, false);
 }
 

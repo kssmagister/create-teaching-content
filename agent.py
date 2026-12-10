@@ -492,14 +492,115 @@ def uebernimm_titelseite(data: dict, bisher: dict) -> None:
         meta["haupttext_titel"] = ht_titel
 
 
+# ---- Stufe F: Praesentationsfolien (MARP) ---------------------------------
+# Separate, bedarfsgesteuerte Stufe (nicht Teil des Standard-Durchlaufs):
+# destilliert die FERTIGE editorial.json in slide-taugliche Struktur. Bleibt
+# auf der ctc-Linie - das LLM erzeugt nur Struktur (`folien`), slides.py
+# rendert deterministisch nach MARP. Aufruf: agent.py units/<unit> --folien.
+_FOLIE_ABSCHNITT = {"type": "object", "properties": {
+    "typ": {"const": "abschnitt"}, "titel": {"type": "string", "description": "Abschnittstrenner"},
+    "untertitel": {"type": "string"}},
+    "required": ["typ", "titel"], "additionalProperties": False}
+_FOLIE_INHALT = {"type": "object", "properties": {
+    "typ": {"const": "inhalt"}, "titel": {"type": "string"},
+    "stichpunkte": {"type": "array", "items": {"type": "string"}, "description": "kurze Bullets, kein Fliesstext"},
+    "notizen": {"type": "string", "description": "Sprechernotizen (optional)"}},
+    "required": ["typ", "titel", "stichpunkte"], "additionalProperties": False}
+_FOLIE_ZITAT = {"type": "object", "properties": {
+    "typ": {"const": "zitat"}, "text": {"type": "string"}, "quelle": {"type": "string"},
+    "notizen": {"type": "string"}},
+    "required": ["typ", "text"], "additionalProperties": False}
+_FOLIE_FIGUR = {"type": "object", "properties": {
+    "typ": {"const": "figur"}, "bild": {"type": "string", "description": "Dateiname aus der Liste verfuegbarer Bilder"},
+    "titel": {"type": "string"}, "bildunterschrift": {"type": "string"}, "notizen": {"type": "string"}},
+    "required": ["typ", "bild"], "additionalProperties": False}
+
+SCHEMA_F = {
+    "type": "object",
+    "properties": {
+        "folien": {"type": "array", "items": {
+            "anyOf": [_FOLIE_ABSCHNITT, _FOLIE_INHALT, _FOLIE_ZITAT, _FOLIE_FIGUR]}},
+    },
+    "required": ["folien"],
+    "additionalProperties": False,
+}
+
+
+def stufe_folien(client, kontext, bilder):
+    system = (
+        "Du bist Fachdidaktikerin/Fachdidaktiker und gestaltest eine Beamer-Praesentation "
+        "(MARP) zu einer bereits fertigen Unterrichtseinheit.\n" + REGELN + """
+Du destillierst die Einheit in einen Foliensatz. Folientypen:
+- {typ:"abschnitt", titel, untertitel?}          Kapitel-/Abschnittstrenner
+- {typ:"inhalt", titel, stichpunkte[], notizen?}  Titel + 3-6 KURZE Bullets
+- {typ:"zitat", text, quelle?, notizen?}          praegnante Quelle/Primaerzitat
+- {typ:"figur", bild, titel?, bildunterschrift?, notizen?}  bild = Dateiname aus der Liste
+
+Regeln fuer gute Folien:
+- EINE Kernidee pro Folie. Stichpunkte sind kurz (Faustregel max. 8 Woerter),
+  3-6 pro Folie, KEIN Fliesstext, keine ganzen Saetze abschreiben.
+- Folge der Dramaturgie des Haupttexts; setze `abschnitt`-Folien als Trenner
+  vor groesseren Themenbloecken.
+- Nutze `figur` fuer die aussagekraeftigsten Bilder (nur Dateinamen aus der
+  Liste), `zitat` fuer ein markantes Quellenzitat.
+- `notizen` sind optionale Sprechernotizen fuer die Lehrkraft (1-2 Saetze),
+  erscheinen NICHT auf der Folie.
+- Stuetze dich AUSSCHLIESSLICH auf die unten angehaengten Einheits-Inhalte -
+  destilliere nur, erfinde nichts dazu.
+- Umfang: etwa 10-18 Folien fuer eine typische Einheit.
+- Erzeuge KEINE Titelfolie und KEINE Lernziel-/Agenda-Folie - die werden
+  automatisch vorangestellt. Beginne direkt mit dem Inhalt."""
+    )
+    bilder_hinweis = (
+        "Verfuegbare Bilder (nur diese Dateinamen fuer `bild` verwenden): "
+        + (", ".join(bilder) if bilder else "keine - keine figur-Folien erzeugen.")
+    )
+    inhalt = {k: kontext[k] for k in ("meta", "lernziele_schueler", "haupttext",
+                                      "verstaendnisfragen") if kontext.get(k)}
+    user = (
+        f"{bilder_hinweis}\n\nErzeuge den Foliensatz `folien` zu dieser Einheit:\n\n"
+        + json.dumps(inhalt, ensure_ascii=False, indent=2)
+    )
+    return _call(client, system, user, SCHEMA_F, max_tokens=12000)
+
+
+def generate_folien(unit: Path, log=print) -> dict:
+    """Ergaenzt `folien` in einer bestehenden editorial.json (sichert .bak)."""
+    ed_path = unit / "editorial.json"
+    if not ed_path.exists():
+        raise RuntimeError(f"{ed_path} nicht gefunden - zuerst Inhalt generieren.")
+    data = json.loads(ed_path.read_text(encoding="utf-8"))
+    if not data.get("haupttext"):
+        raise RuntimeError("editorial.json hat keinen Haupttext - zuerst Inhalt generieren.")
+    bilder = sorted(p.name for p in (unit / "images").glob("*") if p.is_file()) \
+        if (unit / "images").is_dir() else []
+
+    client = anthropic.Anthropic()
+    log("  Folien destillieren ...")
+    data["folien"] = stufe_folien(client, data, bilder)["folien"]
+
+    (unit / "editorial.json.bak").write_text(ed_path.read_text(encoding="utf-8"), encoding="utf-8")
+    ed_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"  {len(data['folien'])} Folien ergaenzt; bisherige editorial.json -> editorial.json.bak")
+    return data
+
+
 def main():
     ap = argparse.ArgumentParser(description="Generiert editorial.json aus units/<unit>/sources/ via Claude-API.")
     ap.add_argument("unit")
+    ap.add_argument("--folien", action="store_true",
+                    help="Nur die Praesentationsfolien (Feld `folien`) aus der bestehenden editorial.json erzeugen.")
     args = ap.parse_args()
 
     unit = Path(args.unit).resolve()
     if not unit.is_dir():
         sys.exit(f"FEHLER: {unit} nicht gefunden.")
+
+    if args.folien:
+        generate_folien(unit)
+        print(f"\nFertig: Folien in {unit / 'editorial.json'} ergaenzt.")
+        print("Bitte im UI pruefen, bevor der Foliensatz gebaut wird.")
+        return
 
     data = generate_editorial(unit)
 

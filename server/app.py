@@ -32,6 +32,8 @@ EXPORT_MEDIA_TYPES = {
     "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "epub": "application/epub+zip",
     "odt": "application/vnd.oasis.opendocument.text",
+    "html": "text/html; charset=utf-8",
+    "md": "text/markdown; charset=utf-8",
 }
 
 SLUG = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -353,6 +355,42 @@ def export_unit(unit: str, payload: dict = Body(default={})):
     return {"ok": ok, "file": name if ok else None, "log": (res.stdout + res.stderr).strip()}
 
 
+# ---- Foliensatz (slides.py, MARP) ---------------------------------------
+@app.post("/api/units/{unit}/slides")
+def slides_unit(unit: str, payload: dict = Body(default={})):
+    """Baut einen MARP-Foliensatz (HTML). Fehlt das Feld `folien` in
+    editorial.json (oder regenerate=true), wird es zuvor via agent.py --folien
+    aus der bestehenden Einheit destilliert (ein Claude-Aufruf)."""
+    d = _unit_dir(unit)
+    ed_path = d / "editorial.json"
+    if not ed_path.exists():
+        raise HTTPException(400, "Keine editorial.json - zuerst Inhalt erzeugen.")
+    try:
+        data = json.loads(ed_path.read_text(encoding="utf-8"))
+    except ValueError:
+        raise HTTPException(400, "editorial.json ist kein gültiges JSON.")
+    if not data.get("haupttext"):
+        raise HTTPException(400, "editorial.json hat keinen Haupttext - zuerst Inhalt erzeugen.")
+
+    regenerate = bool(payload.get("regenerate", False))
+    log = ""
+    if regenerate or not data.get("folien"):
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise HTTPException(400, "ANTHROPIC_API_KEY ist nicht gesetzt (.env pruefen).")
+        gen = subprocess.run([sys.executable, str(ROOT / "agent.py"), f"units/{unit}", "--folien"],
+                             cwd=ROOT, capture_output=True, text=True)
+        log = (gen.stdout + gen.stderr).strip()
+        if gen.returncode != 0:
+            return {"ok": False, "file": None, "log": log or "Folien-Generierung fehlgeschlagen."}
+
+    res = subprocess.run([sys.executable, str(ROOT / "slides.py"), f"units/{unit}"],
+                         cwd=ROOT, capture_output=True, text=True)
+    log = (log + "\n" + (res.stdout + res.stderr)).strip()
+    name = f"{unit}-slides.html"
+    ok = res.returncode == 0 and (d / "out" / name).exists()
+    return {"ok": ok, "file": name if ok else None, "log": log}
+
+
 @app.get("/api/units/{unit}/out/{name}")
 def get_out_file(unit: str, name: str):
     """Download fuer export.py-Ausgaben (DOCX/EPUB/ODT); PDFs bleiben ueber
@@ -362,7 +400,11 @@ def get_out_file(unit: str, name: str):
     ext = p.suffix.lstrip(".")
     if not p.exists() or ext not in EXPORT_MEDIA_TYPES:
         raise HTTPException(404, "Datei nicht gefunden.")
-    return FileResponse(p, media_type=EXPORT_MEDIA_TYPES[ext], filename=name)
+    # HTML/Markdown inline ausliefern (Folien-Vorschau im iframe); Office-Formate
+    # als Download. Der Download-Link im UI traegt zusaetzlich das Attribut download.
+    inline = ext in ("html", "md")
+    return FileResponse(p, media_type=EXPORT_MEDIA_TYPES[ext], filename=name,
+                        content_disposition_type="inline" if inline else "attachment")
 
 
 # Gebuendelte Fonts (dieselben wie im PDF) fuer die Oberflaeche

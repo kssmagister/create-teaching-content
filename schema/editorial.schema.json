@@ -252,6 +252,51 @@
       }
     },
 
-    "schlagwoerter": { "type": "array", "items": { "type": "string" } }
+    "schlagwoerter": { "type": "array", "items": { "type": "string" } },
+
+    "folien": {
+      "type": "array",
+      "description": "Optional. Praesentationsfolien (MARP), aus der Einheit destilliert (agent.py --folien, von Hand editierbar). Gerendert von slides.py. Titel- und Lernziel-Folie werden automatisch vorangestellt.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "titel"],
+            "properties": {
+              "typ": { "const": "abschnitt" },
+              "titel": { "type": "string", "description": "Abschnitts-/Kapiteltrenner." },
+              "untertitel": { "type": "string" }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "titel", "stichpunkte"],
+            "properties": {
+              "typ": { "const": "inhalt" },
+              "titel": { "type": "string" },
+              "stichpunkte": { "type": "array", "items": { "type": "string" }, "description": "Kurze Bullets (Inline-Markdown erlaubt); kein Fliesstext." },
+              "notizen": { "type": "string", "description": "Sprechernotizen (nur in der MARP-Praesentatoransicht, nicht auf der Folie)." }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "text"],
+            "properties": {
+              "typ": { "const": "zitat" },
+              "text": { "type": "string" },
+              "quelle": { "type": "string" },
+              "notizen": { "type": "string" }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["typ", "bild"],
+            "properties": {
+              "typ": { "const": "figur" },
+              "bild": { "type": "string", "description": "Dateiname in units/<unit>/images/ (PNG/JPG/WEBP/SVG)." },
+              "titel": { "type": "string" },
+              "bildunterschrift": { "type": "string" },
+              "notizen": { "type": "string" }
+            }
+          }
+        ]
+      }
+    }
   }
 }
