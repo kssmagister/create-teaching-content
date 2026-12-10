@@ -24,6 +24,9 @@ services:
       # damit "docker run -v ..." (ingest.py-Aufruf) Host-Pfade statt
       # Container-Pfade an den Daemon schickt.
       - HOST_PROJECT_DIR=${HOST_PROJECT_DIR:-}
+      # content-studio-Hub: Transkripte als Quelle uebernehmen.
+      - CS_API_URL=${CS_API_URL:-http://192.168.178.106:8020}
+      - CS_API_KEY=${CS_API_KEY:-}
     restart: unless-stopped
 
   # Separates, schweres Image fuer ingest.py (Docling: Torch/OCR). Bewusst

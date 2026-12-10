@@ -8,6 +8,9 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from fastapi import Body, FastAPI, HTTPException, UploadFile
@@ -405,6 +408,83 @@ def get_out_file(unit: str, name: str):
     inline = ext in ("html", "md")
     return FileResponse(p, media_type=EXPORT_MEDIA_TYPES[ext], filename=name,
                         content_disposition_type="inline" if inline else "attachment")
+
+
+# ---- content-studio-Hub: Transkripte als Quelle ------------------------
+HUB_URL = os.environ.get("CS_API_URL", "").rstrip("/")
+HUB_KEY = os.environ.get("CS_API_KEY", "")
+
+
+def _hub_get(path: str, timeout: float = 60.0):
+    """GET gegen den content-studio-Hub (mit X-API-Key). Fehler -> HTTPException."""
+    if not HUB_URL:
+        raise HTTPException(503, "content-studio ist nicht konfiguriert (CS_API_URL fehlt).")
+    req = urllib.request.Request(HUB_URL + path)
+    if HUB_KEY:
+        req.add_header("X-API-Key", HUB_KEY)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            raise HTTPException(502, "content-studio lehnt den Zugriff ab (CS_API_KEY falsch?).")
+        raise HTTPException(502, f"content-studio-Fehler: HTTP {e.code}.")
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(504, f"content-studio nicht erreichbar: {type(e).__name__}.")
+
+
+@app.get("/api/hub/transcripts")
+def hub_transcripts(q: str = "", limit: int = 25):
+    """Transkripte aus content-studio: mit q eine semantische Suche, sonst die
+    neuesten. Einheitliche Form fuer die Auswahl-UI."""
+    limit = max(1, min(limit, 50))
+    q = (q or "").strip()
+    if q:
+        hits = _hub_get(f"/search?q={urllib.parse.quote(q)}&limit={limit}")
+        return [{
+            "id": h.get("transcript_id"), "title": h.get("title") or "(ohne Titel)",
+            "app": h.get("app"), "provider": h.get("provider"),
+            "snippet": h.get("snippet") or "", "score": h.get("score"),
+            "created_at": h.get("created_at"), "chars": None,
+        } for h in hits]
+    rows = _hub_get(f"/transcripts?limit={limit}")
+    return [{
+        "id": t.get("id"), "title": t.get("title") or "(ohne Titel)",
+        "app": t.get("app"), "provider": t.get("provider"),
+        "snippet": "", "score": None,
+        "created_at": t.get("created_at"), "chars": t.get("chars"),
+    } for t in rows]
+
+
+@app.post("/api/units/{unit}/from-transcript")
+def from_transcript(unit: str, payload: dict = Body(...)):
+    """Holt ein Transkript aus content-studio und legt es als Quelle
+    (sources/<titel>.md) in der Einheit ab -- danach normaler generate-Lauf."""
+    d = _unit_dir(unit)
+    tid = str(payload.get("id") or "").strip()
+    if not tid:
+        raise HTTPException(400, "transcript id fehlt.")
+    t = _hub_get(f"/transcripts/{urllib.parse.quote(tid)}")
+    text = (t.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "Transkript hat keinen Text.")
+    title = str(t.get("title") or payload.get("title") or tid).strip()
+    app_tag = t.get("app") or "content-studio"
+    src_url = t.get("source_url") or ""
+    base = _safe_name(title)[:80] or "transkript"
+    src_dir = d / "sources"
+    src_dir.mkdir(exist_ok=True)
+    name = f"{base}.md"
+    i = 2
+    while (src_dir / name).exists():
+        name = f"{base} ({i}).md"
+        i += 1
+    herkunft = f"app={app_tag}" + (f", {src_url}" if src_url else "")
+    body = f"# {title}\n\n<!-- Quelle: content-studio ({herkunft}) -->\n\n{text}\n"
+    (src_dir / name).write_text(body, encoding="utf-8")
+    return {"ok": True, "saved": name, "chars": len(text), "title": title}
 
 
 # Gebuendelte Fonts (dieselben wie im PDF) fuer die Oberflaeche

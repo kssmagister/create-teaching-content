@@ -581,6 +581,12 @@
         </label>
         <ul class="files" id="sources"></ul>
         <div class="action" style="margin-top:16px">
+          <div class="grow"><h4>Aus content-studio übernehmen</h4>
+            <p>Ein vorhandenes Transkript (Audio/Video) direkt als Quelle einfügen.</p></div>
+          <button class="btn secondary sm" id="btn-hub" onclick="openHub()">
+            <svg class="i sm"><use href="#i-plus"/></svg>Transkript wählen</button>
+        </div>
+        <div class="action" style="margin-top:16px">
           <div class="grow"><h4>Konvertieren &amp; OCR</h4>
             <p>Scans, Fotos, PPTX, XLSX, HTML → Markdown. Beim ersten Mal einige Minuten.</p></div>
           <button class="btn secondary sm" id="btn-ingest" onclick="ingestSources()">
@@ -825,6 +831,20 @@
     </details>
   </div>
   <div class="dlg-foot"><button class="btn" onclick="dlgHelp.close()">Verstanden</button></div>
+</dialog>
+
+<dialog id="dlgHub" class="wide">
+  <div class="dlg-body">
+    <h2>Transkript aus content-studio</h2>
+    <p>Suche oder neueste Transkripte aus der zentralen Datenbank. Das gewählte Transkript wird als Quelle (<b>sources/</b>) in diese Einheit übernommen.</p>
+    <div class="action" style="margin:0 0 14px">
+      <input type="search" id="hubQ" placeholder="Suchbegriff (leer = neueste)" style="flex:1" autocomplete="off"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();hubSearch();}">
+      <button class="btn sm" id="hubGo" onclick="hubSearch()"><svg class="i sm"><use href="#i-plus"/></svg>Suchen</button>
+    </div>
+    <ul class="files" id="hubList"><li class="empty">Lädt …</li></ul>
+  </div>
+  <div class="dlg-foot"><button class="btn ghost" onclick="dlgHub.close()">Schließen</button></div>
 </dialog>
 
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
@@ -1758,6 +1778,50 @@ document.addEventListener('keydown', e => {
 window.addEventListener('beforeunload', e => { if(isDirty()){ e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('hashchange', route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+/* ---- content-studio: Transkript als Quelle ---- */
+async function openHub(){
+  if(!current) return;
+  $('hubQ').value = '';
+  dlgHub.showModal();
+  hubFetch('');
+}
+function hubSearch(){ hubFetch($('hubQ').value.trim()); }
+async function hubFetch(q){
+  const ul = $('hubList');
+  ul.innerHTML = '<li class="empty">' + (q ? 'Suche läuft … (kann ~15 s dauern)' : 'Lädt …') + '</li>';
+  const go = $('hubGo'); busy(go, true);
+  try{
+    const items = await call('/api/hub/transcripts?limit=25&q=' + encodeURIComponent(q));
+    hubRender(items);
+  }catch(e){ ul.innerHTML = '<li class="empty">' + esc(e.message) + '</li>'; }
+  finally{ busy(go, false); }
+}
+function hubRender(items){
+  const ul = $('hubList'); ul.innerHTML = '';
+  if(!items.length){ ul.innerHTML = '<li class="empty">Nichts gefunden</li>'; return; }
+  for(const t of items){
+    const li = document.createElement('li');
+    const meta = [t.app, t.chars!=null ? (t.chars + ' Z.') : null,
+                  t.score!=null ? ('Score ' + t.score.toFixed(2)) : null].filter(Boolean).join(' · ');
+    const sn = t.snippet ? `<span class="muted small" style="display:block;margin-top:2px">${esc(t.snippet.slice(0,160))}</span>` : '';
+    li.innerHTML = `<div style="flex:1;min-width:0"><b>${esc(t.title)}</b>`
+      + `<span class="muted small" style="display:block">${esc(meta)}</span>${sn}</div>`;
+    const b = document.createElement('button');
+    b.className = 'btn secondary sm'; b.textContent = 'Übernehmen';
+    b.onclick = () => hubPick(t.id, t.title, b);
+    li.appendChild(b); ul.appendChild(li);
+  }
+}
+async function hubPick(id, title, btn){
+  busy(btn, true);
+  try{
+    const r = await postJson(api('/from-transcript'), {id, title});
+    toast(`„${r.saved}" als Quelle übernommen (${r.chars.toLocaleString('de-CH')} Zeichen).`, 'ok');
+    dlgHub.close();
+    await refreshDetail();
+  }catch(e){ toast(e.message, 'err'); busy(btn, false); }
+}
 
 applyTheme(); health();
 loadUnits().then(route);
