@@ -1,0 +1,636 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "titel": "Makedonien, Alexander der Grosse und der Hellenismus",
+    "fach": "Geschichte",
+    "stufe": "Gymnasium (Sek II)",
+    "dauer": "4-5 Lektionen",
+    "titelseite": {
+      "kicker": "KSS Geschichte",
+      "zeilen": [
+        "1 Griechenland",
+        "1.1 Hellenismus"
+      ],
+      "autor": "Daniel Rutz",
+      "klasse": "KSS 2026/27 - 2IP",
+      "email": "daniel.rutz@kantisargans.ch",
+      "bild": "vergine.jpg"
+    }
+  },
+  "lernziele": {
+    "kognitiv": [
+      "Die Schülerinnen und Schüler erklären, wie sich das Königreich Makedonien unter Philipp II. zur dominierenden Macht im griechischen Raum entwickelte und worin es sich politisch (königliche Herrschaft ohne bürgerliches Mitspracherecht) von den griechischen Poleis unterschied.",
+      "Sie rekonstruieren die wichtigsten Stationen von Alexanders Feldzug gegen das Perserreich (Granikos, Issos, Ägypten/Alexandria, Gaugamela, Zug nach Indien) und ordnen diese chronologisch und geografisch ein.",
+      "Sie erläutern die Entstehung der vier Diadochenreiche nach 300 v. Chr. (Antigoniden, Ptolemäer, Seleukiden, Lysimachos/Pergamon) und beschreiben das labile Machtgleichgewicht zwischen ihnen.",
+      "Sie definieren die Begriffe *Hellenismus* und *Hellenisierung* und benennen zentrale Merkmale des Kulturaustauschs (griechische Sprache als Leitsprache, Gymnasien, Vermischung von Kulten wie Isis und Demeter).",
+      "Sie beschreiben den Legitimationsdruck der Diadochen und erklären die Rolle von Herrscherkulten, militärischen Erfolgen sowie der Förderung von Kunst und Wissenschaft (Mouseion in Alexandria)."
+    ],
+    "fertigkeiten": [
+      "Die Schülerinnen und Schüler analysieren, wie Alexander seinen Feldzug durch Bezüge auf Herakles, Achilleus und Dionysos mythologisierte, und bewerten diese Selbstinszenierung als Mittel der Herrschaftssicherung.",
+      "Sie beurteilen anhand der Quellen die in der Forschung umstrittene Frage, ob Philipp II. eine gezielte Expansion nach Griechenland verfolgte oder in die Konflikte der Poleis hineingezogen wurde.",
+      "Sie untersuchen am Beispiel der Siedlung Ai Khanoum die geografische Reichweite und die Grenzen der Hellenisierung und wägen verschiedene Forschungspositionen gegeneinander ab.",
+      "Sie verfolgen die Rezeption Alexanders von der Antike über den Alexanderroman bis zum Namensstreit zwischen Griechenland und Nordmazedonien (2018) und erklären, wie historische Figuren politisch instrumentalisiert werden."
+    ],
+    "metakognitiv": [
+      "Die Schülerinnen und Schüler reflektieren, warum die Bewertung von Alexanders Persönlichkeit (Neugier gegenüber fremden Kulturen vs. Brutalität) bereits in der Antike zwiespältig ausfiel, und begründen eigene Urteile quellenkritisch.",
+      "Sie werden sich bewusst, dass die Reichweite kultureller Prozesse wie der Hellenisierung in der Forschung unterschiedlich eingeschätzt wird, und unterscheiden zwischen gesicherten Fakten und umstrittenen Deutungen.",
+      "Sie hinterfragen die Angemessenheit historischer Sammelbegriffe (etwa 'Alexanderreich' statt 'Grossmakedonien') und erkennen, wie Begriffswahl historische Interpretation prägt."
+    ]
+  },
+  "lernziele_schueler": [
+    "erklären, warum Makedonien unter König Philipp II. so mächtig wurde.",
+    "den wichtigsten Unterschied zwischen Makedonien und einer griechischen Polis nennen: In Makedonien durften die Bürger nicht mitbestimmen.",
+    "die wichtigsten Stationen von Alexanders Feldzug gegen die Perser in der richtigen Reihenfolge erzählen.",
+    "beschreiben, wie Alexander sich selbst als Held und sogar als Sohn eines Gottes darstellte.",
+    "erklären, wie nach Alexanders Tod die Diadochenreiche entstanden.",
+    "an Beispielen zeigen, wie sich die griechische Sprache und Kultur bis nach Asien ausbreitete (Hellenisierung).",
+    "an einem Beispiel zeigen, wie Alexander bis heute für Politik benutzt wird."
+  ],
+  "lehrerhinweis": {
+    "text": "## Didaktische Verortung\n\nDie Einheit schliesst an die Behandlung der griechischen Poleis und des Peloponnesischen Krieges an und verlagert den Blick von der klassischen Polis-Welt hin zu den monarchischen Grossreichen des Ostens. Der didaktische Kern liegt nicht in der blossen Nacherzählung von Alexanders Feldzug, sondern im Wechsel zwischen **Ereignisgeschichte** (Granikos, Issos, Gaugamela, Zug nach Indien), **Strukturgeschichte** (Diadochenreiche, Hellenisierung, Legitimationsdruck) und **Rezeptionsgeschichte** (Alexanderroman, Namensstreit 2018).\n\nBesonders ergiebig sind die drei in den Quellen explizit als *umstritten* markierten Deutungsfragen: ob Philipp II. eine gezielte Expansion verfolgte oder hineingezogen wurde, wie weit die Hellenisierung tatsächlich reichte (Beispiel Ai Khanoum) und wie Alexanders zwiespältige Persönlichkeit zu bewerten ist. Diese Kontroversen eignen sich, um die Lernenden den Unterschied zwischen **gesicherten Fakten und Deutungen** erfahren zu lassen (metakognitive Lernziele).\n\nDie begriffsgeschichtliche Reflexion — etwa warum «Alexanderreich» dem Phänomen besser gerecht wird als «Grossmakedonien» — sollte nicht als Nebensache behandelt werden, sondern als Einübung in die Einsicht, dass Begriffswahl historische Interpretation prägt.\n\nMethodisch bietet sich Kartenarbeit (chronologisch-geografische Einordnung des Feldzugs und der vier Diadochenreiche) sowie Quellenanalyse zur Selbstmythologisierung Alexanders (Herakles, Achilleus, Dionysos, Zeus-Sohn in Siwa) an. Der Gegenwartsbezug über den Namensstreit Griechenland–Nordmazedonien eignet sich als Einstieg oder Abschluss.",
+    "kernpunkte": [
+      "Dreifache Perspektive verbinden: Ereignis-, Struktur- und Rezeptionsgeschichte",
+      "Die drei Forschungskontroversen (Philipps Expansion, Reichweite der Hellenisierung, Alexanders Charakter) gezielt zur Unterscheidung von Fakt und Deutung nutzen",
+      "Begriffsarbeit ernst nehmen: 'Alexanderreich' vs. 'Grossmakedonien', Hellenismus/Hellenisierung",
+      "Kartenarbeit zur chronologisch-geografischen Einordnung von Feldzug und Diadochenreichen",
+      "Quellenanalyse zur Selbstinszenierung Alexanders als Herrschaftssicherung",
+      "Aktualitätsbezug über den Namensstreit 2018 als Beispiel politischer Instrumentalisierung von Geschichte"
+    ]
+  },
+  "vorwissen": {
+    "text": "## Woran ihr anknüpfen könnt\n\nAus der Beschäftigung mit dem klassischen Griechenland bringt ihr bereits einige Konzepte mit, die diese Einheit voraussetzt:\n\n- **Die Polis als politische Ordnung:** Ihr kennt den Stadtstaat mit Bürgerbeteiligung, insbesondere die athenische Demokratie und das spartanische System. Haltet diesen Typus bereit — Makedonien funktionierte grundlegend anders: als **Königreich ohne bürgerliches Mitspracherecht**.\n- **Athen und Sparta nach dem Peloponnesischen Krieg:** Beide führenden Poleis waren nachhaltig geschwächt. Genau diese Schwäche schuf den Raum, in den Makedonien hineinwuchs.\n- **Die Perserkriege des 5. Jahrhunderts:** Die Zerstörung der Athener Tempel 480/479 v. Chr. ist der historische Bezugspunkt, mit dem Philipp II. und Alexander ihren Feldzug als *Rache* legitimierten.\n- **Griechische Mythologie:** Figuren wie Herakles, Achilleus, Dionysos und Zeus sowie panhellenische Heiligtümer wie Delphi und Olympia solltet ihr parat haben — Alexander bezog sich bewusst auf sie.\n- **Der Begriff 'Barbaren':** Wie die Griechen Nicht-Griechen betrachteten, hilft zu verstehen, warum viele Griechen auch die Makedonen als Barbaren ansahen."
+  },
+  "einleitung": {
+    "text": "## Worum es geht\n\nAm Rand der griechischen Welt, in den Bergregionen des Balkans und an der Nordküste der Ägäis, lag ein Königreich, das die meisten Griechen lange als barbarische Peripherie betrachteten: **Makedonien**. Innerhalb weniger Jahrzehnte verwandelte sich dieses Reich von einer bedrängten Randmacht zur beherrschenden Kraft Griechenlands — und unter Alexander III. zum grössten Reich, das die antike Welt bis dahin gesehen hatte, von der Ägäis bis an den Rand Indiens.\n\nDiese Einheit verfolgt den Weg in drei Schritten. Zunächst fragen wir, **wie Makedonien aufstieg**: Wie band Philipp II. den Adel an sich, schuf ein stehendes Heer und unterwarf nach der Schlacht von Chaironeia (338 v. Chr.) die griechischen Poleis? Dann folgen wir **Alexanders Feldzug** gegen das Perserreich — von Granikos über Issos, Ägypten und Gaugamela bis zur Umkehr am Hyphasis — und untersuchen, wie er sich selbst mit Herakles, Achilleus und Dionysos zu einer mythischen, ja göttlichen Gestalt stilisierte.\n\nSchliesslich wenden wir uns der Zeit **nach Alexanders frühem Tod** (323 v. Chr.) zu: den Diadochenreichen, die sein Erbe unter sich aufteilten, und dem **Hellenismus** — jener Epoche, in der sich griechische Sprache und Lebensweise bis ins ferne Ai Khanoum im heutigen Afghanistan ausbreiteten. Dabei stellen sich immer wieder Fragen, die bereits in der Antike umstritten waren und es in der Forschung bis heute sind: War Alexander neugieriger Kulturvermittler oder brutaler Eroberer? Und warum beruft sich ein moderner Staat 2300 Jahre später noch auf ihn?"
+  },
+  "haupttext": [
+    {
+      "typ": "text",
+      "text": "## Makedonien am Rand der griechischen Welt\n\nNach dem Peloponnesischen Krieg waren die führenden Poleis Athen und Sparta nachhaltig geschwächt. Davon profitierte die Peripherie des griechischen Raumes, vor allem das **Königreich Makedonien** im Norden, das seit dem 7. Jahrhundert zwischen den Bergregionen des Balkans und der Nordküste der Ägäis entstanden war. Seine Fläche war deutlich grösser als die der griechischen Stadtstaaten.\n\nAn der Spitze stand ein König, der sich durch Feldzüge und dynastische Heiratspolitik immer wieder die Loyalität der einflussreichen Adelsfamilien sichern musste, denn die abgelegenen, von einzelnen Adligen regierten Bergregionen waren schwer zu kontrollieren. Entscheidend für das Verständnis Makedoniens ist ein politischer Unterschied: **Anders als in den griechischen Poleis hatten die Bürger kein politisches Mitspracherecht.**\n\nObwohl die makedonische Sprache wahrscheinlich ein griechischer Dialekt war, sahen die meisten Griechen in den Makedonen Barbaren. Die Königsfamilie behauptete jedoch, griechischer Abstammung zu sein, und ab dem Ende des 5. Jahrhunderts wurden makedonische Könige zu den panhellenischen Wettkämpfen in Olympia und Delphi zugelassen."
+    },
+    {
+      "typ": "text",
+      "text": "## Philipp II. und die griechischen Poleis\n\nErst ab den 350er-Jahren gelang es König **Philipp II.**, seine Herrschaft zu stabilisieren und das Reichsgebiet auszuweiten. Er band die Adelsfamilien stärker an die Dynastie, gründete neue Städte und schuf ein **stehendes, professionell ausgebildetes Heer**. Mit diesem eroberte er Thrakien und gelangte so in den Besitz reicher Gold- und Silberminen, die ihm grosse finanzielle Mittel verschafften.\n\nAnschliessend dehnte Philipp seinen Aktionsradius nach Süden aus. Schon in der Antike war umstritten, ob er eine *gezielte Expansion nach Griechenland* verfolgte oder durch die Konflikte der Poleis in die hellenische Welt *hineingezogen* wurde — eine Deutungsfrage, die bis heute offen ist. In Athen warnte der Politiker **Demosthenes** in seinen «Philippika» vor Philipps Herrschaftspolitik. Athen und Theben versuchten, die Expansion zu stoppen, unterlagen aber 338 v. Chr. in der **Schlacht von Chaironeia**. Offiziell behielten die Poleis ihre Unabhängigkeit, faktisch standen sie nun unter makedonischer Herrschaft.\n\n337 v. Chr. gründete Philipp in Korinth ein panhellenisches Bündnis gegen das Perserreich, den **Korinthischen Bund** — der Krieg gegen Persien wurde als Rache für die Zerstörung griechischer Heiligtümer 150 Jahre zuvor inszeniert. Doch 336 v. Chr. fiel Philipp einem Attentat zum Opfer. Sein zwanzigjähriger Sohn **Alexander III.** hielt den Bund zusammen und setzte den Feldzugsplan entschlossen um."
+    },
+    {
+      "typ": "figur",
+      "bild": "alexanderkopf.jpg",
+      "beschriftung": "Kopf Alexanders des Grossen",
+      "alt": "Antike Skulptur, die den Kopf eines jungen Mannes zeigt.",
+      "quelle": "Lehrmittel"
+    },
+    {
+      "typ": "text",
+      "text": "## Der Feldzug gegen das Perserreich\n\n334 v. Chr. brach Alexander mit einem Heer von rund **30 000 Mann** nach Asien auf und stellte den Krieg als Revanche für die Perserkriege dar. Nach seinem ersten Sieg am Fluss **Granikos** liess er 300 persische Rüstungen nach Athen schicken und der Göttin Athena weihen. Von Anfang an **mythologisierte** er den Feldzug: Seine Vorbilder waren **Herakles** und **Achilleus**, an dessen vermutetem Grab in Troja er ein Opfer vollzog.\n\n333 v. Chr. besiegte er bei **Issos** den Grosskönig **Dareios III.** und nahm dessen Familie gefangen. Danach zog er nach **Ägypten**, das die verhasste persische Besatzung kampflos räumte; die Priester verliehen ihm den Titel «Pharao». Anfang 331 v. Chr. gründete er an der Küste **Alexandria**. In der Oase Siwa wurde er beim Orakel des Amun-Re (von den Griechen mit Zeus gleichgesetzt) als **Sohn des Zeus** begrüsst — was seine Neigung verstärkte, sich selbst als göttlich zu betrachten. Das führte zu Spannungen mit seinen Mitstreitern, denn ein makedonisch-griechischer Herrscher galt gerade nicht als den Menschen entrückter Monarch.\n\nBei **Gaugamela** in Mesopotamien fügte Alexander 331 v. Chr. Dareios eine vernichtende Niederlage zu; das Heer rief ihn zum «König von Asien» aus. In Persepolis ging der grossköniglicher Palast in Flammen auf — möglicherweise ein weiterer Racheakt. 330 v. Chr. wurde Dareios von seinen eigenen Leuten ermordet."
+    },
+    {
+      "typ": "figur",
+      "bild": "alexander-feldzug.jpg",
+      "beschriftung": "Alexanders Feldzug von der Ägäis bis nach Indien",
+      "alt": "Historische Karte mit der Route des Feldzugs quer durch den Nahen und Mittleren Osten.",
+      "quelle": "Lehrmittel"
+    },
+    {
+      "typ": "text",
+      "text": "## Der Zug nach Indien und Alexanders Ende\n\nDer Krieg hätte beendet sein können, doch Alexander zog weiter über den Hindukusch bis an den Rand Indiens. Die Quellen berichten, er habe sich in der Nachfolge des **Dionysos** und des **Herakles** gesehen und das Ende der Welt erreichen wollen. Der Marsch durch Schnee und Eis und die anhaltenden Kämpfe stellten seine Truppen so sehr auf die Probe, dass sie seine Entscheidungen zunehmend infrage stellten. Zudem kleidete er sich in persische Gewänder und übernahm Elemente des persischen Hofzeremoniells, womit er sich weiter von seinen makedonischen Gefährten entfremdete.\n\n326 v. Chr. weigerten sich die Soldaten bei **Hyphasis** weiterzumarschieren; widerwillig kehrte Alexander um. Auf dem Rückweg durchquerte ein Teil des Heeres die **Gedrosische Wüste**, was Tausende das Leben kostete. 324 v. Chr. liess Alexander bei einer **Massenhochzeit in Susa** 80 Offiziere mit Iranerinnen vermählen und integrierte persische Einheiten in seine Armee — ob er damit eine neue Reichselite schaffen oder vor allem seine Herrschaft sichern wollte, ist umstritten.\n\n323 v. Chr. starb Alexander mit nur **32 Jahren** in Babylon an einer Krankheit. Sein früher Tod liess offen, wie er sich die Zukunft des Reiches vorstellte. Die Bezeichnung **«Alexanderreich»** trifft das Phänomen wohl am besten: Er verstand es als seinen durch Eroberung erworbenen, persönlichen Besitz — nicht als «Grossmakedonien», aber auch nicht als neues Perserreich."
+    },
+    {
+      "typ": "quelle",
+      "titel": "Eine zwiespältige Persönlichkeit",
+      "text": "Alexander der Grosse zeigte Neugier und Interesse an fremden Kulturen, aber auch grosse Brutalität gegenüber Widersachern und Untergebenen. Unverkennbar ist seine Neigung, die eigene Person zu mythologisieren und ins Göttliche zu überhöhen."
+    },
+    {
+      "typ": "zeitleiste",
+      "beschriftung": "Von Chaironeia bis zum Tod Alexanders",
+      "eintraege": [
+        {
+          "datum": "338 v. Chr.",
+          "jahr": -338,
+          "ereignis": "Niederlage Athens und Thebens bei Chaironeia",
+          "beleg": "unterlag aber 338 v. Chr. in der Schlacht von Chaironeia dem makedonischen Heer",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "337 v. Chr.",
+          "jahr": -337,
+          "ereignis": "Gründung des Korinthischen Bundes",
+          "beleg": "rief der makedonische König 337 v. Chr. Vertreter der griechischen Stadtstaaten nach Korinth",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "336 v. Chr.",
+          "jahr": -336,
+          "ereignis": "Attentat auf Philipp II.",
+          "beleg": "Doch 336 v. Chr., mitten in den Kriegsvorbereitungen, fiel er einem Attentat zum Opfer",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "334 v. Chr.",
+          "jahr": -334,
+          "ereignis": "Aufbruch nach Asien",
+          "beleg": "Im Jahr 334 v. Chr. brach Alexander III. mit einem Heer von rund 30000 Mann nach Asien auf",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "333 v. Chr.",
+          "jahr": -333,
+          "ereignis": "Sieg bei Issos über Dareios III.",
+          "beleg": "zog er 333 v. Chr. nach Syrien, wo er bei Issos das Heer des persischen Grosskönigs Dareios III. überraschend besiegte",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "331 v. Chr.",
+          "jahr": -331,
+          "ereignis": "Gründung Alexandrias",
+          "beleg": "gründete er Anfang 331 v. Chr. die Stadt Alexandria",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "331 v. Chr.",
+          "jahr": -331,
+          "ereignis": "Entscheidungsschlacht bei Gaugamela",
+          "beleg": "Bei Gaugamela in Mesopotamien fügte er dem Perserkönig 331 v. Chr. eine vernichtende Niederlage zu",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "330 v. Chr.",
+          "jahr": -330,
+          "ereignis": "Ermordung des Dareios III.",
+          "beleg": "wurde 330 v. Chr. von seinen eigenen Leuten ermordet",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "326 v. Chr.",
+          "jahr": -326,
+          "ereignis": "Umkehr am Hyphasis",
+          "beleg": "weigerten sich die Soldaten 326 v. Chr. bei Hyphasis, wohl das heutige Beas in Indien, weiterzumarschieren",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "324 v. Chr.",
+          "jahr": -324,
+          "ereignis": "Massenhochzeit von Susa",
+          "beleg": "Im Jahr 324 v. Chr. liess er bei einer Massenhochzeit in Susa 80 makedonische Offiziere mit Iranerinnen vermählen",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "323 v. Chr.",
+          "jahr": -323,
+          "ereignis": "Tod Alexanders in Babylon",
+          "beleg": "Im Jahr 323 v. Chr. starb Alexander im Alter von nur 32 Jahren in Babylon an einer Krankheit",
+          "beleg_gefunden": true
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Die Diadochenreiche\n\nAlexander hinterliess keine eindeutigen Erben: Sein Sohn Alexander IV. war noch nicht geboren, sein Halbbruder Philipp III. geistig beeinträchtigt. So lag die Macht bei den makedonischen Heerführern. In den **Diadochenkriegen** wurden alle leiblichen Erben beseitigt. Nach 25-jährigem Kampf etablierten sich um 300 v. Chr. **vier grosse Monarchien**.\n\nZwischen ihnen bestand ein **labiles Machtgleichgewicht**, und es kam immer wieder zu Kriegen. Das Reich des Lysimachos zerfiel; in Kleinasien bildeten sich kleinere Königtümer, darunter das bedeutende Reich von **Pergamon** (um 180 v. Chr.). Auch das Seleukidenreich musste östlich des Persischen Golfs zwei unabhängige Reiche hinnehmen. Die griechischen Poleis blieben formal unabhängig, konnten aber keine eigenständige Politik mehr betreiben; das ägyptische **Alexandria** wurde zum neuen kulturellen Zentrum. Diese Konstellation prägte den östlichen Mittelmeerraum für fast 300 Jahre — das **Zeitalter des Hellenismus**."
+    },
+    {
+      "typ": "schaubild",
+      "beschriftung": "Die vier Diadochenreiche um 300 v. Chr.",
+      "knoten": [
+        {
+          "id": "alex",
+          "text": "Alexanderreich\n(zerfallen)",
+          "zeile": 0,
+          "spalte": 1,
+          "stil": "betont"
+        },
+        {
+          "id": "antig",
+          "text": "Antigoniden\n(Makedonien)",
+          "zeile": 1,
+          "spalte": 0,
+          "stil": "standard"
+        },
+        {
+          "id": "lysi",
+          "text": "Lysimachos\n(Thrakien/Kleinasien)",
+          "zeile": 1,
+          "spalte": 1,
+          "stil": "standard"
+        },
+        {
+          "id": "ptol",
+          "text": "Ptolemäer\n(Ägypten)",
+          "zeile": 1,
+          "spalte": 2,
+          "stil": "standard"
+        },
+        {
+          "id": "seleu",
+          "text": "Seleukiden\n(bis zum Indus)",
+          "zeile": 1,
+          "spalte": 3,
+          "stil": "standard"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "alex",
+          "nach": "antig",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "alex",
+          "nach": "lysi",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "alex",
+          "nach": "ptol",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "alex",
+          "nach": "seleu",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        }
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "diadochen.jpg",
+      "beschriftung": "Die Diadochenreiche nach der Aufteilung von Alexanders Erbe",
+      "alt": "Historische Karte des östlichen Mittelmeerraums mit den farblich unterschiedenen Nachfolgereichen.",
+      "quelle": "Lehrmittel"
+    },
+    {
+      "typ": "text",
+      "text": "## Hellenismus und Hellenisierung\n\nEin zentrales Merkmal des Hellenismus war die Ausbreitung der griechischen Sprache und Kultur nach Osten. Die nicht-griechischen Völker der Diadochenreiche übernahmen viele Elemente der Lebensweise der makedonisch-griechischen Oberschicht — dieser Prozess heisst **Hellenisierung**.\n\nDie griechische Sprache setzte sich als **Leitsprache** im gesamten östlichen Mittelmeerraum durch. In Alexandria entstand mit der **Septuaginta** die griechische Übersetzung des Alten Testaments; auch das Neue Testament und die meisten frühchristlichen Schriften wurden auf Griechisch verfasst. Grosse Bedeutung hatten die **Gymnasien** — Sportstätten des körperlichen und geistigen Austauschs, die oft auch Nicht-Griechen offenstanden. Übernommen wurden ferner Theater, Marktplatzkultur und Kunst.\n\nDer Kulturaustausch verlief in beide Richtungen, besonders in der **Religion**: Die ägyptische Göttin **Isis** vermischte sich mit der griechischen Fruchtbarkeitsgöttin **Demeter** und wurde nicht nur in Alexandria, sondern auch in Athen und im Piräus verehrt. **Ausmass und Intensität dieser Kontakte sind in der Forschung umstritten**, denn im Seleukiden- und Ptolemäerreich herrschte oft nur eine dünne Schicht griechisch-makedonischer Eroberer."
+    },
+    {
+      "typ": "text",
+      "text": "## Ai Khanoum — die Reichweite der Hellenisierung\n\nWie weit die griechische Kultur reichte, zeigt die Siedlung **Ai Khanoum** im heutigen Afghanistan, rund **4000 Kilometer von Athen** entfernt und einige Jahrzehnte Teil des Seleukidenreichs. Die Stadt trug Züge einer typisch griechischen Polis: Es gab ein **Theater** und ein **Gymnasion**, Kunst und Keramik waren griechisch geprägt — neben lokalen und persischen Einflüssen. Ihre Bürger zeigten sogar ihre Verbundenheit mit dem Heiligtum in **Delphi**: Um 300 v. Chr. brachte ein gewisser Klearchos eine Sammlung delphischer Sprüche nach Ai Khanoum, wo sie in Stein gemeisselt aufgestellt wurden. Das Beispiel macht zugleich die geografische Weite wie die Grenzen der Hellenisierung greifbar."
+    },
+    {
+      "typ": "text",
+      "text": "## Legitimationsdruck der Diadochen\n\nAnders als Alexander entstammten seine Generäle **nicht dem Königshaus**, sondern hatten die Macht gewaltsam an sich gerissen. Deshalb mussten sie sich als würdige Herrscher **legitimieren**; Ansehen und Charisma waren entscheidend. Dafür nutzten sie verschiedene Mittel, die in der folgenden Übersicht zusammengefasst sind."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Mittel der Herrschaftslegitimation im Hellenismus",
+      "kopf": [
+        "Mittel",
+        "Beispiel / Erläuterung"
+      ],
+      "zeilen": [
+        [
+          "Herrscherkult",
+          "Entgegen griechisch-makedonischer Tradition liessen sich die Diadochen als Götter verehren; die Ptolemäer präsentierten sich wie ägyptische Pharaonen."
+        ],
+        [
+          "Förderung von Kunst und Wissenschaft",
+          "Das Mouseion in Alexandria mit riesiger Bibliothek war Akademie für Gelehrte aus der ganzen griechischen Welt."
+        ],
+        [
+          "Militärische Erfolge",
+          "Die Reiche galten als «speererworben»; die Könige mussten ihre Siegfähigkeit immer wieder beweisen."
+        ]
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "Diese ständige Konkurrenz führte zu dauernden Kriegen und wechselnden Allianzen. Nach 200 v. Chr. griff das aufstrebende **Rom** zunehmend ein. Römische Heere eroberten 168 v. Chr. das makedonische Königreich, 63 v. Chr. das Seleukidenreich und 30 v. Chr. das Ptolemäerreich. Damit endete die Unabhängigkeit der hellenistischen Monarchien — doch die **Hellenisierung setzte sich fort**: In der Osthälfte des Römischen Reichs blieb Griechisch de facto zweite Amtssprache, und die Römer übernahmen und verbreiteten zahlreiche Elemente der griechischen Kultur."
+    },
+    {
+      "typ": "text",
+      "text": "## Alexander als Weltherrscher — Rezeption bis heute\n\nSchon in der Antike schmückten Erzählungen Alexanders Leben mit Wundergeschichten aus. Daraus entwickelte sich im 3. Jahrhundert n. Chr. der **«Alexanderroman»**, der im Mittelalter in zahlreichen Sprachen verbreitet war — nur die Bibel war damals verbreiteter. In diesen Geschichten wird Alexander zum Weltenherrscher, der mit Himmelsflug und Tauchexpedition sogar Himmel und Ozean erobert. Beim persischen Dichter Nezami (12. Jahrhundert) wird er sogar zum Vorkämpfer des Monotheismus.\n\nAuch **politisch** bleibt Alexander wirkungsvoll. Als sich 1991 die Teilrepublik Mazedonien von Jugoslawien löste, berief sie sich auf Alexander, errichtete Statuen und benannte ihren Flughafen nach ihm. Das löste einen fast dreissigjährigen **Namensstreit mit Griechenland** aus, wo Alexander ebenfalls als Nationalheld gilt und man Gebietsansprüche fürchtete. Erst **2018** einigten sich die Staaten: Mazedonien heisst seither offiziell **«Nordmazedonien»**. Das Beispiel zeigt, wie historische Figuren noch 2300 Jahre später politisch instrumentalisiert werden."
+    },
+    {
+      "typ": "figur",
+      "bild": "Alexander-Muenze.png",
+      "beschriftung": "Münze mit dem Bildnis Alexanders",
+      "alt": "Antike Münze, auf der ein Herrscherkopf im Profil dargestellt ist.",
+      "quelle": "Lehrmittel"
+    }
+  ],
+  "verstaendnisfragen": [
+    "Wo lag das Königreich Makedonien und seit wann existierte es?",
+    "Welchen entscheidenden politischen Unterschied gab es zwischen Makedonien und den griechischen Poleis?",
+    "Welche Neuerungen führte Philipp II. ein, um seine Herrschaft zu stärken?",
+    "Was geschah 338 v. Chr. in der Schlacht von Chaironeia?",
+    "In welchem Jahr und mit wie vielen Mann brach Alexander nach Asien auf?",
+    "Welche historischen Vorbilder nannte Alexander für seinen Feldzug?",
+    "Wie viele Diadochenreiche etablierten sich um 300 v. Chr.?",
+    "Was versteht man unter dem Begriff «Hellenisierung»?",
+    "Welche Rolle spielte Alexandria im Hellenismus?",
+    "Worum ging es im Namensstreit zwischen Mazedonien und Griechenland?"
+  ],
+  "aufgaben": [
+    {
+      "afb": 1,
+      "text": "Nenne die vier grossen Monarchien, die sich nach den Diadochenkriegen um 300 v. Chr. bildeten, und ordne ihnen jeweils das kontrollierte Gebiet zu.",
+      "loesung": "Erwartet werden die im Schaubild genannten Reiche: **Antigoniden** (Makedonien), **Lysimachos** (Thrakien/Kleinasien), **Ptolemäer** (Ägypten) und **Seleukiden** (bis zum Indus). Das Alexanderreich war zuvor zerfallen."
+    },
+    {
+      "afb": 1,
+      "text": "Fasse die wichtigsten Stationen von Alexanders Feldzug von 334 bis 323 v. Chr. in einer geordneten Zeitleiste zusammen.",
+      "loesung": "Erwartet wird eine chronologische Abfolge laut Text: 334 Aufbruch nach Asien und Sieg am Granikos; 333 Sieg bei Issos über Dareios III.; 331 Gründung Alexandrias und Entscheidungsschlacht bei Gaugamela; 330 Ermordung des Dareios; 326 Umkehr am Hyphasis; 324 Massenhochzeit von Susa; 323 Tod in Babylon."
+    },
+    {
+      "afb": 2,
+      "text": "Erläutere, mit welchen Mitteln Alexander seinen Feldzug «mythologisierte», und belege dies mit mindestens drei Beispielen aus dem Text.",
+      "loesung": "Zu nennen sind u. a.: Darstellung des Feldzugs als Revanche für die Perserkriege; Weihung von 300 persischen Rüstungen an Athena nach dem Granikos; Berufung auf **Herakles** und **Achilleus** samt Opfer an Achilleus' Grab in Troja; Begrüssung als **Sohn des Zeus** im Orakel von Siwa; später Bezug auf **Dionysos** und den Wunsch, das Ende der Welt zu erreichen. Erwartet wird, dass die Beispiele als Selbstüberhöhung ins Göttliche gedeutet werden."
+    },
+    {
+      "afb": 2,
+      "text": "Analysiere anhand des Beispiels Ai Khanoum, was es über Reichweite und Grenzen der Hellenisierung aussagt.",
+      "loesung": "Erwartet wird: Ai Khanoum (heutiges Afghanistan, rund 4000 km von Athen) zeigt griechische Polis-Züge (Theater, Gymnasion, griechisch geprägte Kunst und Keramik) sowie die Verbundenheit mit Delphi (delphische Sprüche des Klearchos). Zugleich bestanden lokale und persische Einflüsse. Das belegt die enorme geografische **Weite**, macht aber auch die **Grenzen** der Hellenisierung greifbar, da griechische Kultur meist auf eine dünne Oberschicht beschränkt blieb."
+    },
+    {
+      "afb": 3,
+      "text": "Im Text wird betont, dass der Begriff «Alexanderreich» das Phänomen wohl am besten trifft. Beurteile diese Einschätzung unter Verwendung der Informationen zur Herrschaftsauffassung Alexanders.",
+      "loesung": "Eine überzeugende Antwort gewichtet Argumente: Alexander verstand das Reich als persönlichen, durch Eroberung erworbenen Besitz – nicht als «Grossmakedonien» und nicht als neues Perserreich. Dafür sprechen seine Übernahme persischer Gewänder und Hofzeremonielle, die Massenhochzeit von Susa und die Integration persischer Einheiten einerseits, andererseits die Entfremdung von den makedonischen Gefährten. Der frühe Tod liess seine Zukunftspläne offen. Ein eigenständiges, begründetes Urteil wird erwartet."
+    },
+    {
+      "afb": 3,
+      "text": "Beurteile am Beispiel des Namensstreits (1991–2018), inwiefern historische Figuren wie Alexander politisch instrumentalisiert werden können, und bewerte dies kritisch.",
+      "loesung": "Erwartet wird eine abwägende Stellungnahme: Die Teilrepublik Mazedonien berief sich auf Alexander (Statuen, Flughafenbenennung), Griechenland sah ihn ebenfalls als Nationalheld und fürchtete Gebietsansprüche; der Konflikt endete 2018 mit «Nordmazedonien». Die Lernenden sollen beurteilen, dass eine 2300 Jahre alte Figur zur Identitätsstiftung und als Machtmittel dient, und kritisch reflektieren, wie Geschichte für aktuelle politische Zwecke vereinnahmt wird."
+    }
+  ],
+  "glossar": [
+    {
+      "begriff": "Polis",
+      "definition": "Griechischer Stadtstaat mit politischem Mitspracherecht der Bürger. Im Gegensatz dazu hatten die Bürger im Königreich Makedonien kein politisches Mitspracherecht."
+    },
+    {
+      "begriff": "Makedonien",
+      "definition": "Königreich im Norden der griechischen Welt, seit dem 7. Jahrhundert zwischen den Bergregionen des Balkans und der Nordküste der Ägäis entstanden. An seiner Spitze stand ein König, der sich die Loyalität der Adelsfamilien sichern musste."
+    },
+    {
+      "begriff": "Barbaren",
+      "definition": "Von den meisten Griechen abwertend gebrauchte Bezeichnung für Nicht-Griechen. Als solche galten lange auch die Makedonen, obwohl ihre Sprache wahrscheinlich ein griechischer Dialekt war."
+    },
+    {
+      "begriff": "Stehendes Heer",
+      "definition": "Dauerhaft bestehendes, professionell ausgebildetes Militär. Philipp II. schuf ein solches Heer und machte Makedonien damit zur führenden Militärmacht."
+    },
+    {
+      "begriff": "Philippika",
+      "definition": "Reden des athenischen Politikers Demosthenes, in denen er vor der Herrschaftspolitik Philipps II. warnte."
+    },
+    {
+      "begriff": "Schlacht von Chaironeia",
+      "definition": "338 v. Chr. unterlagen Athen und Theben dem makedonischen Heer. Offiziell behielten die Poleis ihre Unabhängigkeit, standen aber faktisch unter makedonischer Herrschaft."
+    },
+    {
+      "begriff": "Korinthischer Bund",
+      "definition": "337 v. Chr. von Philipp II. in Korinth gegründetes panhellenisches Bündnis (ohne Sparta) mit dem Ziel eines Angriffs auf das Perserreich, inszeniert als Rache für die Zerstörung griechischer Heiligtümer."
+    },
+    {
+      "begriff": "Mythologisierung",
+      "definition": "Alexanders Neigung, seinen Feldzug und die eigene Person durch Bezug auf Sagenhelden wie Herakles und Achilleus sowie durch göttliche Abstammung ins Übermenschliche zu überhöhen."
+    },
+    {
+      "begriff": "Alexanderreich",
+      "definition": "Bezeichnung für Alexanders Herrschaftsgebiet, das er als seinen durch Eroberung erworbenen, persönlichen Besitz verstand — weder als «Grossmakedonien» noch als neues Perserreich."
+    },
+    {
+      "begriff": "Diadochen",
+      "definition": "Die makedonischen Heerführer, die nach Alexanders Tod um die Macht kämpften. Da sie nicht dem Königshaus entstammten, standen sie unter besonderem Legitimationsdruck."
+    },
+    {
+      "begriff": "Diadochenkriege",
+      "definition": "25-jährige Kämpfe unter Alexanders Heerführern nach dessen Tod, in denen alle leiblichen Erben beseitigt wurden und sich um 300 v. Chr. vier grosse Monarchien etablierten."
+    },
+    {
+      "begriff": "Diadochenreiche",
+      "definition": "Die vier Monarchien, die um 300 v. Chr. aus dem zerfallenen Alexanderreich hervorgingen: Antigoniden (Makedonien), Reich des Lysimachos (Thrakien/Kleinasien), Ptolemäer (Ägypten) und Seleukiden (bis zum Indus)."
+    },
+    {
+      "begriff": "Hellenismus",
+      "definition": "Epoche nach Alexander dem Grossen, die den östlichen Mittelmeerraum fast 300 Jahre prägte und über die Epoche hinaus wirksame Entwicklungen umfasst."
+    },
+    {
+      "begriff": "Hellenisierung",
+      "definition": "Prozess, bei dem nicht-griechische Völker der Diadochenreiche viele Elemente der Lebensweise der makedonisch-griechischen Oberschicht übernahmen; der Kulturaustausch verlief jedoch in beide Richtungen."
+    },
+    {
+      "begriff": "Septuaginta",
+      "definition": "In Alexandria entstandene griechische Übersetzung des Alten Testaments aus dem Hebräischen, ein Beispiel für die Durchsetzung des Griechischen als Leitsprache."
+    },
+    {
+      "begriff": "Gymnasion",
+      "definition": "Antike Sportstätte für körperliche Ertüchtigung und geistigen Austausch, oft auch Nicht-Griechen offen; wichtiges Mittel der Hellenisierung."
+    },
+    {
+      "begriff": "Herrscherkult",
+      "definition": "Entgegen griechisch-makedonischer Tradition liessen sich die Diadochen als Götter verehren, um ihre Herrschaft zu legitimieren und verschiedene Untertanengruppen zu verbinden."
+    },
+    {
+      "begriff": "Mouseion",
+      "definition": "Einrichtung in Alexandria mit riesiger Bibliothek, die zugleich Akademie für Gelehrte aus der ganzen griechischen Welt war."
+    },
+    {
+      "begriff": "«speererworben»",
+      "definition": "Selbstverständnis der Diadochen, ihre Reiche im Kampf erobert zu haben; dies zwang die Könige, ihre Siegfähigkeit immer wieder militärisch zu beweisen."
+    },
+    {
+      "begriff": "Alexanderroman",
+      "definition": "Im 3. Jahrhundert n. Chr. entstandene, mit Wundergeschichten ausgeschmückte Erzählung über Alexander, die im Mittelalter nach der Bibel das verbreitetste Werk war."
+    }
+  ],
+  "bibliografie": [
+    {
+      "titel": "Makedonien und die griechische Welt",
+      "url": "8_Makedonien.md"
+    },
+    {
+      "titel": "Diadochenreiche und Hellenisierung",
+      "url": "9_Diadochen.md"
+    }
+  ],
+  "schlagwoerter": [
+    "Makedonien",
+    "Philipp II.",
+    "Alexander der Grosse",
+    "Perserreich",
+    "Dareios III.",
+    "Schlacht von Chaironeia",
+    "Korinthischer Bund",
+    "Granikos",
+    "Issos",
+    "Gaugamela",
+    "Alexandria",
+    "Diadochen",
+    "Diadochenreiche",
+    "Hellenismus",
+    "Hellenisierung",
+    "Septuaginta",
+    "Gymnasion",
+    "Herrscherkult",
+    "Mouseion",
+    "Ai Khanoum",
+    "Ptolemäer",
+    "Seleukiden",
+    "Rom",
+    "Nordmazedonien",
+    "Alexanderroman"
+  ],
+  "folien": [
+    {
+      "typ": "abschnitt",
+      "titel": "Makedonien am Rand der griechischen Welt",
+      "untertitel": "Ein Königreich im Norden"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Makedonien — anders als die Polis",
+      "stichpunkte": [
+        "Königreich im Norden, seit 7. Jh.",
+        "Grösser als griechische Stadtstaaten",
+        "König sichert Loyalität des Adels",
+        "**Bürger ohne politisches Mitspracherecht**",
+        "Von Griechen als Barbaren betrachtet"
+      ],
+      "notizen": "Zentraler Unterschied zur Polis: keine Bürgerbeteiligung."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Philipp II. stärkt Makedonien",
+      "stichpunkte": [
+        "Stabilisierung ab 350er-Jahren",
+        "**Stehendes, professionelles Heer**",
+        "Eroberung Thrakiens: Gold- und Silberminen",
+        "338 v. Chr. Sieg bei Chaironeia",
+        "337 v. Chr. Korinthischer Bund gegen Persien"
+      ],
+      "notizen": "Deutungsfrage: gezielte Expansion oder Hineingezogen-Werden. Demosthenes warnt in den Philippika."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Philipps Tod — Alexander übernimmt",
+      "stichpunkte": [
+        "336 v. Chr. Attentat auf Philipp",
+        "Krieg gegen Persien als Rache inszeniert",
+        "Sohn **Alexander III.**, erst 20 Jahre",
+        "Hält den Korinthischen Bund zusammen"
+      ]
+    },
+    {
+      "typ": "abschnitt",
+      "titel": "Der Feldzug gegen das Perserreich",
+      "untertitel": "334–323 v. Chr."
+    },
+    {
+      "typ": "figur",
+      "bild": "alexanderkopf.jpg",
+      "titel": "Alexander der Grosse",
+      "bildunterschrift": "Antiker Porträtkopf Alexanders"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Aufbruch und erste Siege",
+      "stichpunkte": [
+        "334 v. Chr.: ~30 000 Mann nach Asien",
+        "Sieg am **Granikos**",
+        "333 v. Chr. **Issos**: Dareios III. besiegt",
+        "Vorbilder: Herakles und Achilleus",
+        "Mythologisierung des Feldzugs"
+      ]
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Ägypten, Siwa und Gaugamela",
+      "stichpunkte": [
+        "Ägypten verleiht Titel «Pharao»",
+        "331 v. Chr. Gründung **Alexandrias**",
+        "Siwa: begrüsst als **Sohn des Zeus**",
+        "331 v. Chr. Sieg bei **Gaugamela**",
+        "330 v. Chr. Dareios ermordet"
+      ],
+      "notizen": "Göttlichkeitsanspruch erzeugt Spannungen mit den makedonischen Gefährten."
+    },
+    {
+      "typ": "figur",
+      "bild": "alexander-feldzug.jpg",
+      "titel": "Alexanders Feldzug",
+      "bildunterschrift": "Von der Ägäis bis nach Indien"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Nach Indien — und das Ende",
+      "stichpunkte": [
+        "Zug über den Hindukusch bis Indien",
+        "Persische Gewänder und Hofzeremoniell",
+        "326 v. Chr. Umkehr am **Hyphasis**",
+        "324 v. Chr. Massenhochzeit von Susa",
+        "323 v. Chr. Tod in Babylon, mit 32 Jahren"
+      ]
+    },
+    {
+      "typ": "zitat",
+      "text": "Alexander zeigte Neugier und Interesse an fremden Kulturen, aber auch grosse Brutalität — unverkennbar seine Neigung, die eigene Person zu mythologisieren und ins Göttliche zu überhöhen.",
+      "quelle": "Lehrmittel, «Eine zwiespältige Persönlichkeit»"
+    },
+    {
+      "typ": "abschnitt",
+      "titel": "Diadochenreiche und Hellenismus",
+      "untertitel": "Nach Alexanders Tod"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Die Diadochenreiche",
+      "stichpunkte": [
+        "Keine eindeutigen Erben hinterlassen",
+        "Diadochenkriege unter den Heerführern",
+        "Um 300 v. Chr.: **vier Monarchien**",
+        "Labiles Machtgleichgewicht, ständige Kriege",
+        "Alexandria wird kulturelles Zentrum"
+      ],
+      "notizen": "Antigoniden, Lysimachos, Ptolemäer, Seleukiden — prägten den Osten fast 300 Jahre."
+    },
+    {
+      "typ": "figur",
+      "bild": "diadochen.jpg",
+      "titel": "Die Diadochenreiche",
+      "bildunterschrift": "Aufteilung von Alexanders Erbe"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Hellenisierung",
+      "stichpunkte": [
+        "Griechisch als **Leitsprache** im Osten",
+        "Septuaginta in Alexandria",
+        "Gymnasien, Theater, Marktplatzkultur",
+        "Austausch in der Religion: Isis–Demeter",
+        "**Ai Khanoum** (Afghanistan): 4000 km von Athen"
+      ],
+      "notizen": "Ausmass der Kontakte in der Forschung umstritten — oft nur dünne griechische Oberschicht."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Legitimation der Diadochen",
+      "stichpunkte": [
+        "Keine Könige von Geburt — Macht erkämpft",
+        "**Herrscherkult**: Verehrung als Götter",
+        "Förderung von Kunst und Wissenschaft",
+        "Mouseion und Bibliothek in Alexandria",
+        "«Speererworbene» Reiche: Siege nötig"
+      ],
+      "notizen": "Ab 200 v. Chr. greift Rom ein; 30 v. Chr. Ende der Ptolemäer — Hellenisierung setzt sich fort."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Alexander bis heute",
+      "stichpunkte": [
+        "Antiker «Alexanderroman», weit verbreitet",
+        "Weltenherrscher: Himmelsflug, Tauchfahrt",
+        "1991 Mazedonien beruft sich auf Alexander",
+        "Namensstreit mit Griechenland",
+        "2018: offiziell **«Nordmazedonien»**"
+      ],
+      "notizen": "Beispiel für politische Instrumentalisierung einer Figur nach 2300 Jahren."
+    }
+  ]
+}

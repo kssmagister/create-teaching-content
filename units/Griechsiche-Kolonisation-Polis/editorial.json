@@ -1,0 +1,526 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "titel": "Die griechische Polis – Leben in der Gemeinschaft",
+    "fach": "Geschichte",
+    "stufe": "Gymnasium (Sek II)",
+    "dauer": "4–5 Lektionen",
+    "titelseite": {
+      "kicker": "KSS Geschichte",
+      "zeilen": [
+        "Griechenland",
+        "Kolonisation und Polis"
+      ],
+      "klasse": "KSS 2026/27 - 1sG",
+      "email": "daniel.rutz@kantisargans.ch",
+      "bild": "1G-Griechen-kouros.jpg"
+    }
+  },
+  "lernziele": {
+    "kognitiv": [
+      "Den doppelten Begriff der *Polis* (Stadtstaat **und** Bürgergemeinschaft) erklären und die typische Grössenordnung (ca. 700 Poleis, meist 50–100 km² und unter 1.000 Bürger) im Vergleich zu Athen (ca. 2.600 km², 25.000–30.000 Bürger) einordnen.",
+      "Den Zusammenhang zwischen dem griechischen Naturraum (Berge, Meer, Inseln) und der Herausbildung vieler kleiner Gemeinwesen statt eines Zentralstaats wie in Ägypten darlegen.",
+      "Den Aufbau einer Polis aus städtischem Zentrum (u.a. Agora, Akropolis, Stoa, Bouleuterion, Tempel, Theater, Gymnasion) und ländlichem Umland (*Chora*) beschreiben und die wirtschaftliche Funktion der Chora als Rückgrat der Selbstversorgung erläutern.",
+      "Die gesellschaftliche Gliederung der Polis in Vollbürger, Frauen und Kinder, Metöken und Versklavte nach Rechten und Pflichten unterscheiden sowie die Bedeutung von *Oikos* und *Oikonomia* benennen.",
+      "Die politische Entwicklung von der Aristokratie über die soziale Krise (Schuldsklaverei, Tyrannis) bis zu Solons Reformen (Timokratie, Schuldsklaverei-Verbot, *Eunomia*) nachzeichnen und die Rolle der Hopliten-Phalanx für das politische Selbstbewusstsein der Bauern erklären.",
+      "Ursachen (Bevölkerungswachstum, Erbteilung, innenpolitische Konflikte, fruchtbares Land) und Folgen (Handel, Münzen, erweitertes Weltbild, kultureller Austausch) der griechischen Kolonisation vom 8.–6. Jh. v. Chr. darstellen.",
+      "Den Begriff *Apoikie* definieren und begründen, warum sich die politisch unabhängigen Apoikien vom neuzeitlichen Kolonialismus unterscheiden."
+    ],
+    "fertigkeiten": [
+      "Textstellen aus Homers *Odyssee* (Kyklopen-Episode Buch 9, Phaiaken Buch 6, Menelaos Buch 4) als historische Quellen auswerten und Motive der Kolonisation (fruchtbares Land, Gemeinschaftsgründung, Handel) herausarbeiten.",
+      "Zwischen Darstellungstext und Quelle unterscheiden und Aussagen antiker Denker (z.B. Aristoteles: „Der Mensch ist von Natur aus ein politisches Lebewesen“) auf das Wesen der Polis beziehen.",
+      "Historische Fachbegriffe (Polis, Chora, Agora, Oikos, Aristokratie, Hopliten, Metöken, Timokratie, Apoikie, Eunomia) korrekt verwenden.",
+      "Kontinuitäten und Unterschiede zwischen antiken und modernen Begriffen (z.B. *oikonomía* → Ökonomie, *aristoi* → Aristokratie) erkennen und sprachlich erläutern.",
+      "Daten und Grössenverhältnisse (Flächen, Bürgerzahlen, Bevölkerungsanteile wie ca. ein Drittel Versklavte in Athen) interpretieren und für einen Vergleich nutzen."
+    ],
+    "metakognitiv": [
+      "Die Aussagekraft und Grenzen literarischer Quellen (Epos) gegenüber Darstellungstexten für die historische Rekonstruktion kritisch einschätzen.",
+      "Reflektieren, dass Schätzungen (z.B. Sklavenanteil, Bürgerzahlen) für die archaische Zeit unsicher sind und sich historische Urteile auf unterschiedlich verlässliche Quellen stützen.",
+      "Das eigene Verständnis der politischen Entwicklungsstufen (Aristokratie, Timokratie, Tyrannis, Demokratisierung) ordnen und offene Fragen zum langen Weg zur Demokratisierung formulieren."
+    ]
+  },
+  "lehrerhinweis": {
+    "text": "## Didaktische Verortung\n\nDie Einheit rückt die **Polis als typisch griechische Lebensform** und die **Kolonisation als deren Ausdruck** ins Zentrum. Das zentrale Strukturprinzip für die Lernenden ist der **Kontrast** zum Zentralstaat Ägypten: Wo in den Flusskulturen ein einheitlicher Flächenstaat entstand, führte der zergliederte griechische Naturraum (Berge, Meer, Inseln) zu rund 700 kleinen, unabhängigen Gemeinwesen. Dieser Kontrast eignet sich als roter Faden durch alle Teilkapitel.\n\nFachdidaktisch anspruchsvoll ist der **doppelte Polis-Begriff** (Stadtstaat *und* Bürgergemeinschaft). Er sollte früh eingeführt und immer wieder reaktiviert werden, weil er sowohl den räumlichen Aufbau (Zentrum und *Chora*) als auch die gesellschaftliche Gliederung (Vollbürger, Frauen/Kinder, Metöken, Versklavte) trägt.\n\nBesonderes Augenmerk verdient die **Quellenarbeit mit Homers Odyssee**: Hier müssen die Lernenden zwischen literarischem Epos und historischer Rekonstruktion unterscheiden und die Grenzen solcher Quellen reflektieren (metakognitives Lernziel). Ebenso sind die Zahlenangaben (ca. 700 Poleis, Flächen, Bürgerzahlen, ein Drittel Versklavte) ausdrücklich als **Schätzungen** zu behandeln, deren Verlässlichkeit für die archaische Zeit begrenzt ist.\n\nDie politische Entwicklung (Aristokratie → soziale Krise/Schuldsklaverei → Tyrannis → Solons Timokratie und *Eunomia*) ist als Prozess mit treibenden Faktoren anzulegen, nicht als bloße Abfolge. Die **Hopliten-Phalanx** ist dabei der didaktische Hebel, um das politische Selbstbewusstsein der Bauern zu erklären.",
+    "kernpunkte": [
+      "Roter Faden: Kontrast Griechenland (ca. 700 Poleis) vs. ägyptischer Zentralstaat als Deutungsrahmen für den gesamten Stoff",
+      "Doppelten Polis-Begriff (Stadtstaat UND Bürgergemeinschaft) früh einführen und wiederholt aktivieren",
+      "Quellenkritik an Homers Odyssee schulen: Epos als Spiegel von Motiven, nicht als Tatsachenbericht",
+      "Zahlen konsequent als unsichere Schätzungen für die archaische Zeit kennzeichnen",
+      "Politische Stufen (Aristokratie, Tyrannis, Solons Timokratie/Eunomia) als Prozess mit Ursachen darstellen",
+      "Hopliten-Phalanx als Schlüssel zum politischen Selbstbewusstsein der nichtadligen Bauern nutzen"
+    ]
+  },
+  "vorwissen": {
+    "text": "## Woran du anknüpfen kannst\n\nBevor wir uns dem antiken Griechenland zuwenden, lohnt ein Blick zurück auf das, was du bereits kennst:\n\n- **Die Flusskulturen Ägyptens und Mesopotamiens:** Dort entstand ein grosser, einheitlicher Staat mit einem König an der Spitze und einer fruchtbaren Flussebene, die riesige Ernteüberschüsse ermöglichte. Merke dir dieses Bild – Griechenland wird fast in jedem Punkt das Gegenteil sein.\n- **Was ein \"Staat\" überhaupt leistet:** Herrschaft, Gesetze, Verteidigung, Versorgung. Frage dich schon jetzt: Muss ein Staat gross sein? Muss an seiner Spitze ein einzelner Herrscher stehen?\n- **Was eine historische Quelle ist:** Du weisst, dass Historikerinnen und Historiker ihr Wissen aus Zeugnissen gewinnen. In dieser Einheit arbeiten wir unter anderem mit einem Epos – Homers *Odyssee* – und müssen fragen, was eine solche Dichtung über die wirkliche Vergangenheit aussagen kann.\n\n## Begriffe, die dir begegnen werden\n\nViele moderne Wörter stammen aus dem Griechischen: *Ökonomie* geht auf *oikonomía* (Hausverwaltung) zurück, *Aristokratie* auf die *aristoi* (\"die Besten\"), und das Wort *politisch* steckt schon im Begriff *Polis*. Achte darauf, wie antike Begriffe bis heute weiterwirken."
+  },
+  "einleitung": {
+    "text": "## Eine Welt der Poleis\n\nStell dir vor, du blickst um 600 v. Chr. auf die griechische Welt: Statt eines einzigen mächtigen Königreichs wie am Nil findest du **rund 700 kleine, unabhängige Stadtstaaten** vor – die *Poleis*. Die meisten von ihnen umfassten nur 50 bis 100 Quadratkilometer und zählten oft weniger als 1.000 Bürger. Nur wenige, wie Athen mit etwa 2.600 Quadratkilometern und 25.000 bis 30.000 Bürgern, ragten heraus.\n\nDer Grund für diese Zersplitterung liegt in der Landschaft selbst: **Berge, Meer und Inseln** zerteilen Hellas in abgeschiedene Täler und begünstigten viele kleine Gemeinwesen statt eines Zentralstaats. Und doch verband die Griechinnen und Griechen eine gemeinsame Identität – eine gemeinsame Sprache, eine gemeinsame Schrift und Literatur.\n\nDas Wort *Polis* meinte dabei zweierlei zugleich: den **Stadtstaat** aus städtischem Zentrum und Umland sowie die **Gemeinschaft der Bürger**, die selbst über ihren Staat bestimmten. Hier lag etwas Neues: Der Einzelne verstand sich als Bürger, nicht als Untertan eines Herrschers.\n\nDoch die Polis blieb nicht an Ort und Stelle. Zwischen dem 8. und 6. Jahrhundert v. Chr. brachen Seefahrer übers Mittelmeer und das Schwarze Meer auf, um Handel zu treiben und neue Städte zu gründen. So trugen die Griechen ihr Modell des Zusammenlebens in weite Teile der antiken Welt hinaus.\n\n### Leitfrage\n\n**Was machte die Polis besonders – und warum trugen die Griechen dieses Modell über das Meer in die Welt hinaus?**\n\nDieser Frage gehen wir nach: vom Naturraum über den Aufbau und die Gesellschaft der Polis bis zu den politischen Krisen, aus denen erste demokratische Ideen erwuchsen."
+  },
+  "haupttext": [
+    {
+      "typ": "text",
+      "text": "## Vom Naturraum zur Zersplitterung\n\nDer Siedlungsraum des antiken Griechenlands war grösser als das heutige Staatsgebiet: Er umfasste die Peloponnes, die Landschaft Attika mit Athen, Mittelgriechenland mit Theben und Delphi, die ägäische Inselwelt und auch die kleinasiatische Westküste. **Berge, Meer und Inseln** prägten diese Landschaft. Das Festland wird von hohen Gebirgen durchzogen, dazwischen liegen kleine Täler, die sich zum Meer hin öffnen. Ausgedehnte, fruchtbare Ebenen sind selten.\n\nDieser Naturraum begünstigte die Entstehung zahlreicher kleiner Siedlungen in abgeschiedenen Tälern und auf den Inseln. Dies wiederum führte dazu, dass sich – anders als in Ägypten – **kein mächtiger, einheitlicher Zentralstaat** bildete. Vielmehr entstanden viele kleine unabhängige Gemeinwesen, Stadtstaaten, die sich immer wieder heftig bekriegten."
+    },
+    {
+      "typ": "text",
+      "text": "Trotz dieser Kleinräumigkeit bildete sich zu Beginn der Archaik (ab dem 8. Jahrhundert v. Chr.) eine **gemeinsame Identität** heraus: eine gemeinsame Sprache, eine gemeinsame Schrift und Literatur. Die Griechischsprachigen nannten sich selbst *Hellenen*. Alle, die kein Griechisch sprachen, bezeichneten sie als *Barbaren*, weil deren Sprache für sie unverständlich klang – wie \"bar bar bar\".\n\nEin wesentliches Werkzeug dieser Identität war die Schrift: Das griechische Alphabet entwickelte sich im 8. Jahrhundert v. Chr. aus der älteren phönizischen Konsonantenschrift (22 Zeichen), die die Griechen durch Vokalzeichen auf 24 Buchstaben erweiterten. Diese Buchstabenschrift benötigte viel weniger Zeichen als die mykenische Silbenschrift Linear B – das Erlernen von Lesen und Schreiben wurde dadurch deutlich vereinfacht."
+    },
+    {
+      "typ": "figur",
+      "bild": "Ancient-Greece.png",
+      "beschriftung": "Der Siedlungsraum der griechischen Welt mit Festland, Peloponnes, ägäischer Inselwelt und kleinasiatischer Westküste.",
+      "alt": "Karte des antiken Griechenlands mit dem griechischen Festland, der Halbinsel Peloponnes, zahlreichen Inseln im Ägäischen Meer und der Westküste Kleinasiens.",
+      "quelle": "Natural Earth (Public Domain)"
+    },
+    {
+      "typ": "text",
+      "text": "## Die Polis: Stadtstaat und Bürgergemeinschaft\n\nDas altgriechische Wort *Polis* (Plural *Poleis*) bezeichnet **zweierlei zugleich**: einerseits den eigentlichen Stadtstaat aus städtischem Zentrum und Umland, andererseits die **Gemeinschaft seiner Bürger**, die über den Staat bestimmten und somit mit diesem nach antikem Verständnis eine Einheit bildeten. Hier lag etwas Neues: Der Einzelne verstand sich als Bürger, nicht als Untertan eines Herrschers wie in Ägypten.\n\nInsgesamt gab es in klassischer Zeit etwa **700 unabhängige Poleis**. Die meisten umfassten nur kleine Gebiete von etwa 50 bis 100 Quadratkilometern und hatten oft weniger als 1.000 Bürger. Eine der grössten und bedeutendsten war Athen in der Landschaft Attika: Sie umfasste ein Gebiet von etwa 2.600 Quadratkilometern und zählte im 6. Jahrhundert etwa 25.000 bis 30.000 Bürger, später noch deutlich mehr. Andere wichtige Poleis waren Sparta und Korinth auf der Peloponnes sowie Theben in Mittelgriechenland."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Grössenvergleich: typische Polis und Gross-Polis Athen",
+      "kopf": [
+        "",
+        "Typische Polis",
+        "Athen (Attika)"
+      ],
+      "zeilen": [
+        [
+          "Fläche",
+          "ca. 50–100 km² (ca. 75 km²)",
+          "ca. 2.600 km²"
+        ],
+        [
+          "Bürgerzahl",
+          "oft unter 1.000",
+          "25.000–30.000 (6. Jh. v. Chr.)"
+        ],
+        [
+          "Anzahl",
+          "ca. 700 Poleis insgesamt",
+          "eine der grössten"
+        ]
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "1G-Griechen-polis.jpg",
+      "beschriftung": "Das städtische Zentrum einer Polis mit seinen öffentlichen Bauten.",
+      "alt": "Darstellung einer griechischen Stadt mit Tempeln, öffentlichen Gebäuden und einem erhöhten Burgberg.",
+      "quelle": "Lehrmaterial"
+    },
+    {
+      "typ": "text",
+      "text": "## Der Aufbau: städtisches Zentrum und Chora\n\nJede Polis bestand aus zwei eng verzahnten Teilen: dem **städtischen Zentrum**, wo sich das politische, religiöse und wirtschaftliche Leben abspielte, und der umliegenden **Chora**, dem ländlichen Umland. Im Zentrum befanden sich die gemeinsamen Kultstätten und die **Agora**, der Marktplatz, auf dem sich die Bürger trafen. In den meisten Zentren erhob sich zudem auf einem Hügel eine **Akropolis** (wörtlich \"Stadt auf der Spitze\"): Sie beherbergte zentrale Heiligtümer und diente wegen ihrer erhöhten Lage als Rückzugsort im Kriegsfall.\n\nDaneben gab es weitere öffentliche Bauten: die **Stoa** (eine Säulenhalle als Treffpunkt für Debatten), das **Bouleuterion** (Ratsgebäude, in dem die Boule tagte), **Theater** und **Gymnasion**, **Tempel**, öffentliche **Brunnen** sowie **Stadtmauern und Tore** zum Schutz. Die Wohnhäuser der Bürger waren meist einfach und einstöckig – der architektonische Prunk konzentrierte sich auf öffentliche Plätze und Tempel."
+    },
+    {
+      "typ": "text",
+      "text": "Die **Chora** war das wirtschaftliche Rückgrat der Polis. Während der gesamten Antike bildete die Landwirtschaft die Grundlage der griechischen Gesellschaften. Im Gegensatz zu den Flusskulturen Ägyptens und Mesopotamiens war im gebirgigen und kargen Hellas keine grosse Überschussproduktion möglich. Die wichtigsten Produkte waren **Oliven, Wein und Getreide**. Dazu kamen Viehzucht und Fischfang, die Gewinnung von Rohstoffen wie Holz, Lehm und Metallen sowie Handel und Märkte.\n\nOlivenöl und Wein waren zugleich begehrte Exportgüter, während Getreide, Metalle und Luxusgüter importiert wurden. Die wirtschaftliche Autonomie der Chora sicherte die Unabhängigkeit und Selbstversorgung der Polis – und Landbesitz prägte Wohlstand und Ansehen einer Bürgerfamilie stark."
+    },
+    {
+      "typ": "figur",
+      "bild": "polis-chora.jpg",
+      "beschriftung": "Städtisches Zentrum und ländliche Chora bildeten zusammen die Polis.",
+      "alt": "Schematische Darstellung einer Polis mit städtischem Siedlungskern und dem umgebenden landwirtschaftlich genutzten Umland.",
+      "quelle": "Lehrmaterial"
+    },
+    {
+      "typ": "text",
+      "text": "## Die Gesellschaft: eine abgestufte Ordnung\n\nDie griechische Polis entwickelte ein neues politisches Bewusstsein – doch bei weitem nicht alle Bewohnerinnen und Bewohner besassen das volle Bürgerrecht. Die Bürgerschaft war streng gegliedert nach Herkunft, Geschlecht und Rechtsstatus. Im Zentrum stand der **Oikos**, der Haushalt: Er bestand aus dem Ehepaar, den Kindern, den Mägden, Knechten und manchmal auch Versklavten. Verheiratete Frauen leiteten die innere Organisation des Oikos – die Vorratshaltung und die Verteilung der Arbeiten. Das griechische Wort *oikonomía* bezeichnet diese \"Hausverwaltung\"; daher kommt der moderne Begriff der *Ökonomie*."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Die Gruppen der Polis nach Rechten und Pflichten",
+      "kopf": [
+        "Gruppe",
+        "Politisches Mitspracherecht",
+        "Stellung"
+      ],
+      "zeilen": [
+        [
+          "Vollbürger (Polites)",
+          "volles Recht",
+          "in der Polis geboren, beide Eltern Bürger; Landbesitz; Pflicht zur Verteidigung als Hoplit"
+        ],
+        [
+          "Frauen & Kinder",
+          "ausgeschlossen",
+          "Bürgerinnen ohne Rechtsfähigkeit, männlicher Vormund; Organisation des Haushalts, Erziehung der Söhne"
+        ],
+        [
+          "Metöken (Fremde)",
+          "kein Bürgerrecht",
+          "freie Zugezogene aus anderen Poleis; meist kein Landbesitz; besondere Steuern; Handel und Handwerk"
+        ],
+        [
+          "Versklavte",
+          "rechtlos",
+          "galten als Eigentum; schwere Arbeit in Landwirtschaft, Bergwerk, Haushalt oder als Hauslehrer"
+        ]
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "Frauen waren nicht gleichberechtigt: Sie hatten kein politisches Mitspracherecht und galten nicht als rechtsfähig. Ein männlicher Vormund – Vater, Ehemann oder naher Verwandter – musste für sie vor Gericht sprechen. Hinzu kam ein Machtgefälle in der Ehe: Männer heirateten meist mit etwa 30 Jahren, Frauen oft schon mit 14.\n\nEin durchgängiges Phänomen war die **Sklaverei**. Für die archaische Zeit lässt sich ihr Ausmass nur schwer abschätzen; in klassischer Zeit (5./4. Jahrhundert v. Chr.) machte der Anteil der Versklavten in Athen wohl **etwa ein Drittel** der Gesamtbevölkerung aus. Weil Versklavte in fast allen Arbeitsbereichen – vom Bergwerk bis zum Hauslehrer – eingesetzt wurden, konnte sich keine gemeinsame Identität und Solidarität unter ihnen entwickeln."
+    },
+    {
+      "typ": "text",
+      "text": "## Von der Aristokratie zur Krise\n\nZu Beginn wurden die Poleis von wenigen einflussreichen Familien regiert. Diese Adligen zeichneten sich durch Reichtum, vornehme Herkunft und Ruhm im Krieg aus und waren durch Heirat oft mit vornehmen Familien anderer Poleis verbunden. Sie nannten sich selbst *aristoi* (\"die Besten\") – daher stammt der Begriff **Aristokratie**, die \"Herrschaft der Besten\".\n\nDas politische Mitspracherecht war an die Wehrfähigkeit gekoppelt: Da man sich seine Rüstung selbst beschaffen musste, hatten reiche Bürger mehr Mitsprache. Doch im 7. Jahrhundert v. Chr. veränderte eine neue Kampfweise das Machtgefüge: die **Hopliten-Phalanx**. In dieser geschlossenen Schlachtreihe kämpften nichtadlige Fusssoldaten gemeinsam gegen den Feind. Diese Schlachtordnung erforderte starke Koordination und stärkte das Gemeinschaftsgefühl – so entwickelten auch die einfachen Bauern ein **politisches Selbstbewusstsein**."
+    },
+    {
+      "typ": "figur",
+      "bild": "hopliten.jpg",
+      "beschriftung": "Hopliten kämpften in der geschlossenen Schlachtreihe der Phalanx.",
+      "alt": "Darstellung schwer bewaffneter griechischer Fusssoldaten mit Helm, Rundschild und Lanze in dichter Formation.",
+      "quelle": "Lehrmaterial"
+    },
+    {
+      "typ": "text",
+      "text": "Im Laufe der Archaik etablierten sich **erste Institutionen**: Besonders wichtig waren die **Volksversammlungen**, in denen die Bürger gemeinsame Anliegen diskutierten. Daneben gab es meist einen **Rat**, der die Geschäfte vorbereitete oder für die Rechtsprechung zuständig war, sowie **Amtsträger** mit festgelegten Kompetenzen und oft auf ein Jahr begrenzter Amtszeit. In vielen Poleis trugen die höchsten Beamten den Titel **Archon** (\"Herrschender\"). Ein weiterer Schritt war die **Verschriftlichung von Gesetzen**, die öffentlich aufgestellt wurden: Jede und jeder konnte nun die Rechtsgrundsätze auf dem Marktplatz einsehen.\n\nDoch die höchsten Ämter blieben oft den Wohlhabendsten vorbehalten – die Politik war nach wie vor von der grundbesitzenden Adelsschicht geprägt."
+    },
+    {
+      "typ": "text",
+      "text": "## Soziale Krise, Tyrannis und Solon\n\nIm Laufe der Archaik kam es zu einem **Bevölkerungswachstum**, das den verfügbaren Boden knapp werden liess. Hinzu kam die **Erbteilung**: Beim Tod des Vaters wurde der Besitz unter allen Erben aufgeteilt, sodass das Land von Generation zu Generation kleiner wurde. Um zu überleben, mussten sich viele ärmere Bauern bei reichen Grundbesitzern verschulden. Oft gaben sie sich selbst oder ihre Familien als Sicherheit – und gerieten so in die **Schuldsklaverei**. Reiche Adlige kauften ihr Land auf, der Grossgrundbesitz nahm zu. Gleichzeitig schwächte die Verarmung der Bauern die Wehrkraft: Weil die freien Bauern die Hopliten stellten, sank mit ihrer Verschuldung die Zahl der Hopliten.\n\nDiese Spannungen nutzten einzelne Adlige aus. Statt zusammenzuhalten, versuchten sie, die anderen auszustechen und die Alleinherrschaft zu erlangen. Adlige, denen dies durch einen Staatsstreich gelang, nannte man **Tyrannen** – zunächst eine Person, die nicht rechtmässig zur Herrschaft gelangt war. Manche Tyrannen wie Peisistratos in Athen oder Polykrates in Samos ergriffen durchaus Massnahmen zugunsten des Volkes, etwa Bauprojekte oder Kredite an die arme Bevölkerung."
+    },
+    {
+      "typ": "text",
+      "text": "Um in Athen einen Bürgerkrieg zu verhindern, setzten die Athener den Politiker **Solon** als Schlichter ein. Sein Ziel war die *Eunomia* – eine \"gute Ordnung\". Solon teilte die Bürgerschaft nach ihrem jährlichen Getreideertrag in **vier Vermögensklassen** ein; dieses System nennt man **Timokratie** (\"Herrschaft der Besitzenden\"). Alle durften nun in die Volksversammlung und ins Geschworenengericht, doch die höchste Klasse behielt die wichtigsten Ämter, und die ärmsten Theten blieben von den Ämtern ausgeschlossen. Seine wohl folgenreichste Massnahme war das **Verbot der Schuldsklaverei**: Niemand sollte sich mehr mit der eigenen Freiheit verschulden müssen."
+    },
+    {
+      "typ": "schaubild",
+      "beschriftung": "Politische Entwicklungsstufen der Polis",
+      "knoten": [
+        {
+          "id": "aris",
+          "text": "Aristokratie\n(Herrschaft der aristoi)",
+          "zeile": 0,
+          "spalte": 1,
+          "stil": "standard"
+        },
+        {
+          "id": "krise",
+          "text": "Soziale Krise\n(Schulden, Schuldsklaverei)",
+          "zeile": 1,
+          "spalte": 1,
+          "stil": "betont"
+        },
+        {
+          "id": "tyr",
+          "text": "Tyrannis\n(Alleinherrschaft)",
+          "zeile": 2,
+          "spalte": 0,
+          "stil": "standard"
+        },
+        {
+          "id": "sol",
+          "text": "Solon: Timokratie\n& Eunomia",
+          "zeile": 2,
+          "spalte": 2,
+          "stil": "standard"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "aris",
+          "nach": "krise",
+          "text": "Bevölkerung, Erbteilung",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "krise",
+          "nach": "tyr",
+          "text": "Staatsstreich",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "krise",
+          "nach": "sol",
+          "text": "Schlichtung",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Aufbruch übers Meer: Die Kolonisation\n\nEtwa zeitgleich mit der Entstehung von Homers *Odyssee* (8./7. Jahrhundert v. Chr.) begann die griechische **Kolonisation**. Aus den Städten des Mutterlands brachen Seefahrer auf, um Handel zu treiben und neue Siedlungen zu gründen. Ihre Fahrten erstreckten sich über das gesamte **Mittelmeer und das Schwarze Meer**. Die wichtigsten neuen Siedlungsgebiete lagen in Süditalien, auf Sizilien, auf der Halbinsel Kyrenaika in Nordafrika und an den Küsten des Schwarzen Meeres. Dabei nutzten sie Routen, die phönizische Kaufleute aus dem heutigen Libanon schon seit dem 10. Jahrhundert v. Chr. erschlossen hatten.\n\nDie **Motive** waren vielfältig: innenpolitische Konflikte zwischen Familien, Bevölkerungswachstum und wirtschaftliche Krisen in der Heimat, aber auch die **Fruchtbarkeit** der erschlossenen Gebiete."
+    },
+    {
+      "typ": "figur",
+      "bild": "1G-Griechenland-kolonisation.jpg",
+      "beschriftung": "Die griechische Kolonisation erstreckte sich über das Mittelmeer und das Schwarze Meer.",
+      "alt": "Karte mit den griechischen Mutterstädten und den Siedlungsräumen am Mittelmeer, in Süditalien, Sizilien, Nordafrika und am Schwarzen Meer.",
+      "quelle": "Lehrmaterial"
+    },
+    {
+      "typ": "text",
+      "text": "Ein entscheidender Unterschied zum **Kolonialismus der Neuzeit**: Die neu gegründeten Städte, die sogenannten **Apoikien** (von *apoikia*, \"Aussensiedlung\"), waren **politisch unabhängig** von ihrer Mutterstadt. So entstanden eigenständige, zum Teil grosse und einflussreiche Poleis wie Syrakus auf Sizilien oder Kyrene in Nordafrika.\n\nDas Verhältnis zur einheimischen Bevölkerung war unterschiedlich: Teils kam es zu kriegerischen Auseinandersetzungen, teils wurden die Griechen als Handelspartner willkommen geheissen. Da anfangs nur wenige griechische Frauen mitreisten, gründeten die Kolonisten oft Familien mit einheimischen Frauen. Mit der Zeit intensivierten sich die Kontakte: So übernahm die keltische Bevölkerung in Gallien aus der Kolonie Massalia (Marseille) nicht nur Waren, sondern auch die griechische Schrift. Auch die Römer kamen über die Kolonien in Süditalien mit der hellenischen Kultur in Kontakt."
+    },
+    {
+      "typ": "text",
+      "text": "Die Folgen reichten weit: In den städtischen Zentren des Mutterlands blühten **Handel und Handwerk** auf, hochwertige griechische Keramik wurde über weite Distanzen exportiert. Zeitgleich begannen viele Poleis, **Münzen** zu prägen – neben den Tauschhandel trat die Geldwirtschaft. Dadurch gewann eine neue Schicht an Bedeutung, die weder zu den Bauersleuten noch zum Adel gehörte: die Kaufleute und Handwerksleute.\n\nAuch das **Weltbild** erweiterte sich: Hekataios von Milet verfasste um 500 v. Chr. eine Beschreibung der bekannten Welt, erste Karten entstanden, und die spätarchaische Philosophie entwickelte erstmals in der europäischen Geistesgeschichte die Vorstellung von der **Kugelgestalt der Erde**."
+    },
+    {
+      "typ": "text",
+      "text": "## Die Odyssee als historische Quelle\n\nHistorikerinnen und Historiker lesen nicht nur Gesetze, sondern auch Literatur. In Homers *Odyssee* spiegeln sich genau jene Wünsche und Erfahrungen wider, die griechische Seefahrer zur Zeit der Kolonisation bewegten. Drei Episoden sind besonders aufschlussreich.\n\nIn der **Kyklopen-Episode (Buch 9)** beschreibt Homer ein fruchtbares, aber unbewirtschaftetes Land – genau die Gebiete, die griechische Kolonisatoren bevorzugten. Zugleich fehlt den Kyklopen jede politische Ordnung:"
+    },
+    {
+      "typ": "quelle",
+      "autor": "Homer",
+      "titel": "Odyssee, Buch 9 (Übers. nach Voss)",
+      "text": "Dort ist weder Gesetz, noch öffentliche Versammlung; / Sondern sie wohnen all' auf den Häuptern hoher Gebirge / In gehöhleten Felsen, und jeder richtet nach Willkür / Seine Kinder und Weiber, und kümmert sich nicht um den andern."
+    },
+    {
+      "typ": "text",
+      "text": "Im Gegensatz dazu steht das **Land der Phaiaken (Buch 6)**, das wie ein Gründungsprogramm einer idealen Kolonie klingt: Der göttergleiche Nausithoos führte das Volk an einen neuen Ort, umgab die Stadt mit Mauern, richtete Häuser, baute Tempel und teilte dem Volk die Äcker zu. Die Betonung der fruchtbaren Böden Scherias spiegelt erneut die Motive der Kolonisatoren.\n\nDie Erzählung des **Menelaos (Buch 4)** schliesslich illustriert den Zusammenhang von Seefahrt, Handel und Reichtum: Nach Fahrten über Kypros, Phönikien, Ägypten und Libyen kehrte er heim und hatte \"grosses Vermögen\" gesammelt. So verbinden sich im Epos mythologische Vorstellungen und realhistorische Prozesse der Kolonisation."
+    },
+    {
+      "typ": "text",
+      "text": "## Die Polis in den Augen der Denker\n\nSpäter analysierten Philosophen die Polis als Lebensform. Am bekanntesten ist die Formel des **Aristoteles**, die das Wesen der Polis auf den Punkt bringt:"
+    },
+    {
+      "typ": "quelle",
+      "autor": "Aristoteles",
+      "titel": "Politik I, 2",
+      "text": "Der Mensch ist von Natur aus ein politisches Lebewesen."
+    },
+    {
+      "typ": "text",
+      "text": "Damit ist gemeint: Der Mensch verwirklicht sich erst in der Gemeinschaft der Polis, als Bürger unter Bürgern. Genau dies war das Neue an der griechischen Polis gegenüber den grossen Flussreichen: Der Einzelne war **Bürger, nicht Untertan** eines Herrschers. Aus den Krisen der archaischen Zeit – aus Aristokratie, Schuldsklaverei und Tyrannis – erwuchsen Schritt für Schritt die Institutionen und Ideen, die den langen Weg zur Demokratisierung eröffneten."
+    },
+    {
+      "typ": "zeitleiste",
+      "beschriftung": "Von der mykenischen Kultur zur Kolonisation",
+      "eintraege": [
+        {
+          "datum": "15.–12. Jh. v. Chr.",
+          "jahr": -1300,
+          "ereignis": "Mykenische Texte in Linear B",
+          "beleg": "Texte, die zwischen dem 15. und dem 12. Jahrhundert v. Chr. in der ältesten griechischen Schrift verfasst wurden: in Linear B",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "12. Jh. v. Chr.",
+          "jahr": -1150,
+          "ereignis": "Untergang der mykenischen Hochkultur",
+          "beleg": "Im 12. Jahrhundert v. Chr. ging die mykenische Hochkultur in Griechenland unter ungeklärten Umständen unter",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "8. Jh. v. Chr.",
+          "jahr": -750,
+          "ereignis": "Beginn der Archaik, Alphabet entsteht",
+          "beleg": "Die griechische Buchstabenschrift ... entwickelte sich im 8. Jahrhundert v. Chr. aus der älteren phönizischen Schrift",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "8.–6. Jh. v. Chr.",
+          "jahr": -700,
+          "ereignis": "Griechische Kolonisation übers Meer",
+          "beleg": "die griechische Kolonisation, die zwischen dem 8. und 6. Jahrhundert v. Chr. stattfand",
+          "beleg_gefunden": false
+        },
+        {
+          "datum": "2. Hälfte 6. Jh. v. Chr.",
+          "jahr": -540,
+          "ereignis": "Tyrannen Peisistratos und Polykrates",
+          "beleg": "wie Peisistratos in Athen oder Polykrates in Samos in der zweiten Hälfte des 6. Jahrhunderts v. Chr.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "um 500 v. Chr.",
+          "jahr": -500,
+          "ereignis": "Hekataios beschreibt die bekannte Welt",
+          "beleg": "Hekataios von Milet verfasste um 500 v. Chr. eine Beschreibung der ihm bekannten Welt",
+          "beleg_gefunden": true
+        }
+      ]
+    }
+  ],
+  "lernziele_schueler": [
+    "beschreiben, wie Berge, Meer und Inseln die Entstehung vieler kleiner Stadtstaaten begünstigten.",
+    "erklären, was eine Polis ist und warum sie Stadtstaat und Bürgergemeinschaft zugleich meint.",
+    "die Teile einer Polis – städtisches Zentrum mit Agora und Akropolis sowie die ländliche Chora – benennen.",
+    "die verschiedenen Gruppen der Polis (Vollbürger, Frauen, Metöken, Versklavte) nach ihren Rechten unterscheiden.",
+    "nachvollziehen, wie aus der Aristokratie über die soziale Krise und die Tyrannis die Reformen Solons entstanden.",
+    "die Ursachen, den Verlauf und die Folgen der griechischen Kolonisation erläutern.",
+    "erklären, warum man Homers Odyssee als historische Quelle für die Kolonisation nutzen kann."
+  ],
+  "verstaendnisfragen": [
+    "Wie nannten sich die Griechischsprachigen selbst, und wen bezeichneten sie als Barbaren?",
+    "Welche beiden Bedeutungen hat das Wort Polis?",
+    "Was war die Agora, und was die Akropolis?",
+    "Welche drei wichtigsten landwirtschaftlichen Produkte lieferte die Chora?",
+    "Welche vier Gruppen gab es in der Gesellschaft der Polis?",
+    "Woher stammt der Begriff Aristokratie?",
+    "Was verbot Solon mit seiner wohl folgenreichsten Massnahme?",
+    "Was waren Apoikien, und in welchem Verhältnis standen sie zu ihrer Mutterstadt?"
+  ],
+  "aufgaben": [
+    {
+      "afb": 1,
+      "text": "Nenne die beiden Teile, aus denen jede Polis bestand, und gib jeweils an, welche Funktion sie hatten.",
+      "loesung": "Erwartet werden: (1) das **städtische Zentrum** als Ort des politischen, religiösen und wirtschaftlichen Lebens (mit Agora, Akropolis, Tempeln, öffentlichen Bauten) und (2) die **Chora**, das ländliche Umland, das als wirtschaftliches Rückgrat die Selbstversorgung durch Landwirtschaft (Oliven, Wein, Getreide) sicherte."
+    },
+    {
+      "afb": 1,
+      "text": "Beschreibe mithilfe der Tabelle den Grössenunterschied zwischen einer typischen Polis und Athen hinsichtlich Fläche und Bürgerzahl.",
+      "loesung": "Eine typische Polis umfasste ca. 50–100 km² (etwa 75 km²) und oft unter 1.000 Bürger. Athen hatte dagegen eine Fläche von ca. 2.600 km² und zählte im 6. Jh. v. Chr. etwa 25.000–30.000 Bürger. Athen war damit flächen- und bevölkerungsmässig vielfach grösser und eine der grössten Poleis; insgesamt gab es ca. 700 Poleis."
+    },
+    {
+      "afb": 2,
+      "text": "Erkläre am Beispiel des Naturraums, warum sich in Griechenland – anders als in Ägypten – kein einheitlicher Zentralstaat bildete.",
+      "loesung": "Der Naturraum war von hohen Gebirgen durchzogen, dazwischen lagen kleine, abgeschiedene Täler und viele Inseln; grosse fruchtbare Ebenen fehlten. Diese Kleinräumigkeit begünstigte zahlreiche kleine, voneinander getrennte Siedlungen. Dadurch entstanden viele kleine, unabhängige Stadtstaaten (Poleis), die sich oft bekriegten, statt sich wie Ägypten zu einem mächtigen Zentralstaat zusammenzuschliessen."
+    },
+    {
+      "afb": 2,
+      "text": "Analysiere mithilfe des Schaubilds, wie Bevölkerungswachstum und Erbteilung zur sozialen Krise und schliesslich zu den Reformen Solons führten.",
+      "loesung": "Bevölkerungswachstum liess den Boden knapp werden; durch die Erbteilung wurde das Land von Generation zu Generation kleiner. Ärmere Bauern mussten sich verschulden und gerieten in Schuldsklaverei, Adlige kauften ihr Land auf (Grossgrundbesitz wuchs). Dies schwächte zugleich die Wehrkraft, da verarmte Bauern keine Hopliten mehr stellen konnten. Die Spannungen führten teils zur Tyrannis (Staatsstreich eines Adligen), in Athen zur Schlichtung durch Solon, der die Timokratie einführte und die Schuldsklaverei verbot (Ziel Eunomia)."
+    },
+    {
+      "afb": 2,
+      "text": "Erläutere, inwiefern die Kyklopen-Episode (Buch 9) der Odyssee die Vorstellungen und Motive der griechischen Kolonisatoren widerspiegelt.",
+      "loesung": "Homer beschreibt bei den Kyklopen ein fruchtbares, aber unbewirtschaftetes Land – genau die Gebiete, die Kolonisatoren wegen ihrer Fruchtbarkeit bevorzugten. Zugleich fehlt den Kyklopen jede politische Ordnung ('weder Gesetz, noch öffentliche Versammlung'), jeder richtet nach Willkür. Im Kontrast dazu steht das griechische Polis-Ideal mit Gesetzen und Volksversammlung. Die Episode spiegelt somit sowohl das Interesse an fruchtbarem Siedlungsland als auch das Bewusstsein für die eigene geordnete Lebensform wider."
+    },
+    {
+      "afb": 3,
+      "text": "Beurteile die Aussage des Aristoteles 'Der Mensch ist von Natur aus ein politisches Lebewesen' vor dem Hintergrund, dass grosse Teile der Bevölkerung (Frauen, Metöken, Versklavte) vom Bürgerrecht ausgeschlossen waren.",
+      "loesung": "Die Antwort sollte zwei Seiten abwägen: Einerseits beschreibt Aristoteles das Neue der Polis – der Mensch verwirklicht sich als Bürger in der Gemeinschaft, nicht als Untertan eines Herrschers wie in Ägypten; politische Teilhabe und gemeinsame Institutionen (Volksversammlung, Rat) prägten das Selbstverständnis. Andererseits galt dies nur für die Vollbürger: Frauen (ohne Rechtsfähigkeit, mit Vormund), Metöken (kein Bürgerrecht) und Versklavte (etwa ein Drittel der Bevölkerung, rechtlos) waren ausgeschlossen. Ein begründetes Urteil erkennt die wegweisende Idee der Bürgergemeinschaft an, relativiert sie aber als stark eingeschränkte, abgestufte Ordnung."
+    },
+    {
+      "afb": 3,
+      "text": "Diskutiere, worin sich die griechische Kolonisation vom neuzeitlichen Kolonialismus unterschied, und bewerte, ob der Begriff 'Kolonisation' hier treffend ist.",
+      "loesung": "Zentraler Unterschied: Die gegründeten Städte (Apoikien) waren **politisch unabhängig** von ihrer Mutterstadt und wurden zu eigenständigen Poleis (z. B. Syrakus, Kyrene), während neuzeitliche Kolonien vom Mutterland beherrscht und ausgebeutet wurden. Das Verhältnis zur einheimischen Bevölkerung war wechselhaft (teils Krieg, teils Handelspartnerschaft, Familiengründungen, Kulturaustausch wie die Übernahme der Schrift). Eine begründete Bewertung kann festhalten, dass der Begriff irreführend sein kann, weil keine zentrale Fremdherrschaft bestand; treffender sind Siedlungsgründung und Handelsexpansion. Verschiedene, belegte Positionen sind zulässig."
+    }
+  ],
+  "glossar": [
+    {
+      "begriff": "Polis",
+      "definition": "Altgriechischer Begriff (Plural *Poleis*) mit **doppelter Bedeutung**: einerseits der Stadtstaat aus städtischem Zentrum und Umland, andererseits die **Gemeinschaft seiner Bürger**, die über den Staat bestimmten. In klassischer Zeit gab es etwa 700 unabhängige Poleis."
+    },
+    {
+      "begriff": "Hellenen / Barbaren",
+      "definition": "Die Griechischsprachigen nannten sich selbst *Hellenen*. Alle, die kein Griechisch sprachen, bezeichneten sie als *Barbaren*, weil deren Sprache für sie unverständlich klang – wie \"bar bar bar\". Die Abgrenzung vom \"Fremden\" war ein Element der griechischen Identität."
+    },
+    {
+      "begriff": "Chora",
+      "definition": "Das ländliche Umland der Polis. Es bildete mit Landwirtschaft (Oliven, Wein, Getreide), Viehzucht, Fischfang und Rohstoffgewinnung das **wirtschaftliche Rückgrat** und sicherte die Selbstversorgung und Unabhängigkeit der Polis."
+    },
+    {
+      "begriff": "Agora",
+      "definition": "Der zentrale Marktplatz im städtischen Zentrum der Polis, auf dem sich die Bürger trafen. Sie war das soziale, wirtschaftliche und politische Herz für Märkte, Versammlungen und Feste."
+    },
+    {
+      "begriff": "Akropolis",
+      "definition": "Wörtlich \"Stadt auf der Spitze\": eine auf einem Hügel gelegene Anlage, die zentrale Heiligtümer beherbergte und wegen ihrer erhöhten Lage als Rückzugsort im Kriegsfall diente."
+    },
+    {
+      "begriff": "Oikos / Oikonomía",
+      "definition": "Der *Oikos* ist der Haushalt, bestehend aus Ehepaar, Kindern, Mägden, Knechten und manchmal Versklavten. Die *oikonomía* bezeichnet die \"Hausverwaltung\", die von verheirateten Frauen geleitet wurde; davon leitet sich der moderne Begriff *Ökonomie* ab."
+    },
+    {
+      "begriff": "Metöken",
+      "definition": "Freie, ortsansässige Fremde, die aus anderen Poleis zugezogen waren. Sie besassen kein Bürgerrecht und damit keine politischen Rechte, durften meist kein Land besitzen, zahlten besondere Steuern und waren oft in Handel und Handwerk tätig."
+    },
+    {
+      "begriff": "Aristokratie",
+      "definition": "\"Herrschaft der Besten\": Die Poleis wurden anfangs von wenigen einflussreichen Familien regiert, die sich durch Reichtum, vornehme Herkunft und Kriegsruhm auszeichneten. Sie nannten sich selbst *aristoi* (\"die Besten\")."
+    },
+    {
+      "begriff": "Hopliten-Phalanx",
+      "definition": "Eine im 7. Jahrhundert v. Chr. aufkommende Kampfweise, bei der nichtadlige Fusssoldaten (Hopliten) in geschlossener Schlachtreihe kämpften. Die erforderliche Koordination stärkte das Gemeinschaftsgefühl und das politische Selbstbewusstsein der einfachen Bauern."
+    },
+    {
+      "begriff": "Tyrannis",
+      "definition": "Alleinherrschaft, die ein Adliger durch einen Staatsstreich errichtete. Ein *Tyrann* war zunächst eine nicht rechtmässig zur Herrschaft gelangte Person; manche wie Peisistratos oder Polykrates ergriffen durchaus volksfreundliche Massnahmen."
+    },
+    {
+      "begriff": "Schuldsklaverei",
+      "definition": "Verarmte Bauern verschuldeten sich bei reichen Grundbesitzern und gaben sich selbst oder ihre Familien als Sicherheit. Konnten sie nicht zahlen, wurden sie versklavt. Solon verbot diese Praxis in Athen."
+    },
+    {
+      "begriff": "Timokratie",
+      "definition": "\"Herrschaft der Besitzenden\": Solon teilte die Bürgerschaft nach ihrem jährlichen Getreideertrag in vier Vermögensklassen ein. Alle durften in die Volksversammlung und ins Geschworenengericht, doch die höchsten Ämter blieben der reichsten Klasse vorbehalten."
+    },
+    {
+      "begriff": "Eunomia",
+      "definition": "Die von Solon angestrebte \"gute Ordnung\" für Athen, die einen drohenden Bürgerkrieg zwischen armen Bauern und reichen Grundbesitzern verhindern sollte."
+    },
+    {
+      "begriff": "Kolonisation / Apoikien",
+      "definition": "Die griechische Ausbreitung übers Mittelmeer und Schwarze Meer (8.–6. Jh. v. Chr.). Die neu gegründeten Städte, die *Apoikien* (von *apoikia*, \"Aussensiedlung\"), waren – anders als im neuzeitlichen Kolonialismus – **politisch unabhängig** von ihrer Mutterstadt."
+    },
+    {
+      "begriff": "Linear B",
+      "definition": "Die älteste griechische Schrift, eine Silbenschrift, in der zwischen dem 15. und 12. Jahrhundert v. Chr. vor allem mykenische Verwaltungstexte verfasst wurden. Sie wurde in den 1950er-Jahren entziffert."
+    },
+    {
+      "begriff": "Alphabet",
+      "definition": "Die griechische Buchstabenschrift, benannt nach ihren ersten Zeichen *Alpha* und *Beta*. Sie entwickelte sich im 8. Jahrhundert v. Chr. aus der phönizischen Konsonantenschrift (22 Zeichen), die die Griechen durch Vokalzeichen auf 24 Buchstaben erweiterten."
+    }
+  ],
+  "bibliografie": [
+    {
+      "autor": "Homer",
+      "titel": "Odyssee, Buch 4, 6 und 9 (Übersetzung nach Johann Heinrich Voss)",
+      "url": "https://www.gottwein.de/Grie/Homer.php#Odysseus"
+    },
+    {
+      "autor": "Aristoteles",
+      "titel": "Politik I, 2"
+    },
+    {
+      "titel": "Staat und Gesellschaft: Die griechischen Poleis, Aristokratie, Haushalt und Familie (Lehrmaterial)"
+    },
+    {
+      "titel": "Kolonisation und Reformversuche: Mittelmeerraum, Tyrannis, Solon (Lehrmaterial)"
+    },
+    {
+      "titel": "Die Herausbildung einer griechischen Identität: Die Anfänge des antiken Griechenlands (Lehrmaterial)"
+    },
+    {
+      "titel": "Die griechische Polis: Struktur und Bedeutung – Aufbau, Bürgerschaft, Chora, philosophische Zitate (Lehrmaterial)"
+    },
+    {
+      "titel": "Natural Earth – Kartengrundlage (Public Domain)",
+      "url": "https://www.naturalearthdata.com"
+    }
+  ],
+  "schlagwoerter": [
+    "Polis",
+    "Antikes Griechenland",
+    "Archaik",
+    "Stadtstaat",
+    "Bürgergemeinschaft",
+    "Hellenen",
+    "Chora",
+    "Agora",
+    "Akropolis",
+    "Oikos",
+    "Ökonomie",
+    "Aristokratie",
+    "Hopliten",
+    "Phalanx",
+    "Tyrannis",
+    "Solon",
+    "Timokratie",
+    "Schuldsklaverei",
+    "Eunomia",
+    "Kolonisation",
+    "Apoikien",
+    "Metöken",
+    "Sklaverei",
+    "Homer",
+    "Odyssee",
+    "Aristoteles",
+    "Alphabet",
+    "Linear B",
+    "Mittelmeer",
+    "Athen"
+  ]
+}

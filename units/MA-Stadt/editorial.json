@@ -1,0 +1,817 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "titel": "Die mittelalterliche Stadt – Urbanes Leben, politische Emanzipation und soziale Spannungen",
+    "fach": "Geschichte",
+    "stufe": "Gymnasium (Sek II)",
+    "dauer": "4-5 Lektionen",
+    "haupttext_titel": "Die mittelalterliche Stadt",
+    "titelseite": {
+      "kicker": "KSS Geschichte",
+      "zeilen": [
+        "6 Mittelalter",
+        "6.4 Die mittelalterliche Stadt"
+      ],
+      "klasse": "KSS 2026/27 - 2IP",
+      "email": "daniel.rutz@kantisargans.ch",
+      "bild": "Nuremberga.png"
+    }
+  },
+  "lernziele": {
+    "kognitiv": [
+      "Die Schülerinnen und Schüler erklären, aus welchen unterschiedlichen Voraussetzungen (antike Siedlungen, Herrschafts- und Kirchenzentren, Neugründungen) mittelalterliche Städte entstanden, und unterscheiden gewachsene Städte von Gründungsstädten an Beispielen wie St. Gallen, Bern und Freiburg.",
+      "Sie beschreiben den Zusammenhang von landwirtschaftlicher Entwicklung, Bevölkerungswachstum und **Arbeitsteilung** als Bedingungen des Stadtwachstums seit dem Hochmittelalter.",
+      "Sie erläutern die kommunale Bewegung sowie die Rolle von Stadtherr, **Privileg**, **Kommune**, **Rat** und **Autonomie** bei der Emanzipation der Städte von ihren Herren.",
+      "Sie unterscheiden die drei Ebenen **persönliche Freiheit**, **Bürgerrecht** und **politische Mitsprache** und ordnen ihnen den Satz «Stadtluft macht frei» zutreffend zu.",
+      "Sie analysieren Funktion und Ambivalenz der **Zünfte** (Schutz, Ausbildung, Qualitätskontrolle gegenüber Ausschluss und Wettbewerbsbegrenzung) sowie die soziale Schichtung zwischen **Patriziat**, Handwerkern, Gesellen und rechtlich benachteiligten Gruppen.",
+      "Sie beurteilen die ungleiche Stellung von Frauen und jüdischen Gemeinden in der städtischen Gesellschaft, einschliesslich der Verfolgungen während der Pestjahre 1348–1350."
+    ],
+    "fertigkeiten": [
+      "Sie analysieren schriftliche Quellen (z.B. Stadtrechtsauszüge, Historikeraussagen) und bildliche Darstellungen (z.B. Lorenzettis Fresko, die Bäckerbilder) methodisch: Beschreibung des Sichtbaren, Frage nach Entstehungszeit, Auftraggeber, Zweck und Perspektive.",
+      "Sie lesen Karten, Schemata und Diagramme kritisch und benennen, welche Aussagen diese Darstellungen zulassen und welche nicht (fehlende Datierung, fehlende Nachweise, nicht abbildbare Grössen).",
+      "Sie vollziehen einen Perspektivenwechsel, indem sie eine historische Situation (etwa eine Zunftregel) aus der Sicht verschiedener Beteiligter – Meister, zugewanderter Geselle, Stadtherr, Kundin – beurteilen.",
+      "Sie vergleichen innerstädtische Konflikte (z.B. die Brun'sche Umwälzung in Zürich 1336) und unterscheiden den Konflikt mit dem Stadtherrn vom Kampf um die Machtverteilung innerhalb der Stadt."
+    ],
+    "metakognitiv": [
+      "Sie reflektieren, weshalb heutige Begriffe wie Demokratie, Gleichberechtigung oder Fortschritt nicht unbesehen auf mittelalterliche Verhältnisse übertragen werden dürfen, und vermeiden eine lineare Fortschrittserzählung.",
+      "Sie prüfen eigene Vorannahmen (etwa über Hygiene oder «freie» Städte) an den Quellen und erkennen, dass Freiheit, Wohlstand und Mitsprache ungleich und privilegiert verteilt waren.",
+      "Sie entwickeln die Leitfrage «Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?» als eigenständiges Kriterium zur Beurteilung historischer Darstellungen weiter."
+    ]
+  },
+  "lernziele_schueler": [
+    "erklären, warum die Städte seit dem Hochmittelalter wuchsen und wie neue Städte entstanden.",
+    "die wichtigsten Merkmale einer mittelalterlichen Stadt nennen: Markt, Handwerk, besondere Rechte und oft eine Stadtmauer.",
+    "beschreiben, was eine Zunft war, wem sie half und wen sie ausschloss.",
+    "erklären, wer in der Stadt herrschte und wie die Bürger mehr mitbestimmen konnten – zum Beispiel in Zürich 1336.",
+    "erklären, warum «Stadtluft macht frei» nicht bedeutet, dass alle in der Stadt die gleichen Rechte hatten.",
+    "an Beispielen zeigen, wie ungleich die Menschen in der Stadt lebten – etwa Frauen, Arme oder jüdische Familien.",
+    "beschreiben, wie der Fernhandel weit entfernte Regionen miteinander verband."
+  ],
+  "lehrerhinweis": {
+    "text": "## Didaktische Verortung\n\nDie Einheit folgt einem konsequent **multiperspektivischen und dekonstruierenden Ansatz**. Statt eine lineare Fortschrittserzählung («von der dunklen Feudalzeit zur freien Bürgerstadt») zu bedienen, organisiert sie den gesamten Stoff um die kritische Leitfrage *«Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?»*. Diese Frage ist nicht blosses Motto, sondern soll als eigenständiges **Beurteilungskriterium** erlernt werden (vgl. metakognitive Lernziele).\n\nDer Schulbuchtext ist bewusst so angelegt, dass er Vorannahmen der Lernenden gezielt irritiert: Der Satz «Stadtluft macht frei» wird eingeführt **und zugleich relativiert** (persönliche Freiheit ≠ Bürgerrecht ≠ politische Mitsprache, Kap. 8). Diese begriffliche Dreiteilung ist das konzeptuelle Rückgrat der Einheit und sollte explizit gesichert werden.\n\n## Arbeit mit Quellen und Darstellungen\n\nEine Besonderheit des Materials: Die vom Nutzer bereitgestellten Karten und Schemata (Abb. 1, 2, 6, 8, 9) sind **absichtlich mit Mängeln behaftet** (fehlende Datierung, fehlender Nachweis, nicht abbildbare Grössen). Die Legenden benennen diese Mängel offen. Nutzen Sie dies didaktisch produktiv: Die Lernenden sollen üben, zu benennen, *was eine Darstellung nicht zulässt* (Fertigkeitsziel). Dasselbe gilt für Bildquellen wie Lorenzettis Fresko (Absicht «gute Regierung») und die Bäckerbilder (Einzelberuf, nicht der ganze Markt).\n\n## Sensible Themen\n\nDie Verfolgung jüdischer Gemeinden 1348–1350 ist so darzustellen, dass sie als **Handlung von Menschen und Obrigkeiten**, nicht als unvermeidliche Seuchenfolge erscheint (Kap. 8). Ebenso ist die Lage der Frauen differenziert anzulegen: wirtschaftlich unverzichtbar, aber rechtlich und politisch begrenzt, abhängig von Familienstand, Besitz und Ort – nicht allein vom Geschlecht.\n\n## Schweizer Bezüge\n\nSt. Gallen (gewachsene Klostersiedlung), Bern und Freiburg (Gründungsstädte des 12. Jh.) sowie der Zürcher Umsturz Bruns 1336 dienen als konkrete Fallbeispiele. Letzteres eignet sich besonders, um die **doppelte Frontstellung** (gegen den Stadtherrn / um die Machtverteilung innerhalb der Stadt) zu verdeutlichen.",
+    "kernpunkte": [
+      "Leitfrage «für wen?» als durchgängiges Beurteilungskriterium etablieren, nicht nur als Motto",
+      "Begriffliche Dreiteilung persönliche Freiheit – Bürgerrecht – politische Mitsprache explizit sichern",
+      "Mangelhafte Karten/Schemata produktiv zur Quellenkritik nutzen (was lässt eine Darstellung nicht zu?)",
+      "Bildquellen nach dem Dreischritt Beschreibung – Entstehung/Auftraggeber/Zweck – Perspektive analysieren",
+      "Lineare Fortschrittserzählung vermeiden; Gleichzeitigkeit von Freiheit und Abhängigkeit zeigen",
+      "Judenverfolgungen 1348–50 als menschliches/obrigkeitliches Handeln, nicht als Seuchenautomatismus behandeln",
+      "Schweizer Beispiele (St. Gallen, Bern, Freiburg, Zürich 1336) als konkrete Anker einsetzen"
+    ]
+  },
+  "vorwissen": {
+    "text": "## Woran du anknüpfen kannst\n\nDu kennst aus früheren Themen bereits die **feudale Ordnung** des Mittelalters: eine Gesellschaft, in der Herrschaft, Grundbesitz und persönliche Abhängigkeit (etwa der Bauern gegenüber einem Grundherrn) die Lebensverhältnisse bestimmten. Vieles war durch Geburt festgelegt.\n\nAus der Antike ist dir vermutlich die griechische **Polis** und die athenische Demokratie ein Begriff – und damit auch der Gedanke, dass politische Beteiligung schon früh an eine Stadt gebunden sein konnte, aber nur **männlichen Vollbürgern** offenstand, während Frauen, versklavte Menschen und Fremde ausgeschlossen blieben. Auch das römische Städtenetz mit Verwaltungszentren, Märkten und Fernstrassen (im heutigen Schweizer Raum etwa Avenches oder Augst) hast du vielleicht schon behandelt.\n\n## Begriffe, die dir begegnen werden\n\nIn dieser Einheit arbeitest du mit Fachbegriffen, die du dir Schritt für Schritt erschliesst:\n\n- **Stadtherr, Privileg, Kommune, Rat, Autonomie** – rund um die Frage, wer in der Stadt herrschte\n- **Zunft, Patriziat, Geselle, Meister** – rund um Arbeit und soziale Schichtung\n- **Bürgerrecht, Hintersassen** – rund um die Frage, wer dazugehörte\n- **Arbeitsteilung, Spezialisierung, Fernhandel, Hanse** – rund um die Wirtschaft\n\nHalte beim Lesen fest, wo diese Begriffe zum ersten Mal erklärt werden. Das Glossar am Ende des Textes hilft dir beim Nachschlagen.\n\n## Eine Vorannahme, die du prüfen sollst\n\nViele verbinden mit der mittelalterlichen Stadt entweder schmucke Altstädte und «freie Bürger» oder Schmutz und fehlende Hygiene. Beide Bilder greifen zu kurz. Prüfe deine eigenen Vorstellungen an den Quellen – und frage bei jeder Aussage über Freiheit und Wohlstand: **für wen galt sie?**"
+  },
+  "einleitung": {
+    "text": "## Was eine Altstadt zeigt – und was nicht\n\nWer heute durch eine mittelalterliche Altstadt geht, sieht meist das Eindrucksvolle: schmucke Fassaden, ein Rathaus, Kirchen, vielleicht Reste einer Stadtmauer. Diese Gebäude erzählen von wirtschaftlichem Erfolg und vom Selbstbewusstsein ihrer Bewohner. Doch sie zeigen nur einen Ausschnitt. Viele einfache Häuser sind verschwunden; Armut und alltägliche Arbeit haben weniger eindrucksvolle Spuren hinterlassen als Kirchen und Ratshäuser. Und viele erhaltene Gebäude wurden später umgebaut.\n\nDie mittelalterliche Stadt war ein **Ort des Austauschs**: Menschen verkauften Waren, erlernten Berufe und begegneten neuen Ideen. Hier entstanden besondere Rechte und Formen gemeinsamer Regierung. Gleichzeitig waren Chancen und Macht sehr **ungleich verteilt**. Es genügt deshalb nicht, nach dem Aussehen einer Stadt zu fragen. Man muss untersuchen, wie sie versorgt wurde, wer über ihre Bewohner herrschte und welche Gruppen von wichtigen Rechten ausgeschlossen blieben.\n\n## Der Rahmen dieser Einheit\n\nIm Mittelpunkt stehen die Städte West- und Mitteleuropas im **Hoch- und Spätmittelalter, ungefähr zwischen 1050 und 1500**. Beispiele aus dem Gebiet der heutigen Schweiz – St. Gallen, Bern, Freiburg, Zürich – machen die Zusammenhänge greifbar. Dabei gilt: Eine einheitliche «mittelalterliche Stadt» gab es nicht. Eine italienische Handelsmetropole unterschied sich erheblich von einem kleinen Städtchen im Alpenvorland.\n\nSeit dem 11. und 12. Jahrhundert wuchsen und entstanden Städte neu. Landwirtschaftliche Verbesserungen, Bevölkerungswachstum und eine stärkere **Arbeitsteilung** bildeten die Grundlage. Manche Städte wuchsen über lange Zeit heran (wie St. Gallen im Umfeld seines Klosters), andere wurden von Herrschaftsträgern gezielt gegründet (wie Bern und Freiburg).\n\n## Drei Leitaspekte und eine Frage\n\nWir betrachten die Stadt unter drei Gesichtspunkten: als **wirtschaftlichen Aufbruch**, als Schauplatz der **politischen Emanzipation** von den Stadtherren und als Raum **sozialer Spannungen**. Der bekannte Satz «Stadtluft macht frei» begleitet uns dabei – allerdings nicht als einfache Wahrheit, sondern als Behauptung, die wir prüfen.\n\nDenn Freiheit, Wohlstand und Mitsprache waren privilegiert und ungleich verteilt. Deshalb stellen wir an jede Darstellung, jede Quelle und jedes Stadtbild immer wieder dieselbe Frage:\n\n> **Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?**"
+  },
+  "haupttext": [
+    {
+      "typ": "text",
+      "text": "## Das Erbe der Antike und die Wurzeln der Stadt\n\nStädte gab es in Europa lange vor dem Mittelalter. Besonders prägend wurde die griechische **Polis**: eine politische Gemeinschaft aus einem städtischen Zentrum und dem umliegenden Land, also mehr als eine blosse Ansammlung von Häusern. Am Beispiel Athens zeigt sich, dass städtisches Leben und politische Beteiligung früh verbunden sein konnten – doch die athenische Demokratie war auf männliche Vollbürger beschränkt; Frauen, versklavte Menschen und dauerhaft ansässige Fremde blieben ausgeschlossen. Schon hier gilt: Eine Stadt konnte Freiheit ermöglichen und zugleich auf Ausschluss beruhen.\n\nIm Römischen Reich bildeten Städte wie Aventicum (Avenches) oder Augusta Raurica bei Augst ein dichtes Netz aus Verwaltungszentren und Handelsplätzen. Mit der Spätantike verloren viele westliche Städte an Bevölkerung und Bedeutung, doch Bischofssitze wie Basel oder Chur bewahrten zentrale Funktionen. Eine geradlinige Entwicklung von der Polis zur Bürgerstadt gab es nicht. Die mittelalterliche Stadt entstand vielmehr aus unterschiedlichen Voraussetzungen: aus antiken Siedlungen, aus Herrschafts- und Kirchenzentren und aus neuen Gründungen."
+    },
+    {
+      "typ": "text",
+      "text": "## Warum die Städte seit dem Hochmittelalter wachsen\n\nStadtwachstum setzte voraus, dass die Landwirtschaft auch Menschen ernähren konnte, die nicht selbst Lebensmittel produzierten. Im Hochmittelalter erschloss man zusätzliche Flächen; verbesserte Geräte, die Dreifelderwirtschaft und eine intensivere Bodennutzung erhöhten die Erträge. Zusammen mit dem Bevölkerungswachstum begünstigte dies eine stärkere **Arbeitsteilung**: Ein Teil der Bevölkerung konnte sich auf Waren oder Dienstleistungen konzentrieren, während mehr Menschen Werkzeuge, Kleidung und andere Güter benötigten.\n\nDas war kein automatischer Prozess. Ob eine Siedlung wuchs, hing von ihrer Lage und von den Entscheidungen ihrer Herren ab. Ein Ort an einer Brücke zog Händler an, eine Burg bot Schutz, ein Kloster schuf Nachfrage. An solchen Plätzen entwickelten sich Märkte und grössere Siedlungen."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Zwei Wege zur Stadt",
+      "kopf": [
+        "",
+        "Gewachsene Städte",
+        "Gründungsstädte"
+      ],
+      "zeilen": [
+        [
+          "Entstehung",
+          "Stadtwerdung über längere Zeit",
+          "gezielt von Herrschaftsträgern angelegt oder ausgebaut"
+        ],
+        [
+          "Beispiel",
+          "St. Gallen (im Umfeld des Klosters)",
+          "Freiburg und Bern (12. Jahrhundert)"
+        ],
+        [
+          "Treibende Kräfte",
+          "Markt, Gewerbe, kirchliches Zentrum",
+          "Adelsfamilien wie Zähringer, Kyburger, Habsburger, Savoyer"
+        ],
+        [
+          "Mittel zur Förderung",
+          "allmähliches Wachstum der Siedlung",
+          "Verleihung besonderer Rechte, um Einwohner anzuziehen"
+        ]
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "Staedtegruendungen-Schweiz.png",
+      "beschriftung": "Städtegründungen und Verkehrswege im Gebiet der heutigen Schweiz",
+      "alt": "Karte des Mittellandes und Alpenrandes mit zahlreichen eingezeichneten Orten, unterschieden nach Gründungsphasen und Grössenklassen.",
+      "quelle": "Vom Nutzer bereitgestellt; ursprünglicher Nachweis fehlt",
+      "breite": "70%"
+    },
+    {
+      "typ": "text",
+      "text": "## Markt und Handwerk – der wirtschaftliche Aufbruch\n\nEine mittelalterliche Stadt lässt sich nicht allein an ihrer Einwohnerzahl erkennen – viele Städte im Gebiet der heutigen Schweiz hatten weniger als 2000 Einwohner. Entscheidend war ein Bündel von Merkmalen: Markt und Gewerbe, zentrale Einrichtungen, eine besondere Rechtsstellung und häufig eine Befestigung.\n\nAuf dem **Markt** trafen unterschiedliche Interessen aufeinander. Ein **Marktrecht** erlaubte den geregelten Markt; Marktordnungen legten Verkaufszeiten, Standplätze und Kontrollen fest. Die Aufsicht diente nicht nur den Käufern: Wer Regeln bestimmen und durchsetzen konnte, verfügte über wirtschaftliche Macht. Zu unterscheiden sind der regelmässige Wochenmarkt für die Versorgung, grössere Jahrmärkte und überregional bedeutende Messen.\n\nIn der Stadt konzentrierten sich Fertigkeiten. **Spezialisierung** bedeutete, dass jemand bestimmte Tätigkeiten besonders gut beherrschte und dafür andere Produkte bezog. Je vielfältiger die Arbeitsteilung, desto wichtiger wurden verlässlicher Austausch und gegenseitige Abhängigkeit. Erfolgreicher Handel und gefragte Produkte konnten Vermögen schaffen – für einen Tagelöhner, der nur bei Bedarf Arbeit fand, sah die Lage jedoch anders aus."
+    },
+    {
+      "typ": "figur",
+      "bild": "Baecker_1425.jpg",
+      "beschriftung": "Bäcker am Ofen, um 1425 (Hausbuch der Mendelschen Zwölfbrüderstiftung, Stadtbibliothek Nürnberg)",
+      "alt": "Buchmalerei: Ein Handwerker schiebt mit einem langen Schieber Backwaren in einen gemauerten Ofen.",
+      "quelle": "Anonymer Buchmaler; gemeinfrei laut Wikimedia Commons",
+      "breite": "50%"
+    },
+    {
+      "typ": "quelle",
+      "autor": "Schulbuchtext",
+      "titel": "Merksatz",
+      "text": "Die Stadt vermehrte die Möglichkeiten, Wohlstand zu erwerben. Sie garantierte weder Wohlstand für alle noch eine gesicherte Existenz."
+    },
+    {
+      "typ": "text",
+      "text": "## Die Zünfte: gemeinsam arbeiten, schützen – und ausschliessen\n\nEine **Zunft** war ein Zusammenschluss von Angehörigen eines Handwerks oder verwandter Gewerbe. Sie regelte örtlich Ausbildung, Produktqualität und Berufszugang. Wo **Zunftzwang** bestand, durfte ein Handwerk nur ausüben, wer der zuständigen Zunft angehörte. Zünfte waren zugleich soziale und religiöse Gemeinschaften: Mitglieder halfen einander in Notlagen, organisierten Totengedenken, übernahmen Aufgaben bei Bewachung, Verteidigung und Brandbekämpfung – und gewannen mancherorts politische Mitspracherechte.\n\nDer Ausbildungsweg führte vom **Lehrling** über den **Gesellen** zum **Meister**, der eine eigene Werkstatt führte und dafür Kapital, Werkzeuge, Räume und Zugang zu Kunden benötigte. Nicht jeder Geselle konnte diese Voraussetzungen erfüllen.\n\nDie Ambivalenz zeigt ein Gedankenbeispiel: Ein Bäckermeister gewinnt Sicherheit, wenn niemand ohne Zulassung konkurrieren darf. Für einen gut ausgebildeten Zugewanderten kann dieselbe Vorschrift zum Hindernis werden. Kunden profitieren von Qualitätskontrollen; zugleich kann begrenzter Wettbewerb ihre Auswahl einschränken. Zünfte waren weder reine Wohlfahrtsorganisationen noch blosse Fortschrittsbremsen – sie regelten, wem welche Möglichkeiten offenstanden."
+    },
+    {
+      "typ": "text",
+      "text": "## Wer herrscht in der Stadt?\n\nViele Städte unterstanden zunächst einem **Stadtherrn** – einem König, Bischof, Abt oder anderen Herrn. Städtische Rechte beruhten häufig auf **Privilegien**, also besonderen verliehenen Rechten wie Markt- und Gerichtsrechten. Das Anliegen der Bürgergemeinde war oft, Abgaben berechenbarer zu machen, eigene Gerichte zu stärken und gemeinsame Angelegenheiten selbst zu regeln. **Autonomie** bedeutet Selbstverwaltung – nicht vollständige Unabhängigkeit.\n\nMit **Kommune** ist eine organisierte Stadtgemeinde gemeint, zusammengehalten durch gegenseitige Eide und gemeinsame Institutionen. Der Weg zu mehr Rechten führte über Verhandlungen, Geldzahlungen, Bündnisse oder Gewalt. Ein **Rat** übernahm Aufgaben der Regierung. Wer im Rat sass, war deshalb entscheidend – vielerorts dominierten wohlhabende Familien, die als **Patriziat** bezeichnet werden. So gab es zwei Konflikte zugleich: den der Stadtgemeinde mit ihrem Herrn und den Streit um die Machtverteilung innerhalb der Stadt."
+    },
+    {
+      "typ": "schaubild",
+      "beschriftung": "Herrschaft und Mitsprache in der Stadt",
+      "knoten": [
+        {
+          "id": "herr",
+          "text": "Stadtherr\n(König, Bischof, Abt)",
+          "zeile": 0,
+          "spalte": 1,
+          "stil": "standard"
+        },
+        {
+          "id": "komm",
+          "text": "Kommune\n(Bürgergemeinde)",
+          "zeile": 1,
+          "spalte": 1,
+          "stil": "standard"
+        },
+        {
+          "id": "rat",
+          "text": "Rat",
+          "zeile": 2,
+          "spalte": 1,
+          "stil": "betont"
+        },
+        {
+          "id": "patr",
+          "text": "Patriziat",
+          "zeile": 3,
+          "spalte": 0,
+          "stil": "standard"
+        },
+        {
+          "id": "zuen",
+          "text": "Zünfte",
+          "zeile": 3,
+          "spalte": 2,
+          "stil": "standard"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "herr",
+          "nach": "komm",
+          "text": "Privileg",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 20
+        },
+        {
+          "von": "komm",
+          "nach": "herr",
+          "text": "Autonomie",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 20
+        },
+        {
+          "von": "komm",
+          "nach": "rat",
+          "text": "Selbstverwaltung",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "patr",
+          "nach": "rat",
+          "text": "dominiert",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "zuen",
+          "nach": "rat",
+          "text": "fordern Mitsprache",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Beispiel Zürich: der Umsturz von 1336\n\nIn Zürich stürzte der adlige Rudolf Brun 1336 mit Unterstützung von Handwerkern den bisherigen Rat. In der neuen Ordnung stellten die Zunftmeister einen Teil des Rats; die andere Hälfte entfiel auf die Konstaffel, zu der Ritter und Grosskaufleute gehörten. Brun selbst erhielt eine ausserordentlich starke Stellung als Bürgermeister auf Lebenszeit.\n\nDas Beispiel zeigt: Die Beteiligung von Zünften konnte die Machtverhältnisse verändern, ohne demokratische Gleichberechtigung zu schaffen. Der Ausdruck «Zunftrevolution» darf deshalb nicht zu der Vorstellung führen, nun hätten alle arbeitenden Menschen gemeinsam regiert. Ähnlich löste sich auch St. Gallen schrittweise aus der Herrschaft seines Klosters: Im 14. Jahrhundert sind dort Bürgermeister und politisch beteiligte Zünfte bezeugt."
+    },
+    {
+      "typ": "figur",
+      "bild": "Bern_1485.jpg",
+      "beschriftung": "Bern in einer Initiale der Spiezer Chronik Diebold Schillings des Älteren, um 1485",
+      "alt": "Buchmalerei in einem verzierten Anfangsbuchstaben: eine ummauerte Stadt mit Türmen, verbunden mit einem Wappen.",
+      "quelle": "Burgerbibliothek Bern / e-codices, über Wikimedia Commons; CC BY-NC 3.0",
+      "breite": "50%"
+    },
+    {
+      "typ": "text",
+      "text": "## «Stadtluft macht frei» – aber nicht gleichberechtigt\n\nDer bekannte Satz fasst einen Rechtsgedanken zusammen: Wer aus persönlicher Abhängigkeit in eine Stadt zog, konnte unter bestimmten Bedingungen die Ansprüche seines bisherigen Herrn abwehren; in manchen Rechtsordnungen spielte die Frist von «Jahr und Tag» eine Rolle. Das war keine überall geltende automatische Befreiung – örtliche Regeln und die tatsächlichen Machtverhältnisse entschieden.\n\nDavon zu unterscheiden ist das **Bürgerrecht**: Nicht jede Person, die in einer Stadt wohnte, gehörte zur vollberechtigten Bürgergemeinde. Und noch einmal davon getrennt ist die **politische Mitsprache**. Persönliche Freiheit, Bürgerrecht und Mitbestimmung sind drei unterschiedliche Dinge."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Drei Ebenen – nicht dasselbe",
+      "kopf": [
+        "Ebene",
+        "Bedeutung",
+        "Grenze"
+      ],
+      "zeilen": [
+        [
+          "Persönliche Freiheit",
+          "Abwehr der Ansprüche des bisherigen Herrn, teils nach «Jahr und Tag»",
+          "keine automatische Befreiung; von örtlichen Regeln abhängig"
+        ],
+        [
+          "Bürgerrecht",
+          "rechtliche Zugehörigkeit zur Stadtgemeinde mit Rechten und Pflichten",
+          "an Gebühren, Besitz oder Bedingungen gebunden; nicht jeder Bewohner war Bürger"
+        ],
+        [
+          "Politische Mitsprache",
+          "Zugang zu Rat und Ämtern",
+          "Bürger konnten ausgeschlossen bleiben; Frauen nicht zu regulären Regierungsämtern zugelassen"
+        ]
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Eine vielfältige und ungleiche Gesellschaft\n\nZur Stadtbevölkerung gehörten neben Kaufleuten und Meistern auch Gesellen, Lehrlinge, Dienstboten, Tagelöhner, Kleinhändler und Arme. **Hintersassen** waren Bewohner ohne volles Bürgerrecht – das bedeutete nicht zwangsläufig Armut. Die Lebenslagen hingen von Beruf, Besitz, Herkunft, Geschlecht und rechtlichem Status ab.\n\nJüdische Gemeinden waren Teil vieler Städte; im Gebiet der heutigen Schweiz sind sie seit dem Hochmittelalter nachweisbar. Ihre Mitglieder verfügten jedoch gewöhnlich nicht über dieselben Rechte wie christliche Bürger; Aufenthalt und Schutz waren oft von besonderen Vereinbarungen und Abgaben abhängig. Besonders deutlich wurden die Grenzen dieses Schutzes während der Pestjahre 1348–1350: Falsche Anschuldigungen, jüdische Menschen hätten Brunnen vergiftet, dienten als Vorwand für Verfolgungen und Morde. Die Gewalt war eine Handlung von Menschen und Obrigkeiten, keine unvermeidliche Folge der Seuche."
+    },
+    {
+      "typ": "figur",
+      "bild": "Bevoelkerung-Stadt-Schichtung.png",
+      "beschriftung": "Modell der sozialen Schichtung einer mittelalterlichen Stadt – kritisch zu lesen",
+      "alt": "Schematische, pyramidenartige Darstellung städtischer Sozialgruppen von einer schmalen Oberschicht bis zu breiteren unteren Gruppen.",
+      "quelle": "Vom Nutzer bereitgestellt; ursprünglicher Nachweis fehlt",
+      "breite": "60%"
+    },
+    {
+      "typ": "text",
+      "text": "## Frauen in der Stadt: unverzichtbare Arbeit, begrenzte Rechte\n\nFrauen waren im Wirtschaftsleben selbstverständlich tätig: in Familienbetrieben, im Verkauf, in Haushalts- und Pflegearbeit, als Dienstmägde und Tagelöhnerinnen. Gerade die Mitarbeit erscheint in den Quellen oft nur indirekt – ihre geringe Sichtbarkeit belegt aber nicht, dass diese Arbeit unwichtig gewesen wäre.\n\nOb eine Frau Verträge abschliessen, Vermögen verwalten oder einen Betrieb führen konnte, hing von Familienstand und örtlichen Regeln ab. Verheiratete Frauen waren vielfach der rechtlichen Vertretung durch den Ehemann unterworfen; Witwen konnten unter Bedingungen eine Werkstatt weiterführen. Solche Rechte begründeten keine allgemeine Gleichstellung. Die Stadt war kein Raum, in dem sich Frauenrechte zwangsläufig stetig erweiterten – manche Berufszugänge wurden im Spätmittelalter sogar enger."
+    },
+    {
+      "typ": "figur",
+      "bild": "Christine_Stadt_der_Frauen.jpg",
+      "beschriftung": "Buchmalerei zu Christine de Pizans «Stadt der Frauen», 15. Jahrhundert (Bibliothèque nationale de France)",
+      "alt": "Buchmalerei: Eine Frau empfängt drei allegorische Frauengestalten und wirkt am Bau einer Stadtmauer mit.",
+      "quelle": "Anonymer Buchmaler; gemeinfrei laut Wikimedia Commons",
+      "breite": "50%"
+    },
+    {
+      "typ": "text",
+      "text": "## Handel über weite Entfernungen\n\nWährend Wochenmärkte vor allem die nähere Umgebung verbanden, brachte der **Fernhandel** weit entfernte Regionen in Kontakt. Wasserwege waren für schwere Massengüter besonders wichtig; hohe Transportkosten entschieden, welche Ware auf welcher Route gewinnbringend gehandelt werden konnte. Für die Orientierung lassen sich drei grosse Verflechtungsräume unterscheiden, die aber nicht voneinander getrennt waren.\n\nDie **Hanse** entwickelte sich aus Zusammenschlüssen niederdeutscher Kaufleute und der Zusammenarbeit von Städten; ihre vier grossen **Kontore** lagen in London, Brügge, Bergen und Nowgorod. Im 12. und 13. Jahrhundert wurden die Messen der **Champagne** wichtige Treffpunkte; mit dem **Wechselbrief** liessen sich Zahlungen zwischen Orten übertragen, ohne grosse Mengen Münzen mitzuführen. Über die Alpen verbanden Pässe wie der Grosse St. Bernhard, Bündner Übergänge und der Gotthard die norditalienischen Räume mit dem Norden."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Drei grosse Handelsräume",
+      "kopf": [
+        "Handelsraum",
+        "Zentren und Verbindungen",
+        "Waren"
+      ],
+      "zeilen": [
+        [
+          "Mittelmeer",
+          "Venedig, Genua und Häfen des östlichen Mittelmeers",
+          "Gewürze, Seide, Getreide und andere Güter"
+        ],
+        [
+          "Nord- und Ostsee",
+          "Lübeck und weitere Hansestädte; London, Brügge, Bergen, Nowgorod",
+          "Getreide, Holz, Salz, Fisch, Tuche, Wachs und Pelze"
+        ],
+        [
+          "Europäisches Binnenland",
+          "Rheinraum, Alpenübergänge, Norditalien, Messeorte in Frankreich",
+          "Textilien, Metalle, Wein und Waren des überregionalen Austauschs"
+        ]
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "Handelswege-MA.png",
+      "beschriftung": "Handelsrouten zwischen Norditalien, dem Rheinraum, Flandern und England",
+      "alt": "Karte mit Linien, die norditalienische und flandrische Textilzentren sowie die Messen der Champagne verbinden.",
+      "quelle": "Vom Nutzer bereitgestellt; ursprünglicher Nachweis fehlt",
+      "breite": "70%"
+    },
+    {
+      "typ": "text",
+      "text": "## Ein Stadtbild als historische Quelle\n\nIm Fresko Ambrogio Lorenzettis erscheinen Menschen bei unterschiedlichen Tätigkeiten zwischen dicht stehenden Gebäuden. Arbeit, Bewegung und Begegnung füllen den städtischen Raum. Das Bild kann helfen, über die Verbindung von Wirtschaft und öffentlicher Ordnung nachzudenken.\n\nEs ist jedoch kein neutrales Abbild des Alltags. Schon das Thema «gute Regierung» zeigt eine Absicht: Eine gelingende politische Ordnung soll als Voraussetzung gedeihlichen Zusammenlebens erscheinen. Aus der Darstellung allein erfahren wir nicht, wie häufig Konflikte waren, wie viele Menschen arm lebten oder wer bei Entscheidungen ausgeschlossen blieb. Für historische Bilder gilt deshalb: zuerst beschreiben, was sichtbar ist, dann nach Entstehungszeit, Auftraggebern, Zweck und Perspektive fragen."
+    },
+    {
+      "typ": "figur",
+      "bild": "Lorenzetti_Stadt_1338-39.jpg",
+      "beschriftung": "Ambrogio Lorenzetti, «Auswirkungen der guten Regierung in der Stadt», 1338–1339, Palazzo Pubblico, Siena",
+      "alt": "Fresko mit einer dicht bebauten Stadt: Häuser, Türme, Werkstätten und zahlreiche Menschen auf den Strassen.",
+      "quelle": "Google Art Project über Wikimedia Commons; gemeinfrei",
+      "breite": "80%"
+    },
+    {
+      "typ": "zeitleiste",
+      "beschriftung": "Datierte Ereignisse aus den Quellen",
+      "eintraege": [
+        {
+          "datum": "1228",
+          "jahr": 1228,
+          "ereignis": "Gründung des Heiliggeistspitals in St. Gallen",
+          "beleg": "Das 1228 gegründete Heiliggeistspital war eine städtische Einrichtung.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "13. Jahrhundert",
+          "jahr": 1250,
+          "ereignis": "Aufstieg des Gotthards durch die Erschliessung der Schöllenen",
+          "beleg": "Der Gotthard gewann im 13. Jahrhundert durch die bessere Erschliessung der Schöllenen an Bedeutung.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "1336",
+          "jahr": 1336,
+          "ereignis": "Rudolf Brun stürzt in Zürich den bisherigen Rat",
+          "beleg": "In Zürich stürzte der adlige Rudolf Brun 1336 mit Unterstützung von Handwerkern den bisherigen Rat.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "1347",
+          "jahr": 1347,
+          "ereignis": "Beginn der grossen Pestwelle in Europa",
+          "beleg": "Seit 1347 erfasste eine grosse Pestwelle weite Teile Europas.",
+          "beleg_gefunden": true
+        },
+        {
+          "datum": "1348–1350",
+          "jahr": 1348,
+          "ereignis": "Verfolgungen jüdischer Gemeinden in den Pestjahren",
+          "beleg": "Besonders deutlich wurden die Grenzen des Schutzes während der Pestjahre 1348–1350.",
+          "beleg_gefunden": true
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Fazit: Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?\n\nDie Stadt war ein Ort gesellschaftlichen Wandels: Landwirtschaftliche Produktion und städtische Nachfrage ermöglichten engere Arbeitsteilung, der Handel verband Regionen, und Menschen entwickelten Formen gemeinsamer Verwaltung. Diese Entwicklung verlief aber weder überall gleich noch zwangsläufig in Richtung moderner Demokratie.\n\nPersönliche Freiheit konnte neben wirtschaftlicher Abhängigkeit bestehen. Eine selbstverwaltete Stadt konnte von wenigen Familien regiert werden. Zünfte schufen Gemeinschaft und schlossen zugleich Menschen aus. Frauen konnten wirtschaftlich erfolgreich und politisch benachteiligt sein. Jüdische Gemeinden konnten zum Stadtleben gehören und dennoch um ihre Sicherheit fürchten. Deshalb lohnt sich an jeder Quelle und jedem Stadtbild dieselbe Frage: **Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?**"
+    }
+  ],
+  "verstaendnisfragen": [
+    "Was versteht man unter einer griechischen Polis?",
+    "Welche beiden Wege zur Stadt werden im Text unterschieden?",
+    "Welche Voraussetzungen in der Landwirtschaft ermöglichten das Stadtwachstum im Hochmittelalter?",
+    "Was bedeutet der Begriff Marktrecht?",
+    "Welche drei Stufen umfasste der Ausbildungsweg im Handwerk?",
+    "Was war eine Zunft und welche Aufgaben übernahm sie?",
+    "Wer war der Stadtherr, und was bedeutet Autonomie im städtischen Kontext?",
+    "Was geschah 1336 in Zürich?",
+    "Welche drei Ebenen unterscheidet der Text bei «Stadtluft macht frei»?",
+    "Was waren Hintersassen?",
+    "Welche vier grossen Kontore besass die Hanse?",
+    "Wer malte das Fresko «Auswirkungen der guten Regierung in der Stadt»?"
+  ],
+  "aufgaben": [
+    {
+      "afb": 1,
+      "text": "Nenne die vier zentralen Merkmale, an denen sich laut Text eine mittelalterliche Stadt erkennen lässt, und erläutere kurz, warum die blosse Einwohnerzahl kein ausreichendes Kriterium ist.",
+      "loesung": "Erwartet werden die vier Merkmale: **Markt und Gewerbe**, **zentrale Einrichtungen**, eine **besondere Rechtsstellung** sowie häufig eine **Befestigung**. Zur Einwohnerzahl: Viele Städte im Gebiet der heutigen Schweiz hatten weniger als 2000 Einwohner, weshalb nicht die Grösse, sondern das Bündel von Merkmalen entscheidend war."
+    },
+    {
+      "afb": 1,
+      "text": "Beschreibe anhand der Tabelle «Zwei Wege zur Stadt» den Unterschied zwischen gewachsenen Städten und Gründungsstädten. Gib zu beiden je ein im Text genanntes Beispiel an.",
+      "loesung": "**Gewachsene Städte** entstanden über längere Zeit durch allmähliches Wachstum der Siedlung, getragen von Markt, Gewerbe und kirchlichem Zentrum (Beispiel: St. Gallen im Umfeld des Klosters). **Gründungsstädte** wurden gezielt von Herrschaftsträgern angelegt oder ausgebaut, etwa durch Adelsfamilien wie Zähringer, Kyburger, Habsburger oder Savoyer, die besondere Rechte verliehen, um Einwohner anzuziehen (Beispiel: Freiburg und Bern im 12. Jahrhundert)."
+    },
+    {
+      "afb": 2,
+      "text": "Erläutere am Beispiel des Zunftzwangs, warum der Text Zünfte als «ambivalent» beschreibt. Arbeite heraus, für welche Personengruppen dieselbe Regelung Vorteile und Nachteile bringen konnte.",
+      "loesung": "Die Ambivalenz besteht darin, dass Zünfte zugleich schützten und ausschlossen. Ein **Bäckermeister** gewinnt Sicherheit, wenn niemand ohne Zulassung konkurrieren darf. Für einen **gut ausgebildeten Zugewanderten** wird dieselbe Vorschrift zum Hindernis, weil er ohne Zunftzugehörigkeit das Handwerk nicht ausüben darf. **Kunden** profitieren von Qualitätskontrollen, erleiden aber durch begrenzten Wettbewerb eine eingeschränkte Auswahl. Zünfte waren damit weder reine Wohlfahrtsorganisationen noch blosse Fortschrittsbremsen – sie regelten, wem welche Möglichkeiten offenstanden."
+    },
+    {
+      "afb": 2,
+      "text": "Analysiere anhand des Zürcher Umsturzes von 1336, warum der Begriff «Zunftrevolution» laut Text missverständlich sein kann.",
+      "loesung": "Rudolf Brun stürzte 1336 mit Unterstützung von Handwerkern den bisherigen Rat. In der neuen Ordnung stellten die Zunftmeister nur einen Teil des Rats, die andere Hälfte entfiel auf die Konstaffel (Ritter und Grosskaufleute); Brun selbst erhielt eine ausserordentlich starke Stellung als Bürgermeister auf Lebenszeit. Die Beteiligung der Zünfte veränderte zwar die Machtverhältnisse, schuf aber **keine demokratische Gleichberechtigung**. Der Begriff «Zunftrevolution» darf deshalb nicht zu der Vorstellung führen, nun hätten alle arbeitenden Menschen gemeinsam regiert."
+    },
+    {
+      "afb": 3,
+      "text": "Der Text schliesst mit der Leitfrage: «Welche Freiheit, welcher Wohlstand und welche Mitsprache – für wen?» Beurteile anhand mindestens zweier Beispiele aus dem Text, inwiefern die mittelalterliche Stadt Chancen und Ausschluss zugleich enthielt.",
+      "loesung": "Eine überzeugende Antwort verknüpft die Leitfrage mit konkreten Belegen, z. B.: **Frauen** leisteten unverzichtbare wirtschaftliche Arbeit, blieben aber rechtlich und politisch benachteiligt (keine regulären Regierungsämter). **Jüdische Gemeinden** gehörten zum Stadtleben, besassen jedoch nicht dieselben Rechte und wurden 1348–1350 verfolgt. Weiter möglich: persönliche Freiheit neben wirtschaftlicher Abhängigkeit (Tagelöhner), selbstverwaltete Städte, die vom **Patriziat** dominiert wurden. Zu würdigen ist, dass die Stadt Möglichkeiten vermehrte, aber weder Wohlstand noch Mitsprache für alle garantierte. Das Urteil sollte begründet und differenziert formuliert sein."
+    },
+    {
+      "afb": 3,
+      "text": "Das Fresko Lorenzettis wird als historische Quelle vorgestellt. Beurteile, welchen Wert und welche Grenzen ein solches Stadtbild für die Rekonstruktion des mittelalterlichen Stadtlebens hat.",
+      "loesung": "Als Wert lässt sich anführen: Das Bild zeigt Menschen bei unterschiedlichen Tätigkeiten zwischen dicht stehenden Gebäuden und regt dazu an, über die Verbindung von Wirtschaft und öffentlicher Ordnung nachzudenken. Grenzen: Es ist **kein neutrales Abbild** – das Thema «gute Regierung» verfolgt die Absicht, eine gelingende politische Ordnung als Voraussetzung gedeihlichen Zusammenlebens darzustellen. Über Häufigkeit von Konflikten, Armut oder Ausschluss erfahren wir nichts. Eine gute Antwort betont die methodische Konsequenz: zuerst beschreiben, was sichtbar ist, dann nach Entstehungszeit, Auftraggebern, Zweck und Perspektive fragen."
+    }
+  ],
+  "glossar": [
+    {
+      "begriff": "Polis",
+      "definition": "Antike griechische politische Gemeinschaft aus einem städtischen Zentrum und dem umliegenden Land – mehr als eine blosse Ansammlung von Häusern. Am Beispiel Athens zeigt sich: Politische Beteiligung war früh mit städtischem Leben verbunden, aber auf männliche Vollbürger beschränkt."
+    },
+    {
+      "begriff": "Arbeitsteilung",
+      "definition": "Verschiedene Menschen oder Betriebe übernehmen unterschiedliche Aufgaben und tauschen ihre Erzeugnisse aus. Im Hochmittelalter ermöglichten höhere landwirtschaftliche Erträge und Bevölkerungswachstum eine stärkere Arbeitsteilung."
+    },
+    {
+      "begriff": "Gewachsene Stadt",
+      "definition": "Stadt, deren Stadtwerdung sich über längere Zeit vollzog, etwa St. Gallen im Umfeld des Klosters."
+    },
+    {
+      "begriff": "Gründungsstadt",
+      "definition": "Stadt, die von Herrschaftsträgern gezielt angelegt oder ausgebaut wurde, oft unter Verleihung besonderer Rechte, um Einwohner anzuziehen (z. B. Freiburg und Bern im 12. Jahrhundert)."
+    },
+    {
+      "begriff": "Marktrecht",
+      "definition": "Besonderes Recht, einen geregelten Markt abzuhalten. Marktordnungen legten Verkaufszeiten, Standplätze und Kontrollen fest; wer Regeln bestimmte, verfügte über wirtschaftliche Macht."
+    },
+    {
+      "begriff": "Messe",
+      "definition": "Periodische, überregional bedeutende Handelszusammenkunft, zu unterscheiden vom regelmässigen Wochenmarkt und von grösseren Jahrmärkten. Berühmt wurden im 12. und 13. Jahrhundert die Messen der Champagne."
+    },
+    {
+      "begriff": "Spezialisierung",
+      "definition": "Konzentration auf bestimmte Tätigkeiten oder Produkte; wer sich spezialisierte, bezog andere Güter von anderen. Je vielfältiger die Arbeitsteilung, desto wichtiger der verlässliche Austausch."
+    },
+    {
+      "begriff": "Zunft",
+      "definition": "Örtlicher Zusammenschluss von Angehörigen eines Handwerks oder verwandter Gewerbe. Sie regelte Ausbildung, Produktqualität und Berufszugang und war zugleich soziale und religiöse Gemeinschaft – mit Schutzfunktion und Ausschlusswirkung."
+    },
+    {
+      "begriff": "Zunftzwang",
+      "definition": "Vorschrift, ein bestimmtes Handwerk nur als Mitglied der zuständigen Zunft ausüben zu dürfen."
+    },
+    {
+      "begriff": "Lehrling, Geselle, Meister",
+      "definition": "Stufen des handwerklichen Ausbildungswegs. Der Meister führte eine eigene Werkstatt und benötigte dafür Kapital, Werkzeuge, Räume und Kundenzugang – was nicht jeder Geselle erreichen konnte."
+    },
+    {
+      "begriff": "Stadtherr",
+      "definition": "Träger von Herrschaftsrechten über eine Stadt, etwa König, Bischof oder Abt. Städtische Rechte beruhten häufig auf von ihm verliehenen Privilegien."
+    },
+    {
+      "begriff": "Privileg",
+      "definition": "Besonderes verliehenes Recht einer Person oder Gemeinschaft, etwa Markt- und Gerichtsrechte."
+    },
+    {
+      "begriff": "Autonomie",
+      "definition": "Selbstverwaltung bestimmter eigener Angelegenheiten – nicht gleichbedeutend mit vollständiger Unabhängigkeit."
+    },
+    {
+      "begriff": "Kommune",
+      "definition": "Organisierte Stadtgemeinde, zusammengehalten durch gegenseitige Eide und gemeinsame Institutionen."
+    },
+    {
+      "begriff": "Rat",
+      "definition": "Organ der städtischen Regierung mit Aufgaben wie Finanzen, Rechtsprechung und Versorgung. Wer im Rat sass, war entscheidend; vielerorts dominierten wohlhabende Familien."
+    },
+    {
+      "begriff": "Patriziat",
+      "definition": "Bezeichnung für führende, wohlhabende städtische Familien, die vielerorts den Rat dominierten; keine europaweit einheitliche Gruppe."
+    },
+    {
+      "begriff": "Bürgerrecht",
+      "definition": "Rechtliche Zugehörigkeit zur vollberechtigten Stadtgemeinde, verbunden mit Rechten und Pflichten. Nicht jeder Stadtbewohner besass es; es war oft an Gebühren, Besitz oder Bedingungen gebunden."
+    },
+    {
+      "begriff": "«Stadtluft macht frei»",
+      "definition": "Rechtsgedanke, wonach ein aus persönlicher Abhängigkeit Zugezogener unter bestimmten Bedingungen (teils nach «Jahr und Tag») die Ansprüche seines bisherigen Herrn abwehren konnte – keine überall geltende automatische Befreiung."
+    },
+    {
+      "begriff": "Hintersassen",
+      "definition": "Stadtbewohner ohne volles Bürgerrecht; das bedeutete nicht zwangsläufig Armut."
+    },
+    {
+      "begriff": "Fernhandel",
+      "definition": "Austausch von Waren über grosse Entfernungen; Wasserwege waren für schwere Massengüter besonders wichtig, hohe Transportkosten entschieden über die Rentabilität von Routen."
+    },
+    {
+      "begriff": "Hanse",
+      "definition": "Aus Zusammenschlüssen niederdeutscher Kaufleute und der Zusammenarbeit von Städten entstandenes Handelsnetz, kein Staat. Ihre vier grossen Kontore lagen in London, Brügge, Bergen und Nowgorod."
+    },
+    {
+      "begriff": "Kontor",
+      "definition": "Auswärtige Handelsniederlassung der Hanse."
+    },
+    {
+      "begriff": "Wechselbrief",
+      "definition": "Schriftliches Instrument, um Zahlungen zwischen Orten zu übertragen, ohne grosse Mengen Münzen mitzuführen."
+    }
+  ],
+  "bibliografie": [
+    {
+      "autor": "Martina Stercken u. a.",
+      "titel": "Stadt, Historisches Lexikon der Schweiz (HLS), Abschnitt Mittelalter",
+      "url": "https://hls-dhs-dss.ch/de/articles/007875/2018-02-01/"
+    },
+    {
+      "autor": "August Bickel",
+      "titel": "Städtegründung, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/007872/2015-05-07/"
+    },
+    {
+      "autor": "Anne-Marie Dubler",
+      "titel": "Stadtrechte, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/008950/2017-10-11/"
+    },
+    {
+      "autor": "Anne Radeff",
+      "titel": "Messen, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/013740/2008-06-09/"
+    },
+    {
+      "autor": "Haus der Bayerischen Geschichte",
+      "titel": "Leben in Wittelsbacher Städten, digitale Ausstellung",
+      "url": "https://www.hdbg.de/ausstellungen/archiv/stadt-befreit/ausstellung-digital/leben-in-wittelsbacher-staedten.html"
+    },
+    {
+      "titel": "Zünfte, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/013729/2015-02-03/"
+    },
+    {
+      "autor": "Haus der Bayerischen Geschichte",
+      "titel": "Stadt und Recht, digitale Ausstellung",
+      "url": "https://www.hdbg.de/ausstellungen/archiv/stadt-befreit/ausstellung-digital/stadt-und-recht.html"
+    },
+    {
+      "autor": "Martin Illi",
+      "titel": "Brun'sche Zunftrevolution, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/030735/2004-08-26/"
+    },
+    {
+      "autor": "Katharina Simon-Muscheid",
+      "titel": "Bürgertum, Historisches Lexikon der Schweiz (HLS), Abschnitt mittelalterliches Stadtbürgertum",
+      "url": "https://hls-dhs-dss.ch/de/articles/016379/2006-10-09/"
+    },
+    {
+      "autor": "Robert Uri Kaufmann",
+      "titel": "Judentum, Historisches Lexikon der Schweiz (HLS), Abschnitt Mittelalter",
+      "url": "https://hls-dhs-dss.ch/de/articles/011376/2016-02-01/"
+    },
+    {
+      "titel": "Frauenerwerbsarbeit, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/013908/2015-03-05/"
+    },
+    {
+      "titel": "Geschlechterrollen, Historisches Lexikon der Schweiz (HLS), Abschnitt «Ehe und Gewerbe in der spätmittelalterlichen Stadt»",
+      "url": "https://hls-dhs-dss.ch/de/articles/015988/2024-12-13/"
+    },
+    {
+      "autor": "Städtebund DIE HANSE",
+      "titel": "Die Kontore",
+      "url": "https://www.hanse.org/de/staedtebund/die-mittelalterliche-hanse/die-kontore"
+    },
+    {
+      "titel": "Gotthardpass, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/007466/2016-08-30/"
+    },
+    {
+      "titel": "Pest, Historisches Lexikon der Schweiz (HLS)",
+      "url": "https://hls-dhs-dss.ch/de/articles/007980/2010-09-27/"
+    },
+    {
+      "titel": "St. Gallen (Gemeinde), Historisches Lexikon der Schweiz (HLS), Abschnitte zur kommunalen Entwicklung und spätmittelalterlichen Politik",
+      "url": "https://hls-dhs-dss.ch/de/articles/001321/2012-01-06/"
+    },
+    {
+      "autor": "Ambrogio Lorenzetti",
+      "titel": "Auswirkungen der guten Regierung in der Stadt, 1338–1339, Palazzo Pubblico, Siena (Google Art Project über Wikimedia Commons)",
+      "jahr": "1338–1339",
+      "ort": "Siena",
+      "url": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Effects_of_Good_Government_in_the_city_-_Google_Art_Project.jpg"
+    },
+    {
+      "autor": "Anonymer Buchmaler",
+      "titel": "Bäcker am Ofen, um 1425, Hausbuch der Mendelschen Zwölfbrüderstiftung, Amb. 317.2°, fol. 35b recto, Stadtbibliothek Nürnberg",
+      "jahr": "um 1425",
+      "ort": "Nürnberg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mendel_I_035b_r.jpg"
+    },
+    {
+      "autor": "Diebold Schilling der Ältere",
+      "titel": "Bern in einer Initiale der Spiezer Chronik, um 1485, Burgerbibliothek Bern/e-codices",
+      "jahr": "um 1485",
+      "ort": "Bern",
+      "url": "https://commons.wikimedia.org/wiki/File:Bern_in_der_Kapitale_der_Spiezer_Chronik.jpg"
+    },
+    {
+      "autor": "Christine de Pizan (Miniatur anonymer Buchmaler)",
+      "titel": "La Cité des dames (Stadt der Frauen), 15. Jahrhundert, Bibliothèque nationale de France",
+      "jahr": "15. Jahrhundert",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Cit%C3%A9_des_dames_Christine_de_Pisan.jpg"
+    }
+  ],
+  "schlagwoerter": [
+    "Mittelalterliche Stadt",
+    "Hoch- und Spätmittelalter",
+    "Polis",
+    "Gründungsstadt",
+    "gewachsene Stadt",
+    "Markt und Marktrecht",
+    "Handwerk",
+    "Zunft",
+    "Zunftzwang",
+    "Arbeitsteilung",
+    "Spezialisierung",
+    "Stadtherr",
+    "Privileg",
+    "Autonomie",
+    "Kommune",
+    "Rat",
+    "Patriziat",
+    "Bürgerrecht",
+    "Stadtluft macht frei",
+    "Hintersassen",
+    "Fernhandel",
+    "Hanse",
+    "Kontor",
+    "Wechselbrief",
+    "Messen der Champagne",
+    "Alpenpässe",
+    "Gotthard",
+    "Zürich 1336",
+    "Rudolf Brun",
+    "St. Gallen",
+    "Frauen in der Stadt",
+    "Jüdische Gemeinden",
+    "Pest 1348–1350",
+    "Lorenzetti",
+    "Soziale Ungleichheit",
+    "Schweizer Städte"
+  ],
+  "folien": [
+    {
+      "typ": "inhalt",
+      "titel": "Wurzeln und Wachstum der Stadt",
+      "stichpunkte": [
+        "Griechische **Polis**: Freiheit und Ausschluss zugleich",
+        "Römische Städte, Bischofssitze bewahren Funktionen",
+        "Höhere Agrarerträge: Dreifelderwirtschaft, neue Geräte",
+        "Bevölkerungswachstum, mehr **Arbeitsteilung**",
+        "Lage entscheidet: Brücke, Burg, Kloster",
+        "Kein geradliniger, kein automatischer Prozess"
+      ],
+      "notizen": "Betonen: Stadt kann Freiheit ermöglichen und zugleich auf Ausschluss beruhen – roter Faden der Einheit."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Zwei Wege zur Stadt",
+      "stichpunkte": [
+        "**Gewachsene Städte**: allmähliche Stadtwerdung (St. Gallen)",
+        "**Gründungsstädte**: gezielt angelegt (Freiburg, Bern, 12. Jh.)",
+        "Adel: Zähringer, Kyburger, Habsburger, Savoyer",
+        "Förderung durch verliehene Rechte"
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "Staedtegruendungen-Schweiz.png",
+      "titel": "Städte und Verkehrswege",
+      "bildunterschrift": "Städtegründungen im Gebiet der heutigen Schweiz",
+      "notizen": "Gründungsphasen und Grössenklassen zeigen – viele Städte hatten unter 2000 Einwohner."
+    },
+    {
+      "typ": "abschnitt",
+      "titel": "Markt, Handwerk und Zünfte",
+      "untertitel": "Der wirtschaftliche Aufbruch"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Markt und Handwerk",
+      "stichpunkte": [
+        "Stadt = Bündel von Merkmalen, nicht nur Grösse",
+        "**Marktrecht** regelt Zeiten, Plätze, Kontrollen",
+        "Wochenmarkt, Jahrmarkt, Messe",
+        "Aufsicht bedeutet wirtschaftliche Macht",
+        "**Spezialisierung** schafft gegenseitige Abhängigkeit"
+      ]
+    },
+    {
+      "typ": "zitat",
+      "text": "Die Stadt vermehrte die Möglichkeiten, Wohlstand zu erwerben. Sie garantierte weder Wohlstand für alle noch eine gesicherte Existenz.",
+      "quelle": "Schulbuchtext, Merksatz",
+      "notizen": "Tagelöhner als Gegenbeispiel: Arbeit nur bei Bedarf."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Die Zünfte",
+      "stichpunkte": [
+        "Zusammenschluss eines Handwerks",
+        "**Zunftzwang**: nur Mitglieder dürfen arbeiten",
+        "Soziale und religiöse Gemeinschaft",
+        "Weg: Lehrling – Geselle – **Meister**",
+        "Schützen, helfen – und ausschliessen"
+      ],
+      "notizen": "Ambivalenz: Sicherheit für Meister, Hürde für Zugewanderte; Qualität für Kunden, aber begrenzter Wettbewerb."
+    },
+    {
+      "typ": "figur",
+      "bild": "Baecker_1425.jpg",
+      "titel": "Handwerk in der Stadt",
+      "bildunterschrift": "Bäcker am Ofen, um 1425 (Mendelsche Zwölfbrüderstiftung, Nürnberg)"
+    },
+    {
+      "typ": "abschnitt",
+      "titel": "Herrschaft und Mitsprache",
+      "untertitel": "Wer regiert die Stadt?"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Wer herrscht in der Stadt?",
+      "stichpunkte": [
+        "**Stadtherr**: König, Bischof, Abt – Rechte beruhen auf **Privilegien**",
+        "**Autonomie** = Selbstverwaltung, nicht Unabhängigkeit",
+        "**Kommune**, **Rat**, oft **Patriziat** dominiert",
+        "Zürich 1336: Rudolf Brun stürzt den Rat, Zünfte und Konstaffel",
+        "Macht verschoben, keine Gleichberechtigung",
+        "St. Gallen: Lösung vom Kloster im 14. Jh."
+      ],
+      "notizen": "«Zunftrevolution» nicht als gemeinsame Herrschaft aller Arbeitenden missverstehen."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "«Stadtluft macht frei» – drei Ebenen",
+      "stichpunkte": [
+        "**Persönliche Freiheit**: teils nach «Jahr und Tag», keine automatische Befreiung",
+        "**Bürgerrecht**: nicht jeder Bewohner ist Bürger",
+        "**Mitsprache**: Zugang zu Rat und Ämtern",
+        "Drei verschiedene Dinge, nicht dasselbe"
+      ]
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Eine ungleiche Gesellschaft",
+      "stichpunkte": [
+        "Kaufleute, Meister, Gesellen, Tagelöhner, Arme",
+        "**Hintersassen**: ohne volles Bürgerrecht",
+        "Jüdische Gemeinden: eingeschränkte Rechte, Schutz von Abgaben abhängig",
+        "Pestjahre 1348–1350: Verfolgungen und Morde",
+        "Frauen unverzichtbar: Betrieb, Verkauf, Pflege, Lohnarbeit",
+        "Rechte abhängig vom Familienstand, keine Gleichstellung"
+      ],
+      "notizen": "Gewalt war Handlung von Menschen und Obrigkeiten, keine Folge der Seuche. Frauen in Quellen oft nur indirekt sichtbar; Witwen führen Werkstatt unter Bedingungen."
+    },
+    {
+      "typ": "figur",
+      "bild": "Christine_Stadt_der_Frauen.jpg",
+      "titel": "Christine de Pizan",
+      "bildunterschrift": "«Stadt der Frauen», 15. Jahrhundert (BnF)"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Handel über weite Entfernungen",
+      "stichpunkte": [
+        "**Fernhandel** verbindet entfernte Regionen",
+        "Wasserwege für schwere Güter zentral",
+        "**Hanse**: Kontore London, Brügge, Bergen, Nowgorod",
+        "Messen der **Champagne**, **Wechselbrief**",
+        "Alpenpässe: St. Bernhard, Gotthard",
+        "Mittelmeer, Nord-/Ostsee, Binnenland"
+      ]
+    },
+    {
+      "typ": "figur",
+      "bild": "Lorenzetti_Stadt_1338-39.jpg",
+      "titel": "Ein Stadtbild als Quelle",
+      "bildunterschrift": "Lorenzetti, «Auswirkungen der guten Regierung», 1338–39, Siena",
+      "notizen": "Kein neutrales Abbild: Thema «gute Regierung» verfolgt eine Absicht. Zuerst beschreiben, dann nach Auftraggeber und Zweck fragen."
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Fazit: Für wen?",
+      "stichpunkte": [
+        "Wandel: Arbeitsteilung, Handel, Selbstverwaltung",
+        "Kein zwangsläufiger Weg zur Demokratie",
+        "Freiheit neben wirtschaftlicher Abhängigkeit",
+        "Zünfte: Gemeinschaft und Ausschluss",
+        "Leitfrage: **welche Freiheit, Mitsprache – für wen?**"
+      ]
+    }
+  ]
+}

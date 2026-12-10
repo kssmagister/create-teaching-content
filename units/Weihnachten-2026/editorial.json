@@ -1,0 +1,527 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "titel": "Advent und Weihnachten – zwischen römischer Tradition und christlicher Deutung",
+    "fach": "Latein / Geschichte (fächerübergreifend)",
+    "stufe": "Gymnasium (Sek II)",
+    "dauer": "4 Lektionen à 40 Min.",
+    "titelseite": {
+      "kicker": "KSS Latein",
+      "zeilen": [
+        "Weihnachtsgeschichte(n)"
+      ],
+      "klasse": "KSS Advent MMXXVI",
+      "email": "daniel.rutz@kantisargans.ch",
+      "bild": "Reg.lat.11_0475_fa_0233r_m.webp"
+    }
+  },
+  "lernziele": {
+    "kognitiv": [
+      "Römische Vorstellungen von Heilszeit und Herrschergeburt anhand literarischer und epigraphischer Quellen erläutern.",
+      "Die Berechnungshypothese und das Konkurrenz-/Übernahmemodell für den 25. Dezember unterscheiden.",
+      "Die Entstehung des Weihnachtsfestes und ausgewählter Adventsbräuche chronologisch einordnen."
+    ],
+    "fertigkeiten": [
+      "Vergil, Horaz, Calpurnius Siculus und die Inschrift von Priene hinsichtlich ihrer politischen und religiösen Aussagen untersuchen.",
+      "Die drei ausgewählten Strophen des Ambrosius-Hymnus übersetzen und mit Vergils vierter Ekloge vergleichen.",
+      "Beobachtbare Parallelen, mögliche Einflüsse und nachweisbare Übernahmen auseinanderhalten."
+    ],
+    "metakognitiv": [
+      "Historische Deutungen nach der Tragfähigkeit ihrer Belege beurteilen.",
+      "Die Leitfrage „Alles nur geklaut?“ anhand der Quellen differenziert beantworten."
+    ]
+  },
+  "lehrerhinweis": {
+    "text": "## Didaktische Verortung\n\nDie Einheit verbindet lateinische Textarbeit mit Religions- und Kulturgeschichte. Die Leitfrage „Alles nur geklaut?“ dient als Ausgangspunkt für eine quellenkritische Untersuchung, nicht als vorweggenommenes Urteil.\n\nDie vier Kapitel erfüllen unterschiedliche Funktionen: A erschliesst römische Vergleichstexte, B prüft die Datierung des Festes, C ordnet Adventstraditionen ein, D vertieft den Vergleich am lateinischen Hymnus. Für vier Lektionen empfiehlt sich eine Auswahl der römischen Quellen; die vollständige Übersetzung und Diskussion aller Texte kann zusätzliche Zeit beanspruchen.\n\nIm Unterricht ist zwischen Ähnlichkeit, gemeinsamem kulturellem Hintergrund und direkter Abhängigkeit zu unterscheiden. Ein ähnliches Motiv beweist noch keine Entlehnung. Ebenso ist die christliche Selbstdeutung als Menschwerdung Gottes von einer historischen Aussage über die Entstehung des Festes zu trennen.",
+    "kernpunkte": [
+      "Einleitung nur einmal verwenden; der Haupttext beginnt mit Kapitel A.",
+      "Quellen zunächst in ihrem jeweiligen Entstehungskontext lesen.",
+      "Die Wahl des 25. Dezember als offene Forschungsfrage behandeln.",
+      "Für die Hymnusübersetzung dem Lernstand angepasste Wortangaben bereitstellen."
+    ]
+  },
+  "vorwissen": {
+    "text": "## Woran du anknüpfen kannst\n\nWelche Advents- und Weihnachtsbräuche kennst du? Notiere zwei Beispiele und schätze, wie alt sie sind.\n\nFür die Quellenarbeit helfen dir Kenntnisse über Augustus, den römischen Herrscherkult und die Vorstellung eines goldenen Zeitalters. Die Geburtserzählungen bei Matthäus und Lukas sowie die Begriffe Messias und Menschwerdung bilden den christlichen Bezugspunkt. Unbekannte Fachwörter findest du im Glossar."
+  },
+  "einleitung": {
+    "text": "## Göttliche Kinder und goldene Zeiten\n\nWeihnachten erscheint vielen als uraltes und vertrautes Fest. Seine heutige Gestalt verbindet jedoch Traditionen aus sehr unterschiedlichen Zeiten. Auch das Geburtsfest Jesu hat eine Geschichte: Die Evangelien nennen kein Geburtsdatum, und der 25. Dezember setzte sich erst später als Festtermin durch.\n\nWie hängt das Fest mit römischen Vorstellungen von göttlichen Herrschern, einer erneuerten Welt und der siegreichen Sonne zusammen? An antiken Quellen untersuchst du mögliche Verbindungen und ihre Grenzen. Die Leitfrage lautet: **Alles nur geklaut?**"
+  },
+  "haupttext": [
+    {
+      "typ": "text",
+      "text": "## Kapitel A – Römische Vergleichstexte: Geburt und Heilszeit\n\nDie Erwartung einer besseren Zeit begegnet bereits in der römischen Literatur. Dichter verbinden sie mit Frieden, Wohlstand und der Geburt oder Herrschaft einer herausragenden Gestalt. Diese Texte entstanden in konkreten politischen Zusammenhängen; sie sind zunächst aus ihrer eigenen Zeit heraus zu verstehen.\n\nVergils vierte *Ekloge* (40 v. Chr.) kündigt einen Knaben an, dessen Geburt mit einem neuen Weltalter verbunden wird. Die Identität des Kindes ist umstritten. Achte auf die Begriffe *nova progenies*, *Saturnia regna* und *aurea aetas*."
+    },
+    {
+      "typ": "quelle",
+      "autor": "Vergil",
+      "titel": "Ekloge 4 (Übers. H. Lietzmann)",
+      "text": "„Jetzt kehr wieder die Jungfrau, es kommt das Reich des Saturnus, / Jetzt steigt nieder ein neues Geschlecht aus himmlischen Höhen. […] / Welcher ein Ende eisernen bringt und den Anfang der goldnen / Zeit für die Welt […] / Auf nun, Juppiters Spross, du liebes göttliches Kindlein, / Schon kommt näher die Zeit, nimm an die erhabene Würde!“"
+    },
+    {
+      "typ": "text",
+      "text": "Die **Inschrift von Priene** (9 v. Chr.) dokumentiert eine Kalenderreform in der Provinz Asia: Das Jahr soll mit dem Geburtstag des Augustus beginnen. Die Geburt des Herrschers erscheint als heilvolles Ereignis für die Welt. Das griechische Wort für „gute Nachrichten“ steht hier im Plural (*euangelia*)."
+    },
+    {
+      "typ": "quelle",
+      "autor": "Inschrift von Priene",
+      "titel": "9 v. Chr. (Z. 31–41, Übers. nach Dreyer/Engelmann)",
+      "text": "„[…] und da mit dem Geburtstag dieses Gottes für die Welt die guten Nachrichten [griech. *euangelia*], die von ihm ausgehen, ihren Anfang nahmen; […]“"
+    },
+    {
+      "typ": "text",
+      "text": "Auch **Horaz** besingt im *Carmen saeculare* (17 v. Chr.), dem Festlied zur Saecularfeier des Augustus, die Rückkehr von Treue, Frieden, Ehre und Fülle:"
+    },
+    {
+      "typ": "quelle",
+      "autor": "Horaz",
+      "titel": "Carmen saeculare (17 v. Chr., Übers. G. Fink)",
+      "text": "„Schon wagen es Treue und Friede und Ehre und Scham, / Die uralte, und die missachtete Tugend zurückzukehren, / Und es erscheint mit ihrem reichen Horn die / Herrliche Fülle.“"
+    },
+    {
+      "typ": "text",
+      "text": "Auch **Calpurnius Siculus** verbindet in seinen gewöhnlich in neronische Zeit datierten Eklogen die Hoffnung auf Frieden mit dem Lob eines jungen Herrschers. Seine Hirtenwelt dient damit zugleich der politischen Idealisierung. Die Übereinstimmungen mit den anderen Quellen zeigen, wie verbreitet die Sprache einer erneuerten Heilszeit war."
+    },
+    {
+      "typ": "text",
+      "text": "## adventus – die Ankunft\n\n*Adventus* bezeichnet die Ankunft, etwa den feierlichen Einzug eines Kaisers oder das Erscheinen einer Gottheit. Im christlichen Sprachgebrauch wird das Wort auf das Kommen Christi bezogen: auf seine Geburt und auf seine erwartete Wiederkunft. Der Name der Adventszeit verbindet sich so mit einem Begriff, der schon im politischen und religiösen Leben der Antike gebräuchlich war."
+    },
+    {
+      "typ": "figur",
+      "bild": "apollo_sol_invictus.jpg",
+      "beschriftung": "Apollo/Sol mit Strahlenkranz – die Sonnensymbolik prägte den römischen Herrscherkult.",
+      "alt": "Antike Darstellung einer Sonnengottheit mit strahlenförmigem Kranz um den Kopf.",
+      "quelle": "Public Domain"
+    },
+    {
+      "typ": "text",
+      "text": "## Kapitel B – Warum der 25. Dezember?\n\nFür das 1. und 2. Jahrhundert ist kein allgemein gefeiertes christliches Geburtsfest belegt. Im Mittelpunkt standen Leiden und Auferstehung Jesu. Daraus lässt sich jedoch kein einzelner Grund für die spätere Entstehung von Weihnachten ableiten.\n\nEin früher sicherer römischer Beleg für den 25. Dezember findet sich im **Chronographen von 354**. Die darin überlieferte Festliste wird gewöhnlich auf 336 zurückgeführt. Im Osten war zunächst auch der **6. Januar** als Feier der Erscheinung Christi mit seiner Geburt verbunden. Im späteren 4. Jahrhundert übernahmen zahlreiche östliche Gemeinden den Dezembertermin.\n\nWarum gerade dieser Tag gewählt wurde, ist umstritten. Zwei Modelle stehen im Zentrum der Diskussion."
+    },
+    {
+      "typ": "schaubild",
+      "beschriftung": "Zwei Erklärungsmodelle für den 25. Dezember",
+      "knoten": [
+        {
+          "id": "q",
+          "text": "Warum 25. Dezember?",
+          "zeile": 0,
+          "spalte": 1,
+          "stil": "betont"
+        },
+        {
+          "id": "ber",
+          "text": "Berechnungs-\nhypothese",
+          "zeile": 1,
+          "spalte": 0,
+          "stil": "standard"
+        },
+        {
+          "id": "konk",
+          "text": "Konkurrenz-/\nÜbernahmemodell",
+          "zeile": 1,
+          "spalte": 2,
+          "stil": "standard"
+        },
+        {
+          "id": "m25",
+          "text": "Empfängnis 25. März\n+ 9 Monate",
+          "zeile": 2,
+          "spalte": 0,
+          "stil": "neutral"
+        },
+        {
+          "id": "sol",
+          "text": "dies natalis\nSolis invicti",
+          "zeile": 2,
+          "spalte": 2,
+          "stil": "neutral"
+        }
+      ],
+      "kanten": [
+        {
+          "von": "q",
+          "nach": "ber",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "q",
+          "nach": "konk",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "ber",
+          "nach": "m25",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        },
+        {
+          "von": "konk",
+          "nach": "sol",
+          "art": "pfeil",
+          "gestrichelt": false,
+          "biegung": 0
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "**1. Berechnungshypothese.** In einer frühchristlichen Datierungstradition galt der **25. März** als Todes- und zugleich als Empfängnistag Jesu. Neun Monate später ergibt sich der 25. Dezember. Dieses Modell erklärt den Termin aus christlichen Zeitrechnungen und theologischen Vorstellungen.\n\n**2. Konkurrenz-/Übernahmemodell.** Der 25. Dezember war im römischen Kalender mit der Wintersonnenwende verbunden. Der Kalender von 354 verzeichnet an diesem Tag auch ein Fest des „Unbesiegten“, das auf den Sonnengott bezogen wird. Nach diesem Modell knüpften Christen an einen solaren Festtermin an oder setzten ihm ein eigenes Fest entgegen.\n\n**Quellenkritische Grenze:** Aurelian förderte 274 den Sonnenkult. Dass er dessen Dezemberfest einführte, ist jedoch nicht sicher belegt. Auch die zeitliche Vorrangstellung dieses Festes gegenüber Weihnachten steht nicht fest. Die beiden Modelle müssen sich nicht vollständig ausschliessen; keines rechtfertigt die Behauptung einer gesicherten Übernahme."
+    },
+    {
+      "typ": "figur",
+      "bild": "Follis-Constantine-lyons_RIC_VI_309.jpg",
+      "beschriftung": "Münze aus der Zeit Konstantins mit Sol-Darstellung: Sonnengott und Kaisermacht waren bis ins 4. Jahrhundert eng verbunden.",
+      "alt": "Antike römische Münze mit dem Profil eines Herrschers auf der einen und einer Sonnengott-Figur auf der anderen Seite.",
+      "quelle": "RIC VI 309"
+    },
+    {
+      "typ": "text",
+      "text": "## Christus als „Sonne der Gerechtigkeit“\n\nDie Licht- und Sonnensymbolik bot Christen eine Sprache für die Bedeutung Christi. Einen biblischen Anknüpfungspunkt lieferte die „**Sonne der Gerechtigkeit**“ (Mal 3,20). Zugleich gehörten Sonnenbilder zur religiösen Umwelt des Römischen Reiches.\n\nChristliche Kunst konnte deshalb vertraute Bildformen aufgreifen und anders deuten. Das unten abgebildete Mosaik wird gewöhnlich als Christus in der Gestalt des Sonnengottes verstanden. Eine solche Bildparallele ist ein wichtiger Befund, beantwortet aber noch nicht die Frage, warum Weihnachten am 25. Dezember gefeiert wurde."
+    },
+    {
+      "typ": "figur",
+      "bild": "ChristAsSol.jpg",
+      "beschriftung": "Mosaik aus der vatikanischen Nekropole, meist als Christus in der Bildgestalt des Sonnengottes gedeutet.",
+      "alt": "Spätantikes Mosaik, das eine Figur mit strahlenförmigem Kranz auf einem Wagen zeigt.",
+      "quelle": "Vatikanische Nekropolen, 3. Jh.; Public Domain"
+    },
+    {
+      "typ": "zeitleiste",
+      "beschriftung": "Ausgewählte Stationen der Festgeschichte",
+      "eintraege": [
+        {
+          "datum": "17 v. Chr.",
+          "jahr": -17,
+          "ereignis": "Horaz dichtet das Carmen saeculare zur Saecularfeier des Augustus"
+        },
+        {
+          "datum": "9 v. Chr.",
+          "jahr": -9,
+          "ereignis": "Inschrift von Priene: Augustus' Geburtstag wird Jahresbeginn"
+        },
+        {
+          "datum": "274 n. Chr.",
+          "jahr": 274,
+          "ereignis": "Aurelian fördert den Sonnenkult und weiht in Rom einen Sol-Tempel"
+        },
+        {
+          "datum": "354",
+          "jahr": 354,
+          "ereignis": "Chronograph von 354: Beleg des 25. Dezember als Geburtstag Jesu; die Festliste wird gewöhnlich auf 336 zurückgeführt"
+        },
+        {
+          "datum": "um 380",
+          "jahr": 380,
+          "ereignis": "Übernahme des Weihnachtsfestes im Osten (Konstantinopel)"
+        },
+        {
+          "datum": "1223",
+          "jahr": 1223,
+          "ereignis": "Franz von Assisi gestaltet die bekannte Krippenfeier von Greccio"
+        },
+        {
+          "datum": "1839",
+          "jahr": 1839,
+          "ereignis": "Wichern schafft den modernen Adventskranz mit Kerzen"
+        }
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "## Kapitel C – Adventszeit: gewachsene Traditionen\n\nAus der Vorbereitung auf Weihnachten entwickelte sich keine überall einheitliche Ordnung. Dauer, Fastenpraxis und liturgische Gestaltung unterschieden sich regional. Die Übersicht trennt diese Entwicklung von später hinzugekommenen Bräuchen."
+    },
+    {
+      "typ": "tabelle",
+      "beschriftung": "Ältere und jüngere Elemente der Adventszeit",
+      "kopf": [
+        "Zeitraum",
+        "Element",
+        "Charakter / Bemerkung"
+      ],
+      "zeilen": [
+        [
+          "Antike",
+          "adventus",
+          "Begriff für Ankunft; noch keine christliche Adventszeit"
+        ],
+        [
+          "Spätantike / frühes Mittelalter",
+          "Vorbereitung auf Epiphanie oder Weihnachten",
+          "Regional unterschiedliche Fasten- und Gottesdienstpraxis"
+        ],
+        [
+          "Frühes Mittelalter",
+          "Vier Adventssonntage in der römischen Tradition",
+          "Andere Traditionen kennen abweichende Längen"
+        ],
+        [
+          "Mittelalter",
+          "O-Antiphonen und Rorate-Tradition",
+          "Liturgische Texte und Gottesdienste prägen die Erwartung des Erlösers"
+        ],
+        [
+          "1839",
+          "Wicherns Adventskranz",
+          "Pädagogisches Mittel zum Zählen der Tage bis Weihnachten"
+        ],
+        [
+          "19./20. Jahrhundert",
+          "Adventskalender",
+          "Häuslicher Brauch; später zunehmend kommerziell verbreitet"
+        ]
+      ]
+    },
+    {
+      "typ": "text",
+      "text": "**Merksatz:** Ein vertrauter Brauch ist nicht zwangsläufig alt. Religiöse Vorbereitung und heutige Alltagsbräuche haben unterschiedliche Entstehungsgeschichten."
+    },
+    {
+      "typ": "text",
+      "text": "## Kapitel D – Ein lateinischer Weihnachtshymnus\n\n**Ambrosius von Mailand** († 397) besingt in *Veni, redemptor gentium* die Geburt Christi. Die folgenden drei Strophen richten den Blick auf die Jungfrauengeburt und auf das Verhältnis von göttlichem Wort und menschlichem Körper. Übersetze sie und untersuche besonders die Gegenüberstellung *non … sed* sowie die Bilder *fructus*, *claustra* und *templum*."
+    },
+    {
+      "typ": "quelle",
+      "autor": "Ambrosius von Mailand",
+      "titel": "Veni, redemptor gentium (Strophen 1–3)",
+      "text": "Veni, redemptor gentium, / ostende partum Virginis; / miretur omne saeculum: / talis decet partus Deum.\n\nNon ex virili semine, / sed mystico spiramine / Verbum Dei factum est caro / fructusque ventris floruit.\n\nAlvus tumescit Virginis, / claustra pudoris permanent, / vexilla virtutum micant, / versatur in templo Deus."
+    },
+    {
+      "typ": "text",
+      "text": "Die Formulierung *Verbum Dei factum est caro* greift die Aussage des Johannesevangeliums auf (Joh 1,14). Im Zentrum steht die christliche Lehre von der Menschwerdung Gottes. Für den Vergleich mit Vergil ist daher nicht nur das gemeinsame Geburtsmotiv entscheidend, sondern auch die Frage, welche Rolle das Kind jeweils erhält.\n\nDer Hymnus wirkte über die Spätantike hinaus: Martin Luther übertrug ihn 1524 als „Nun komm, der Heiden Heiland“."
+    },
+    {
+      "typ": "figur",
+      "bild": "Nun_komm__der_Heiden_Heiland__1524_.jpg",
+      "beschriftung": "„Nun komm, der Heiden Heiland“ (1524) – Luthers deutsche Übertragung des Ambrosius-Hymnus.",
+      "alt": "Alter Notendruck mit Liedtext und Melodie aus dem 16. Jahrhundert.",
+      "quelle": "1524; Public Domain"
+    },
+    {
+      "typ": "text",
+      "text": "## Synthese: Wie lässt sich die Leitfrage beantworten?\n\nDie Quellen erschliessen einen gemeinsamen antiken Vorstellungsraum: Geburt, Heil, Licht und die Hoffnung auf Erneuerung. Christliche Texte und Bilder konnten an diese Sprache anschliessen und sie auf Christus beziehen.\n\nFür ein historisches Urteil reicht es jedoch nicht, Parallelen aufzuzählen. Jeweils zu prüfen sind die zeitliche Abfolge, mögliche Vermittlungswege und konkrete Belege für eine Abhängigkeit. Die christliche Menschwerdungslehre bezeichnet den theologischen Sinn des Festes; sie entscheidet für sich genommen weder für noch gegen kulturelle Übernahmen.\n\nDie Leitfrage ist deshalb zu präzisieren: **Welche Elemente wurden übernommen, welche neu gedeutet – und was lässt sich mit den erhaltenen Quellen überhaupt nachweisen?**"
+    }
+  ],
+  "lernziele_schueler": [
+    "römische Quellen zu Herrschergeburt und Heilszeit in ihrem Kontext erklären.",
+    "die beiden Modelle zum Weihnachtstermin vergleichen und ihre Grenzen benennen.",
+    "Adventsbräuche zeitlich einordnen.",
+    "Vergils Geburtsmotiv und Ambrosius’ Menschwerdungsvorstellung am Text unterscheiden.",
+    "eine begründete Antwort auf die Leitfrage formulieren."
+  ],
+  "verstaendnisfragen": [
+    "Welche Rolle spielt die Geburt des Augustus in der Inschrift von Priene?",
+    "Was bezeichnet adventus, bevor das Wort zum Namen einer christlichen Vorbereitungszeit wird?",
+    "In welcher Quelle ist der römische Weihnachtstermin sicher belegt?",
+    "Worin unterscheiden sich die zwei Erklärungsmodelle für den 25. Dezember?",
+    "Was ist über Aurelians Rolle belegt, was bleibt unsicher?",
+    "Welche Adventsbräuche entstanden erst im 19. Jahrhundert?",
+    "Auf welche biblische Aussage verweist Verbum Dei factum est caro?"
+  ],
+  "aufgaben": [
+    {
+      "afb": 1,
+      "text": "Ordne die vier Quellen aus Kapitel A ihren Entstehungskontexten zu. Notiere für jede Quelle das zentrale Heilsversprechen.",
+      "loesung": "Vergil: 40 v. Chr., Erwartung eines neuen Weltalters; Priene: Kalenderreform 9 v. Chr., heilvolle Geburt des Augustus; Horaz: Saecularfeier 17 v. Chr., Rückkehr von Frieden und Tugenden; Calpurnius Siculus: gewöhnlich neronisch datierte Herrscherpanegyrik, Hoffnung auf Frieden und Erneuerung."
+    },
+    {
+      "afb": 1,
+      "text": "Erkläre die Begriffe nova progenies, Saturnia regna, aurea aetas und euangelion. Unterscheide dabei Latein und Griechisch.",
+      "loesung": "Lateinisch: nova progenies = neues Geschlecht; Saturnia regna = Reiche/Herrschaft des Saturn; aurea aetas = goldenes Zeitalter. Griechisch: euangelion = gute Nachricht; in Priene steht der Plural euangelia."
+    },
+    {
+      "afb": 2,
+      "text": "Vergleiche die Modelle zur Wahl des 25. Dezember: Welche Ausgangsannahmen benötigen sie, und wo liegt jeweils die Beweisgrenze?",
+      "loesung": "Das Berechnungsmodell verbindet den angenommenen Todes- und Empfängnistag 25. März mit einer neunmonatigen Schwangerschaft; zu prüfen ist, wann diese Kombination belegt ist und ob sie die Festsetzung tatsächlich erklärt. Das Konkurrenzmodell nimmt eine Anknüpfung an ein solares Fest an; dessen Vorrang und eine bewusste christliche Übernahme sind nicht sicher nachgewiesen. Ein gemeinsamer Termin allein belegt keine Abhängigkeit."
+    },
+    {
+      "afb": 2,
+      "text": "Prüfe die Aussage: „Adventskranz und Adventskalender stammen aus der alten Kirche.“ Korrigiere sie mithilfe der Tabelle.",
+      "loesung": "Die Aussage trifft nicht zu. Beide gehören in ihrer heutigen Entwicklung zur Neuzeit: Wicherns Kranz entstand 1839, Adventskalender verbreiteten sich im 19./20. Jahrhundert. Die liturgische Vorbereitung auf das Fest ist wesentlich älter."
+    },
+    {
+      "afb": 3,
+      "text": "Vergleiche die Rolle des Kindes bei Vergil und Ambrosius. Entscheide anschliessend, ob der vorliegende Vergleich eine direkte Abhängigkeit des Hymnus von Vergil beweist.",
+      "loesung": "Vergil verbindet das Kind mit einer erneuerten Welt und der Rückkehr der goldenen Zeit; seine Identität ist umstritten. Ambrosius besingt die Jungfrauengeburt und die Fleischwerdung des göttlichen Wortes. Das gemeinsame Geburtsmotiv erlaubt einen Vergleich, beweist aber keine direkte literarische Entlehnung."
+    },
+    {
+      "afb": 3,
+      "text": "Formuliere ein begründetes Urteil zur Leitfrage „Alles nur geklaut?“. Unterscheide einen gesicherten Befund, eine plausible Deutung und eine offene Frage.",
+      "loesung": "Möglicher Aufbau: Gesichert sind ältere römische Geburts- und Heilsvorstellungen sowie der römische Weihnachtstermin im 4. Jahrhundert. Plausibel ist, dass christliche Bilder und Sprache im Austausch mit der antiken Umwelt standen. Offen bleibt, wie genau die Wahl des 25. Dezember zustande kam. Unterschiedliche Gewichtungen sind zulässig, sofern sie quellenbezogen begründet werden; weder vollständige Übernahme noch völlige Unabhängigkeit ist allein aus den Parallelen ableitbar."
+    }
+  ],
+  "glossar": [
+    {
+      "begriff": "adventus",
+      "definition": "Lateinisch „Ankunft“; im christlichen Gebrauch das Kommen Christi, einschliesslich seiner erwarteten Wiederkunft."
+    },
+    {
+      "begriff": "parusía / Parusie",
+      "definition": "Griechisch „Ankunft, Gegenwart“; christlich die erwartete Wiederkunft Christi am Ende der Zeit."
+    },
+    {
+      "begriff": "euangelion",
+      "definition": "Griechisch „gute Nachricht“; Plural euangelia. Der Begriff begegnet im Herrscherkult und im christlichen Sprachgebrauch."
+    },
+    {
+      "begriff": "aurea aetas",
+      "definition": "Lateinisch „goldenes Zeitalter“; Ideal einer friedlichen, gerechten und reichen Welt."
+    },
+    {
+      "begriff": "Saturnia regna",
+      "definition": "Lateinisch „Reiche/Herrschaft des Saturn“; bei Vergil Bild der wiederkehrenden goldenen Zeit."
+    },
+    {
+      "begriff": "nova progenies",
+      "definition": "Lateinisch „neues Geschlecht“; Wendung aus Vergils vierter Ekloge."
+    },
+    {
+      "begriff": "Saecularfeier",
+      "definition": "Römisches Staatsfest zum Übergang in ein neues saeculum; Augustus veranstaltete es 17 v. Chr."
+    },
+    {
+      "begriff": "Sol Invictus",
+      "definition": "Lateinisch „unbesiegte Sonne“; Bezeichnung des Sonnengottes. Aurelian förderte dessen Kult 274."
+    },
+    {
+      "begriff": "dies natalis Solis invicti",
+      "definition": "„Geburtstag der unbesiegten Sonne“; übliche Bezeichnung des mit dem Kalendereintrag Natalis Invicti am 25. Dezember verbundenen Festes."
+    },
+    {
+      "begriff": "Berechnungshypothese",
+      "definition": "Herleitung des Weihnachtstermins aus christlichen Datierungstraditionen: Empfängnis am 25. März, Geburt neun Monate später."
+    },
+    {
+      "begriff": "Konkurrenz-/Übernahmemodell",
+      "definition": "Erklärung des Weihnachtstermins durch Anknüpfung an oder Konkurrenz zu einem solaren Fest."
+    },
+    {
+      "begriff": "Chronograph des Jahres 354",
+      "definition": "Spätantike Sammlung von Kalendern und Listen, gestaltet von Filocalus; enthält einen frühen sicheren Beleg des römischen Weihnachtstermins."
+    },
+    {
+      "begriff": "Sonne der Gerechtigkeit",
+      "definition": "Biblisches Bild aus Mal 3,20, das christlich auf Christus bezogen wurde."
+    },
+    {
+      "begriff": "Veni, redemptor gentium",
+      "definition": "„Komm, Erlöser der Völker“; Hymnus des Ambrosius von Mailand."
+    },
+    {
+      "begriff": "Verbum Dei factum est caro",
+      "definition": "„Das Wort Gottes wurde Fleisch“; Aussage des Hymnus mit Bezug auf Joh 1,14."
+    },
+    {
+      "begriff": "Epiphanie",
+      "definition": "Griechisch „Erscheinung“; christliches Fest am 6. Januar mit regional unterschiedlichen Schwerpunkten."
+    }
+  ],
+  "bibliografie": [
+    {
+      "autor": "Gizewski, Christian",
+      "titel": "Adventus, in: Der Neue Pauly Online",
+      "url": "https://doi.org/10.1163/1574-9347_dnp_e104050"
+    },
+    {
+      "autor": "Englhofer, Claudia",
+      "titel": "Geburtstag, in: Der Neue Pauly Online",
+      "url": "https://doi.org/10.1163/1574-9347_dnp_e420190"
+    },
+    {
+      "autor": "Gordon, Richard L. / Wallraff, Martin",
+      "titel": "Sol, in: Der Neue Pauly Online"
+    },
+    {
+      "autor": "Heckel, Hartwig",
+      "titel": "Zeitalter, in: Der Neue Pauly Online",
+      "url": "https://doi.org/10.1163/1574-9347_dnp_e12215160"
+    },
+    {
+      "autor": "Findeisen, Moritz",
+      "titel": "Das Weihnachtsfest – alles nur geklaut? Parallelen und Einzigartiges rund um die Feier der Geburt Jesu",
+      "jahr": "2020",
+      "verlag": "katholisch.de",
+      "url": "https://www.katholisch.de/kirche-in-deutschland/das-weihnachtsfest-alles-nur-geklaut"
+    },
+    {
+      "autor": "Weißensteiner, Johann",
+      "titel": "Wie Weihnachten zum Fest wurde",
+      "verlag": "Erzdiözese Wien",
+      "url": "https://www.erzdioezese-wien.at/wie-weihnachten-zum-fest-wurde"
+    },
+    {
+      "autor": "Vergil",
+      "titel": "Ekloge 4 (Übers. H. Lietzmann)"
+    },
+    {
+      "autor": "Horaz",
+      "titel": "Carmen saeculare (Übers. G. Fink)",
+      "jahr": "17 v. Chr."
+    },
+    {
+      "autor": "Calpurnius Siculus",
+      "titel": "1. und 4. Ekloge (Übers. D. Korzeniewski)"
+    },
+    {
+      "autor": "Ambrosius von Mailand",
+      "titel": "Veni, redemptor gentium"
+    },
+    {
+      "titel": "Inschrift von Priene (9 v. Chr., Übers. nach Dreyer/Engelmann)",
+      "jahr": "9 v. Chr."
+    },
+    {
+      "autor": "Wallraff, Martin",
+      "titel": "Christus Verus Sol. Sonnenverehrung und Christentum in der Spätantike",
+      "jahr": "2001"
+    },
+    {
+      "autor": "Dölger, Franz Joseph",
+      "titel": "Sol salutis. Gebet und Gesang im christlichen Altertum (Liturgiegeschichtliche Forschungen 4/5)",
+      "jahr": "1972"
+    },
+    {
+      "autor": "Gatz, Bodo",
+      "titel": "Weltalter, goldene Zeit und sinnverwandte Vorstellungen",
+      "jahr": "1967"
+    },
+    {
+      "autor": "Hijmans, Steven",
+      "titel": "Sol Invictus, the Winter Solstice, and the Origins of Christmas",
+      "jahr": "2003",
+      "verlag": "Mouseion 3, S. 377–398",
+      "url": "https://doi.org/10.1353/mou.2003.0038"
+    },
+    {
+      "autor": "McGowan, Andrew",
+      "titel": "How December 25 Became Christmas",
+      "verlag": "Biblical Archaeology Society",
+      "url": "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/how-december-25-became-christmas/"
+    }
+  ],
+  "schlagwoerter": [
+    "Weihnachten",
+    "Advent",
+    "25. Dezember",
+    "Sol Invictus",
+    "adventus",
+    "euangelion",
+    "goldenes Zeitalter",
+    "Vergil Ekloge 4",
+    "Inschrift von Priene",
+    "Carmen saeculare",
+    "Berechnungshypothese",
+    "Übernahmemodell",
+    "Sonne der Gerechtigkeit",
+    "Menschwerdung",
+    "Ambrosius von Mailand",
+    "Veni redemptor gentium",
+    "Herrscherkult",
+    "Wintersonnenwende",
+    "Parusie",
+    "Religionsgeschichte"
+  ]
+}
