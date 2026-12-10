@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 from src.markup import md_to_typst, tstr, inline
 from src import schaubild as sb
 from src import teile as tl
+from src.bildopt import optimize_image
 
 try:
     from src.validate import validate
@@ -277,17 +278,30 @@ def build_typst(data, variant, solutions, figures, ohne=frozenset()):
     return "\n".join(L)
 
 
-def copy_images(unit, data, out_dir):
-    """Kopiert Cover- und Figur-Bilder nach out/. Gibt {name -> rel. Pfad|None}."""
+def copy_images(unit, data, out_dir, optimize=True):
+    """Stellt Cover- und Figur-Bilder in out/ bereit. Gibt {name -> rel. Pfad|None}.
+
+    optimize=True (Default) schreibt verkleinerte/neu komprimierte Build-Kopien
+    (src/bildopt.py); die Originale in units/<unit>/images/ bleiben unberuehrt.
+    optimize=False kopiert verbatim (Notausgang --no-image-opt)."""
     figures = {}
     img_dir = out_dir / "img"
+
+    def stage(src, dst_dir, stem):
+        """Legt src als dst_dir/<stem+Endung> ab (optimiert oder verbatim),
+        gibt den geschriebenen Dateinamen zurueck."""
+        if optimize:
+            return optimize_image(src, dst_dir, stem)
+        name = stem + src.suffix.lower()
+        shutil.copyfile(src, dst_dir / name)
+        return name
+
     # Cover
     cb = data["meta"].get("titelseite", {}).get("bild")
     if cb:
         src = unit / "images" / cb
         if src.exists():
-            dst = "cover" + src.suffix
-            shutil.copyfile(src, out_dir / dst)
+            dst = stage(src, out_dir, "cover")
             figures["__cover__"] = dst
         else:
             print(f"  [Warnung] Titelbild '{cb}' nicht gefunden (units/<unit>/images/).")
@@ -298,8 +312,8 @@ def copy_images(unit, data, out_dir):
     for name in fig_names:
         src = unit / "images" / name
         if src.exists():
-            shutil.copyfile(src, img_dir / name)
-            figures[name] = f"img/{name}"
+            out_name = stage(src, img_dir, Path(name).stem)
+            figures[name] = f"img/{out_name}"
         else:
             figures[name] = None
             print(f"  [Warnung] Bild '{name}' nicht in images/ gefunden.")
@@ -317,6 +331,8 @@ def main():
                     help="Teile weglassen, kommagetrennt: " + ",".join(tl.SCHLUESSEL))
     ap.add_argument("--no-pdfua", action="store_true",
                     help="Ohne PDF/UA-1-Pruefung kompilieren (Notausgang, falls Typst den Build ablehnt)")
+    ap.add_argument("--no-image-opt", action="store_true",
+                    help="Bilder verbatim einbetten statt verkleinern (Notausgang)")
     args = ap.parse_args()
 
     try:
@@ -343,7 +359,7 @@ def main():
     out_dir = unit / "out"
     out_dir.mkdir(exist_ok=True)
     shutil.copyfile(THEME, out_dir / "theme.typ")
-    figures = copy_images(unit, data, out_dir)
+    figures = copy_images(unit, data, out_dir, optimize=not args.no_image_opt)
 
     if ohne:
         print(f"  Ohne: {', '.join(sorted(ohne))}")

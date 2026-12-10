@@ -10,5 +10,10 @@ python-multipart>=0.0.9
 anthropic>=0.75
 pypdf>=5.0
 
+# Bildoptimierung fuer den PDF-Build (build.py / src/bildopt.py): grosse Fotos
+# verkleinern/neu komprimieren, damit das PDF nicht aufgeblaeht wird. Self-
+# contained Wheel (buendelt libjpeg/zlib) -> kein apt-Paket noetig.
+Pillow>=10.0
+
 # Rendering uebernimmt das Typst-CLI (im Container installiert, lokal via winget/scoop).
 # Optionale Multiformat-Konvertierung via Pandoc (separat).
