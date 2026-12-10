@@ -541,13 +541,22 @@ Regeln fuer gute Folien:
   3-6 pro Folie, KEIN Fliesstext, keine ganzen Saetze abschreiben.
 - Folge der Dramaturgie des Haupttexts; setze `abschnitt`-Folien als Trenner
   vor groesseren Themenbloecken.
-- Nutze `figur` fuer die aussagekraeftigsten Bilder (nur Dateinamen aus der
-  Liste), `zitat` fuer ein markantes Quellenzitat.
+- Nutze `figur` fuer hoechstens 3 der aussagekraeftigsten Bilder (nur
+  Dateinamen aus der Liste), `zitat` fuer ein markantes Quellenzitat.
 - `notizen` sind optionale Sprechernotizen fuer die Lehrkraft (1-2 Saetze),
   erscheinen NICHT auf der Folie.
 - Stuetze dich AUSSCHLIESSLICH auf die unten angehaengten Einheits-Inhalte -
   destilliere nur, erfinde nichts dazu.
-- Umfang: etwa 10-18 Folien fuer eine typische Einheit.
+- STRIKTES Budget: das Array `folien` hat INSGESAMT hoechstens 18 Eintraege,
+  ALLE Typen zusammengezaehlt (abschnitt + inhalt + figur + zitat), Zielbereich
+  12-16. Mehr als 18 gilt als Fehler - zaehle beim Erstellen mit. Das gilt auch
+  fuer umfangreiche Einheiten. Es ist eine Praesentation, kein Ersatz fuer den
+  Reader: waehle bewusst aus und LASS Details weg. Verteile das Budget ueber
+  ALLE Themenbloecke bis zum Schluss (nicht den Anfang ausfuehrlich und das Ende
+  knapp). Plane vorab die ~15 Folien, die die Einheit tragen. Verdichte: eine
+  Folie kann einen ganzen Abschnitt zusammenfassen; splitte nicht jeden Abschnitt
+  in mehrere Folien. Hoechstens 3 `abschnitt`-Trenner (nur vor groesseren
+  Themenbloecken).
 - Erzeuge KEINE Titelfolie und KEINE Lernziel-/Agenda-Folie - die werden
   automatisch vorangestellt. Beginne direkt mit dem Inhalt."""
     )
@@ -564,6 +573,27 @@ Regeln fuer gute Folien:
     return _call(client, system, user, SCHEMA_F, max_tokens=12000)
 
 
+def verdichte_folien(client, folien, ziel_max=16):
+    """Zweite Stufe NUR bei zu vielen Folien: reduziert eine bestehende Liste.
+    Das Modell honoriert Zahl-Obergrenzen beim Generieren schlecht, befolgt aber
+    eine Reduktions-Aufgabe ('kuerze diese Liste auf N') zuverlaessig."""
+    system = (
+        "Du bist Fachdidaktikerin/Fachdidaktiker und verdichtest einen bestehenden "
+        "Beamer-Foliensatz (MARP).\n" + REGELN + """
+Folientypen bleiben gleich: abschnitt / inhalt / zitat / figur."""
+    )
+    user = (
+        f"Der folgende Foliensatz hat {len(folien)} Folien - das ist zu viel. "
+        f"Verdichte ihn auf HOECHSTENS {ziel_max} Folien (Zielbereich 12-16): fasse "
+        "inhaltlich verwandte Folien zusammen und streiche Nebensaechliches. BEHALTE "
+        "die Reihenfolge, die Abdeckung bis zum Schluss der Einheit und die wichtigsten "
+        "figur-/zitat-Folien. Erfinde nichts dazu. Gib die reduzierte, vollstaendige "
+        "Folienliste im selben Format zurueck:\n\n"
+        + json.dumps({"folien": folien}, ensure_ascii=False, indent=2)
+    )
+    return _call(client, system, user, SCHEMA_F, max_tokens=12000)["folien"]
+
+
 def generate_folien(unit: Path, log=print) -> dict:
     """Ergaenzt `folien` in einer bestehenden editorial.json (sichert .bak)."""
     ed_path = unit / "editorial.json"
@@ -578,6 +608,9 @@ def generate_folien(unit: Path, log=print) -> dict:
     client = anthropic.Anthropic()
     log("  Folien destillieren ...")
     data["folien"] = stufe_folien(client, data, bilder)["folien"]
+    if len(data["folien"]) > 18:
+        log(f"  {len(data['folien'])} Folien -> verdichte auf hoechstens 16 ...")
+        data["folien"] = verdichte_folien(client, data["folien"])
 
     (unit / "editorial.json.bak").write_text(ed_path.read_text(encoding="utf-8"), encoding="utf-8")
     ed_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
